@@ -40,7 +40,7 @@ if (location.hostname.endsWith("github.io")) {
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400;1,700&family=STIX+Two+Math&display=swap">
 <style>
 /* ===== Shared style: keep this block the same in every page that has it ===== */
 :root {
@@ -152,7 +152,6 @@ button:hover { border-color: var(--link); }
 @media screen {
   [data-theme="dark"] { --blue: #4f93d8; --orange: #d9763a; --metal: #56626d; --second: #3f6788; --base: #2c2a26; --resist: #5d4c6b; }
 }
-.rt { display: inline-block; border-top: 1px solid; padding: 0 0.15em; line-height: 1.35; }
 /* Drawings: blue is a computed curve, orange is the junction (or its oxide), grey is metal. */
 figure svg { display: block; width: 100%; max-width: 36rem; height: auto; margin-inline: auto; }
 svg text { fill: currentColor; font-size: 15px; }
@@ -207,6 +206,13 @@ a.cite:visited, a.see:visited { color: var(--link); }
 .back { text-decoration: none; }
 .back::before { content: "\21A9\FE0E"; }
 .checked { color: var(--muted); font-size: 1rem; font-style: italic; }
+
+/* ===== Formulas: keep this block the same in every post that has formulas ===== */
+math { font-family: "STIX Two Math", math; }
+math:not([display="block"]) mfrac > * { font-size: 0.85em; }
+.eq math { padding-block: 0.5em; }
+.bar { border-top: 0.06em solid; padding-top: 0.08em; }
+tr:has(mfrac) > * { vertical-align: baseline; }
 </style>
 </head>
 <body>
@@ -234,12 +240,12 @@ a.cite:visited, a.see:visited { color: var(--link); }
     <p>That a whole circuit can have quantum energy levels was shown in 1985, in a current-biased Josephson junction <a class="cite" href="#ref-martinis"></a>. This work earned John Clarke, Michel Devoret and John Martinis the 2025 Nobel Prize in Physics <a class="cite" href="#ref-nobel"></a>. In 1999 a group at NEC controlled the quantum state of a small superconducting circuit in time, using short voltage pulses <a class="cite" href="#ref-nakamura"></a>. The transmon followed in 2007 <a class="cite" href="#ref-koch"></a>, and it is now the most widely used design in experiments of this kind <a class="cite" href="#ref-blais" data-at="Sec.&nbsp;II"></a>. Other designs exist, such as the flux qubit and the fluxonium, but this post stays with the transmon.</p>
 
     <h2>The Starting Point: A Circuit That Oscillates</h2>
-    <p>Connect an inductor <em>L</em> to a capacitor <em>C</em> and energy moves back and forth between them at the frequency</p>
-    <div class="eq" id="eq-lc"><span>f = 1 / (2π √<span class="rt">L C</span>)</span></div>
-    <p>In quantum mechanics this circuit can hold energy only in steps of <em>hf</em>, where <em>h</em> is Planck’s constant. The steps become visible under two conditions <a class="cite" href="#ref-blais" data-at="Sec.&nbsp;II.A"></a>:</p>
+    <p>Connect an inductor <math><mi>L</mi></math> to a capacitor <math><mi>C</mi></math> and energy moves back and forth between them at the frequency</p>
+    <div class="eq" id="eq-lc"><math display="block"><mi>f</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi><msqrt><mi>L</mi><mi>C</mi></msqrt></mrow></mfrac></math></div>
+    <p>In quantum mechanics this circuit can hold energy only in steps of <math><mi>h</mi><mi>f</mi></math>, where <math><mi>h</mi></math> is Planck’s constant. The steps become visible under two conditions <a class="cite" href="#ref-blais" data-at="Sec.&nbsp;II.A"></a>:</p>
     <ul>
       <li><strong>Almost no loss.</strong> A normal metal has resistance, which would blur the levels. A superconductor carries current without resistance. Aluminium becomes superconducting below about 1.2 K <a class="cite" href="#ref-murray" data-at="Sec.&nbsp;4.1"></a>.</li>
-      <li><strong>Very low temperature.</strong> One step must be much larger than the thermal energy <em>k</em><sub>B</sub><em>T</em>. For a 5 GHz circuit, one step equals the thermal energy at 0.24 K, so the chip is kept at 0.01 to 0.02 K.</li>
+      <li><strong>Very low temperature.</strong> One step must be much larger than the thermal energy <math><msub><mi>k</mi><mi mathvariant="normal">B</mi></msub><mi>T</mi></math>. For a 5 GHz circuit, one step equals the thermal energy at 0.24 K, so the chip is kept at 0.01 to 0.02 K.</li>
     </ul>
     <p>One problem remains, shown on the left of <a class="see" href="#fig-circuit"></a>. All the steps are equal. A microwave signal that lifts the circuit from level 0 to level 1 will also lift it from 1 to 2, from 2 to 3, and so on. To use only two levels, the steps must be unequal. That takes a circuit element that is nonlinear and still loses no energy.</p>
 
@@ -288,30 +294,30 @@ a.cite:visited, a.see:visited { color: var(--link); }
       <figcaption>Cross-section of a junction, not to scale. The paired dots are Cooper pairs, which tunnel through the oxide where the two strips overlap.</figcaption>
     </figure>
 
-    <p>In a superconductor the electrons move as Cooper pairs, and all the pairs share one quantum wave with a single phase. In 1962 Josephson predicted that pairs can tunnel through such a barrier <a class="cite" href="#ref-josephson"></a>. The current and the voltage depend on <em>φ</em>, the difference in phase between the two sides <a class="cite" href="#ref-krantz" data-at="Sec.&nbsp;II.A"></a>:</p>
-    <div class="eq" id="eq-josephson"><span>I = I<sub>c</sub> sin φ, &ensp; V = (Φ<sub>0</sub> / 2π) dφ/dt</span></div>
-    <p>Here <em>I</em><sub>c</sub> is the critical current, the largest current the junction can carry without a voltage, and Φ<sub>0</sub> = <em>h</em>/2<em>e</em> is the magnetic flux quantum. An inductor is defined by <em>V</em> = <em>L</em> d<em>I</em>/d<em>t</em>. Putting both relations into that definition gives</p>
-    <div class="eq" id="eq-lj"><span>L<sub>J</sub> = Φ<sub>0</sub> / (2π I<sub>c</sub> cos φ)</span></div>
+    <p>In a superconductor the electrons move as Cooper pairs, and all the pairs share one quantum wave with a single phase. In 1962 Josephson predicted that pairs can tunnel through such a barrier <a class="cite" href="#ref-josephson"></a>. The current and the voltage depend on <math><mi>φ</mi></math>, the difference in phase between the two sides <a class="cite" href="#ref-krantz" data-at="Sec.&nbsp;II.A"></a>:</p>
+    <div class="eq" id="eq-josephson"><math display="block"><mi>I</mi><mo>=</mo><msub><mi>I</mi><mi mathvariant="normal">c</mi></msub><mspace width="0.17em"/><mi>sin</mi><mspace width="0.17em"/><mi>φ</mi><mo>,</mo><mspace width="1em"/><mi>V</mi><mo>=</mo><mfrac><msub><mi mathvariant="normal">Φ</mi><mn>0</mn></msub><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><mspace width="0.17em"/><mfrac><mrow><mi mathvariant="normal">d</mi><mi>φ</mi></mrow><mrow><mi mathvariant="normal">d</mi><mi>t</mi></mrow></mfrac></math></div>
+    <p>Here <math><msub><mi>I</mi><mi mathvariant="normal">c</mi></msub></math> is the critical current, the largest current the junction can carry without a voltage, and <math><msub><mi mathvariant="normal">Φ</mi><mn>0</mn></msub><mo>=</mo><mfrac><mi>h</mi><mrow><mn>2</mn><mi>e</mi></mrow></mfrac></math> is the magnetic flux quantum. An inductor is defined by <math><mi>V</mi><mo>=</mo><mi>L</mi><mspace width="0.17em"/><mfrac><mrow><mi mathvariant="normal">d</mi><mi>I</mi></mrow><mrow><mi mathvariant="normal">d</mi><mi>t</mi></mrow></mfrac></math>. Putting both relations into that definition gives</p>
+    <div class="eq" id="eq-lj"><math display="block"><msub><mi>L</mi><mi mathvariant="normal">J</mi></msub><mo>=</mo><mfrac><msub><mi mathvariant="normal">Φ</mi><mn>0</mn></msub><mrow><mn>2</mn><mi>π</mi><msub><mi>I</mi><mi mathvariant="normal">c</mi></msub><mspace width="0.17em"/><mi>cos</mi><mspace width="0.17em"/><mi>φ</mi></mrow></mfrac></math></div>
     <p>So the junction is an inductor whose value depends on its own phase. This is the nonlinearity we need, and it has no resistance.</p>
 
     <h2>The Transmon</h2>
     <p>Replace the inductor by a junction, keep a large capacitor beside it, and the circuit is a transmon. Its energy is <a class="cite" href="#ref-koch" data-at="Sec.&nbsp;II"></a></p>
-    <div class="eq" id="eq-h"><span>H = 4E<sub>C</sub> (n − n<sub>g</sub>)<sup>2</sup> − E<sub>J</sub> cos φ</span></div>
-    <p>The first term is the energy of the capacitor, where <em>n</em> counts the Cooper pairs that have crossed the junction. The second is the energy of the junction. Two design values control everything <a class="cite" href="#ref-krantz" data-at="Sec.&nbsp;II.A"></a>:</p>
+    <div class="eq" id="eq-h"><math display="block"><mi>H</mi><mo>=</mo><mn>4</mn><msub><mi>E</mi><mi mathvariant="normal">C</mi></msub><msup><mrow><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><msub><mi>n</mi><mi mathvariant="normal">g</mi></msub><mo stretchy="false">)</mo></mrow><mn>2</mn></msup><mo>−</mo><msub><mi>E</mi><mi mathvariant="normal">J</mi></msub><mspace width="0.17em"/><mi>cos</mi><mspace width="0.17em"/><mi>φ</mi></math></div>
+    <p>The first term is the energy of the capacitor, where <math><mi>n</mi></math> counts the Cooper pairs that have crossed the junction. The second is the energy of the junction. Two design values control everything <a class="cite" href="#ref-krantz" data-at="Sec.&nbsp;II.A"></a>:</p>
     <ul>
-      <li>the charging energy <em>E</em><sub>C</sub> = <em>e</em><sup>2</sup>/2<em>C</em>, set by the capacitor;</li>
-      <li>the Josephson energy <em>E</em><sub>J</sub> = Φ<sub>0</sub><em>I</em><sub>c</sub>/2π, set by the junction.</li>
+      <li>the charging energy <math><msub><mi>E</mi><mi mathvariant="normal">C</mi></msub><mo>=</mo><mfrac><msup><mi>e</mi><mn>2</mn></msup><mrow><mn>2</mn><mi>C</mi></mrow></mfrac></math>, set by the capacitor;</li>
+      <li>the Josephson energy <math><msub><mi>E</mi><mi mathvariant="normal">J</mi></msub><mo>=</mo><mfrac><mrow><msub><mi mathvariant="normal">Φ</mi><mn>0</mn></msub><msub><mi>I</mi><mi mathvariant="normal">c</mi></msub></mrow><mrow><mn>2</mn><mi>π</mi></mrow></mfrac></math>, set by the junction.</li>
     </ul>
-    <p>When <em>E</em><sub>J</sub> is much larger than <em>E</em><sub>C</sub>, the first step is close to</p>
-    <div class="eq" id="eq-f01"><span>h f<sub>01</sub> ≈ √<span class="rt">8 E<sub>J</sub> E<sub>C</sub></span> − E<sub>C</sub></span></div>
-    <p>and the next step is smaller by about <em>E</em><sub>C</sub>. This difference is called the anharmonicity. It lets a microwave pulse at <em>f</em><sub>01</sub> move the circuit between levels 0 and 1 and mostly leave level 2 alone. Those two levels are the qubit, written |0⟩ and |1⟩.</p>
+    <p>When <math><msub><mi>E</mi><mi mathvariant="normal">J</mi></msub></math> is much larger than <math><msub><mi>E</mi><mi mathvariant="normal">C</mi></msub></math>, the first step is close to</p>
+    <div class="eq" id="eq-f01"><math display="block"><mi>h</mi><msub><mi>f</mi><mn>01</mn></msub><mo>≈</mo><msqrt><mn>8</mn><msub><mi>E</mi><mi mathvariant="normal">J</mi></msub><msub><mi>E</mi><mi mathvariant="normal">C</mi></msub></msqrt><mo>−</mo><msub><mi>E</mi><mi mathvariant="normal">C</mi></msub></math></div>
+    <p>and the next step is smaller by about <math><msub><mi>E</mi><mi mathvariant="normal">C</mi></msub></math>. This difference is called the anharmonicity. It lets a microwave pulse at <math><msub><mi>f</mi><mn>01</mn></msub></math> move the circuit between levels 0 and 1 and mostly leave level 2 alone. Those two levels are the qubit, written <math><mrow><mo form="prefix" stretchy="false">|</mo><mn>0</mn><mo form="postfix" stretchy="false">⟩</mo></mrow></math> and <math><mrow><mo form="prefix" stretchy="false">|</mo><mn>1</mn><mo form="postfix" stretchy="false">⟩</mo></mrow></math>.</p>
 
     <h3>Why the Capacitor Is So Large</h3>
-    <p>The term <em>n</em><sub>g</sub> in <a class="see" href="#eq-h"></a> is stray charge near the circuit. It drifts, and nobody controls it. In a small circuit this drift moves the energy levels, so the qubit loses its timing. The transmon’s answer is a large capacitor, which makes <em>E</em><sub>C</sub> small. As <em>E</em><sub>J</sub>/<em>E</em><sub>C</sub> grows, the sensitivity to charge falls exponentially, while the anharmonicity falls only slowly <a class="cite" href="#ref-koch"></a>. <a class="see" href="#fig-dispersion"></a> and <a class="see" href="#tab-ratio"></a> show the effect.</p>
+    <p>The term <math><msub><mi>n</mi><mi mathvariant="normal">g</mi></msub></math> in <a class="see" href="#eq-h"></a> is stray charge near the circuit. It drifts, and nobody controls it. In a small circuit this drift moves the energy levels, so the qubit loses its timing. The transmon’s answer is a large capacitor, which makes <math><msub><mi>E</mi><mi mathvariant="normal">C</mi></msub></math> small. As <math><mfrac><msub><mi>E</mi><mi mathvariant="normal">J</mi></msub><msub><mi>E</mi><mi mathvariant="normal">C</mi></msub></mfrac></math> grows, the sensitivity to charge falls exponentially, while the anharmonicity falls only slowly <a class="cite" href="#ref-koch"></a>. <a class="see" href="#fig-dispersion"></a> and <a class="see" href="#tab-ratio"></a> show the effect.</p>
 
     <figure id="fig-dispersion">
-      <svg viewBox="0 0 480 262" role="img" aria-label="Three plots of the lowest three energy levels against stray charge. At a ratio of 1 the levels swing strongly, at 10 only the upper level does, and at 50 all three are flat.">
-      <text x="102" y="18" text-anchor="middle"><tspan class="i">E</tspan><tspan class="sub" dy="3">J</tspan><tspan dy="-3"> / </tspan><tspan class="i">E</tspan><tspan class="sub" dy="3">C</tspan><tspan dy="-3"> = 1</tspan></text>
+      <svg viewBox="0 -10 480 272" role="img" aria-label="Three plots of the lowest three energy levels against stray charge. At a ratio of 1 the levels swing strongly, at 10 only the upper level does, and at 50 all three are flat.">
+      <text x="86" y="6" text-anchor="middle"><tspan class="i">E</tspan><tspan class="sub" dy="3">J</tspan></text><path class="l thin" d="M76 11H96"/><text x="86" y="24" text-anchor="middle"><tspan class="i">E</tspan><tspan class="sub" dy="3">C</tspan></text><text x="102" y="16">= 1</text>
       <path class="ax" d="M36 34V212H168M32 205H36M32 78.1H36M36 212V216M102.0 212V216M168 212V216"/>
       <text x="29" y="210" text-anchor="end" class="s">0</text><text x="29" y="83.1" text-anchor="end" class="s">2</text>
       <text x="36" y="230" text-anchor="middle" class="s">−1</text>
@@ -323,7 +329,7 @@ a.cite:visited, a.see:visited { color: var(--link); }
       <text x="102" y="197" text-anchor="middle" class="s">|0⟩</text>
       <text x="135" y="164.8" text-anchor="middle" class="s">|1⟩</text>
       <text x="135" y="106.1" text-anchor="middle" class="s">|2⟩</text>
-      <text x="254" y="18" text-anchor="middle"><tspan class="i">E</tspan><tspan class="sub" dy="3">J</tspan><tspan dy="-3"> / </tspan><tspan class="i">E</tspan><tspan class="sub" dy="3">C</tspan><tspan dy="-3"> = 10</tspan></text>
+      <text x="238" y="6" text-anchor="middle"><tspan class="i">E</tspan><tspan class="sub" dy="3">J</tspan></text><path class="l thin" d="M228 11H248"/><text x="238" y="24" text-anchor="middle"><tspan class="i">E</tspan><tspan class="sub" dy="3">C</tspan></text><text x="254" y="16">= 10</text>
       <path class="ax" d="M188 34V212H320M184 205H188M184 61.5H188M188 212V216M254.0 212V216M320 212V216"/>
       <text x="181" y="210" text-anchor="end" class="s">0</text><text x="181" y="66.5" text-anchor="end" class="s">4</text>
       <text x="188" y="230" text-anchor="middle" class="s">−1</text>
@@ -335,7 +341,7 @@ a.cite:visited, a.see:visited { color: var(--link); }
       <text x="254" y="197" text-anchor="middle" class="s">|0⟩</text>
       <text x="254" y="126.2" text-anchor="middle" class="s">|1⟩</text>
       <text x="287" y="63.2" text-anchor="middle" class="s">|2⟩</text>
-      <text x="406" y="18" text-anchor="middle"><tspan class="i">E</tspan><tspan class="sub" dy="3">J</tspan><tspan dy="-3"> / </tspan><tspan class="i">E</tspan><tspan class="sub" dy="3">C</tspan><tspan dy="-3"> = 50</tspan></text>
+      <text x="390" y="6" text-anchor="middle"><tspan class="i">E</tspan><tspan class="sub" dy="3">J</tspan></text><path class="l thin" d="M380 11H400"/><text x="390" y="24" text-anchor="middle"><tspan class="i">E</tspan><tspan class="sub" dy="3">C</tspan></text><text x="406" y="16">= 50</text>
       <path class="ax" d="M340 34V212H472M336 205H340M336 55H340M340 212V216M406.0 212V216M472 212V216"/>
       <text x="333" y="210" text-anchor="end" class="s">0</text><text x="333" y="60" text-anchor="end" class="s">10</text>
       <text x="340" y="230" text-anchor="middle" class="s">−1</text>
@@ -349,12 +355,12 @@ a.cite:visited, a.see:visited { color: var(--link); }
       <text x="406" y="59.2" text-anchor="middle" class="s">|2⟩</text>
       <text x="240" y="254" text-anchor="middle">stray charge <tspan class="i">n</tspan><tspan class="sub" dy="3">g</tspan><tspan dy="-3">, in Cooper pairs</tspan></text><text x="2" y="26" text-anchor="start" class="s">GHz</text>
       </svg>
-      <figcaption>The three lowest energy levels against stray charge, for <em>E</em><sub>C</sub>/<em>h</em> = 250 MHz. At a ratio of 50 the levels are flat. The vertical scale is different in each plot.</figcaption>
+      <figcaption>The three lowest energy levels against stray charge, for <math><mfrac><msub><mi>E</mi><mi mathvariant="normal">C</mi></msub><mi>h</mi></mfrac></math> = 250 MHz. At a ratio of 50 the levels are flat. The vertical scale is different in each plot.</figcaption>
     </figure>
 
     <table id="tab-ratio" class="stack">
-      <caption>The same circuit at different ratios, computed from <a class="see" href="#eq-h"></a> with <em>E</em><sub>C</sub>/<em>h</em> = 250 MHz. The shift is the largest change in <em>f</em><sub>01</sub> that stray charge can cause. Frequency and anharmonicity are taken at <em>n</em><sub>g</sub> = 1/2.</caption>
-      <thead><tr><th><em>E</em><sub>J</sub>/<em>E</em><sub>C</sub></th><th><em>f</em><sub>01</sub></th><th>Shift from charge</th><th>Anharmonicity</th></tr></thead>
+      <caption>The same circuit at different ratios, computed from <a class="see" href="#eq-h"></a> with <math><mfrac><msub><mi>E</mi><mi mathvariant="normal">C</mi></msub><mi>h</mi></mfrac></math> = 250 MHz. The shift is the largest change in <math><msub><mi>f</mi><mn>01</mn></msub></math> that stray charge can cause. Frequency and anharmonicity are taken at <math><msub><mi>n</mi><mi mathvariant="normal">g</mi></msub><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></math>.</caption>
+      <thead><tr><th><math><mfrac><msub><mi>E</mi><mi mathvariant="normal">J</mi></msub><msub><mi>E</mi><mi mathvariant="normal">C</mi></msub></mfrac></math></th><th><math><msub><mi>f</mi><mn>01</mn></msub></math></th><th>Shift from charge</th><th>Anharmonicity</th></tr></thead>
       <tbody>
         <tr><td data-label="Ratio">1</td><td data-label="Frequency">0.25 GHz</td><td data-label="Shift from charge">776 MHz</td><td data-label="Anharmonicity">+1638 MHz</td></tr>
         <tr><td data-label="Ratio">10</td><td data-label="Frequency">1.91 GHz</td><td data-label="Shift from charge">63 MHz</td><td data-label="Anharmonicity">−68 MHz</td></tr>
@@ -371,26 +377,26 @@ a.cite:visited, a.see:visited { color: var(--link); }
       <caption>One transmon design, worked out from the formulas above.</caption>
       <thead><tr><th>Quantity</th><th>Value</th><th>Where it comes from</th></tr></thead>
       <tbody>
-        <tr><td><strong>Charging energy</strong> <em>E</em><sub>C</sub>/<em>h</em></td><td>250 MHz</td><td>Chosen, to set the anharmonicity</td></tr>
-        <tr><td><strong>Total capacitance</strong> <em>C</em></td><td>77 fF</td><td><em>e</em><sup>2</sup>/2<em>E</em><sub>C</sub></td></tr>
-        <tr><td><strong>Josephson energy</strong> <em>E</em><sub>J</sub>/<em>h</em></td><td>13.8 GHz</td><td><a class="see" href="#eq-f01"></a> with <em>f</em><sub>01</sub> = 5 GHz; the ratio is 55</td></tr>
-        <tr><td><strong>Critical current</strong> <em>I</em><sub>c</sub></td><td>28 nA</td><td>2π<em>E</em><sub>J</sub>/Φ<sub>0</sub></td></tr>
-        <tr><td><strong>Junction inductance</strong> <em>L</em><sub>J</sub></td><td>11.9 nH</td><td><a class="see" href="#eq-lj"></a> at <em>φ</em> = 0</td></tr>
-        <tr><td><strong>Junction resistance when warm</strong></td><td>about 10 kΩ</td><td>πΔ/2<em>eI</em><sub>c</sub>, with a superconducting gap Δ of 0.18 meV</td></tr>
-        <tr><td><strong>Exact first step</strong> <em>f</em><sub>01</sub></td><td>4.99 GHz</td><td>Solving <a class="see" href="#eq-h"></a> numerically</td></tr>
-        <tr><td><strong>Exact second step</strong> <em>f</em><sub>12</sub></td><td>4.70 GHz</td><td>Solving <a class="see" href="#eq-h"></a> numerically</td></tr>
+        <tr><td><strong>Charging energy</strong> <math><mfrac><msub><mi>E</mi><mi mathvariant="normal">C</mi></msub><mi>h</mi></mfrac></math></td><td>250 MHz</td><td>Chosen, to set the anharmonicity</td></tr>
+        <tr><td><strong>Total capacitance</strong> <math><mi>C</mi></math></td><td>77 fF</td><td><math><mfrac><msup><mi>e</mi><mn>2</mn></msup><mrow><mn>2</mn><msub><mi>E</mi><mi mathvariant="normal">C</mi></msub></mrow></mfrac></math></td></tr>
+        <tr><td><strong>Josephson energy</strong> <math><mfrac><msub><mi>E</mi><mi mathvariant="normal">J</mi></msub><mi>h</mi></mfrac></math></td><td>13.8 GHz</td><td><a class="see" href="#eq-f01"></a> with <math><msub><mi>f</mi><mn>01</mn></msub></math> = 5 GHz; the ratio is 55</td></tr>
+        <tr><td><strong>Critical current</strong> <math><msub><mi>I</mi><mi mathvariant="normal">c</mi></msub></math></td><td>28 nA</td><td><math><mfrac><mrow><mn>2</mn><mi>π</mi><msub><mi>E</mi><mi mathvariant="normal">J</mi></msub></mrow><msub><mi mathvariant="normal">Φ</mi><mn>0</mn></msub></mfrac></math></td></tr>
+        <tr><td><strong>Junction inductance</strong> <math><msub><mi>L</mi><mi mathvariant="normal">J</mi></msub></math></td><td>11.9 nH</td><td><a class="see" href="#eq-lj"></a> at <math><mi>φ</mi><mo>=</mo><mn>0</mn></math></td></tr>
+        <tr><td><strong>Junction resistance when warm</strong></td><td>about 10 kΩ</td><td><math><mfrac><mrow><mi>π</mi><mi mathvariant="normal">Δ</mi></mrow><mrow><mn>2</mn><mi>e</mi><msub><mi>I</mi><mi mathvariant="normal">c</mi></msub></mrow></mfrac></math>, with a superconducting gap <math><mi mathvariant="normal">Δ</mi></math> of 0.18 meV</td></tr>
+        <tr><td><strong>Exact first step</strong> <math><msub><mi>f</mi><mn>01</mn></msub></math></td><td>4.99 GHz</td><td>Solving <a class="see" href="#eq-h"></a> numerically</td></tr>
+        <tr><td><strong>Exact second step</strong> <math><msub><mi>f</mi><mn>12</mn></msub></math></td><td>4.70 GHz</td><td>Solving <a class="see" href="#eq-h"></a> numerically</td></tr>
       </tbody>
     </table>
 
     <p>On the chip, only two things produce all these numbers: the shape of the capacitor, and the junction, through its area and oxide thickness. The resistance row is useful in practice. By the Ambegaokar–Baratoff relation <a class="cite" href="#ref-ab"></a>, the critical current follows from the junction’s ordinary resistance. A plain resistance measurement at room temperature can therefore predict the qubit’s frequency before the chip is ever cooled. IBM researchers did this with a typical error of 14.5 MHz <a class="cite" href="#ref-hertzberg"></a>.</p>
 
     <h3>Making the Frequency Adjustable</h3>
-    <p>If one junction is replaced by two in a loop, called a SQUID, a magnetic flux Φ through the loop changes the effective <em>E</em><sub>J</sub>. For two equal junctions,</p>
-    <div class="eq" id="eq-squid"><span>E<sub>J</sub>(Φ) = E<sub>J</sub>(0) |cos(πΦ/Φ<sub>0</sub>)|</span></div>
+    <p>If one junction is replaced by two in a loop, called a SQUID, a magnetic flux <math><mi mathvariant="normal">Φ</mi></math> through the loop changes the effective <math><msub><mi>E</mi><mi mathvariant="normal">J</mi></msub></math>. For two equal junctions,</p>
+    <div class="eq" id="eq-squid"><math display="block"><msub><mi>E</mi><mi mathvariant="normal">J</mi></msub><mrow><mo stretchy="false">(</mo><mi mathvariant="normal">Φ</mi><mo stretchy="false">)</mo></mrow><mo>=</mo><msub><mi>E</mi><mi mathvariant="normal">J</mi></msub><mrow><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><mspace width="0.17em"/><mrow><mo form="prefix" fence="true" stretchy="true">|</mo><mspace width="0.17em"/><mi>cos</mi><mrow><mo>(</mo><mfrac><mrow><mi>π</mi><mi mathvariant="normal">Φ</mi></mrow><msub><mi mathvariant="normal">Φ</mi><mn>0</mn></msub></mfrac><mo>)</mo></mrow><mo form="postfix" fence="true" stretchy="true">|</mo></mrow></math></div>
     <p>A small current in a nearby wire then tunes the qubit, as <a class="see" href="#fig-squid"></a> shows. The price is a new sensitivity to magnetic noise. At zero flux the curve is flat, so small flux changes have almost no effect there <a class="cite" href="#ref-krantz" data-at="Secs.&nbsp;II.B, III.C"></a>. This point is called the sweet spot.</p>
 
     <figure id="fig-squid">
-      <svg viewBox="0 0 480 234" role="img" aria-label="Left: a loop with two Josephson junctions and magnetic flux through it. Right: the qubit frequency is highest, about 5 gigahertz, at zero flux and falls on both sides.">
+      <svg viewBox="0 0 480 246" role="img" aria-label="Left: a loop with two Josephson junctions and magnetic flux through it. Right: the qubit frequency is highest, about 5 gigahertz, at zero flux and falls on both sides.">
       <path class="l" d="M85 50V24M85 160V186M85 50H45V160H85H125V50H85"/><rect x="33" y="93" width="24" height="24" class="paper"/><rect x="113" y="93" width="24" height="24" class="paper"/><path class="j" d="M33 93H57V117H33ZM33 93L57 117M57 93L33 117M113 93H137V117H113ZM113 93L137 117M137 93L113 117"/>
       <circle cx="85" cy="98" r="9" class="l"/><circle cx="85" cy="98" r="2.5" class="dot"/>
       <text x="85" y="130" text-anchor="middle">flux Φ</text>
@@ -403,7 +409,7 @@ a.cite:visited, a.see:visited { color: var(--link); }
       <text x="330" y="204" text-anchor="middle" class="s">0</text>
       <text x="390" y="204" text-anchor="middle" class="s">0.2</text>
       <text x="450" y="204" text-anchor="middle" class="s">0.4</text>
-      <path class="c0" d="M210 172.7L214 163.2L218 154.3L222 146.1L226 138.3L230 131L234 124.2L238 117.8L242 111.7L246 106L250 100.6L254 95.5L258 90.8L262 86.3L266 82.1L270 78.3L274 74.6L278 71.3L282 68.2L286 65.4L290 62.8L294 60.5L298 58.4L302 56.6L306 55L310 53.7L314 52.6L318 51.8L322 51.2L326 50.8L330 50.7L334 50.8L338 51.2L342 51.8L346 52.6L350 53.7L354 55L358 56.6L362 58.4L366 60.5L370 62.8L374 65.4L378 68.2L382 71.3L386 74.6L390 78.3L394 82.1L398 86.3L402 90.8L406 95.5L410 100.6L414 106L418 111.7L422 117.8L426 124.2L430 131L434 138.3L438 146.1L442 154.3L446 163.2L450 172.7"/><circle cx="330" cy="50.7" r="5" class="d0"/><text x="330" y="74.7" text-anchor="middle">sweet spot</text><text x="330" y="226" text-anchor="middle">flux <tspan class="i">Φ</tspan> / <tspan class="i">Φ</tspan><tspan class="sub" dy="3">0</tspan></text><text x="205" y="20" text-anchor="middle" class="s">frequency, GHz</text>
+      <path class="c0" d="M210 172.7L214 163.2L218 154.3L222 146.1L226 138.3L230 131L234 124.2L238 117.8L242 111.7L246 106L250 100.6L254 95.5L258 90.8L262 86.3L266 82.1L270 78.3L274 74.6L278 71.3L282 68.2L286 65.4L290 62.8L294 60.5L298 58.4L302 56.6L306 55L310 53.7L314 52.6L318 51.8L322 51.2L326 50.8L330 50.7L334 50.8L338 51.2L342 51.8L346 52.6L350 53.7L354 55L358 56.6L362 58.4L366 60.5L370 62.8L374 65.4L378 68.2L382 71.3L386 74.6L390 78.3L394 82.1L398 86.3L402 90.8L406 95.5L410 100.6L414 106L418 111.7L422 117.8L426 124.2L430 131L434 138.3L438 146.1L442 154.3L446 163.2L450 172.7"/><circle cx="330" cy="50.7" r="5" class="d0"/><text x="330" y="74.7" text-anchor="middle">sweet spot</text><text x="318" y="231" text-anchor="end">flux</text><text x="336" y="221" text-anchor="middle"><tspan class="i">Φ</tspan></text><path class="l thin" d="M326 226H346"/><text x="336" y="239" text-anchor="middle"><tspan class="i">Φ</tspan><tspan class="sub" dy="3">0</tspan></text><text x="205" y="20" text-anchor="middle" class="s">frequency, GHz</text>
       </svg>
       <figcaption>A SQUID and the qubit frequency it gives, computed for the design in <a class="see" href="#tab-design"></a>.</figcaption>
     </figure>
@@ -422,8 +428,8 @@ a.cite:visited, a.see:visited { color: var(--link); }
       <caption>The parts around one qubit, with values from the Xmon device <a class="cite" href="#ref-barends"></a>.</caption>
       <thead><tr><th>Part</th><th>What it does</th><th>Value in the device</th></tr></thead>
       <tbody>
-        <tr><td><strong>Cross</strong></td><td>The capacitor, which sets <em>E</em><sub>C</sub></td><td>Arms 130 or 165 µm long</td></tr>
-        <tr><td><strong>SQUID</strong></td><td>The two junctions, which set <em>E</em><sub>J</sub></td><td>Each junction 0.30 × 0.20 µm</td></tr>
+        <tr><td><strong>Cross</strong></td><td>The capacitor, which sets <math><msub><mi>E</mi><mi mathvariant="normal">C</mi></msub></math></td><td>Arms 130 or 165 µm long</td></tr>
+        <tr><td><strong>SQUID</strong></td><td>The two junctions, which set <math><msub><mi>E</mi><mi mathvariant="normal">J</mi></msub></math></td><td>Each junction 0.30 × 0.20 µm</td></tr>
         <tr><td><strong>XY line</strong></td><td>Brings the microwave pulses that change the state</td><td>Coupled by only 60 aF</td></tr>
         <tr><td><strong>Z line</strong></td><td>Carries the current that tunes the frequency</td><td>Mutual inductance 2.2 pH</td></tr>
         <tr><td><strong>Readout resonator</strong></td><td>Reports the state to the outside</td><td>6.4 to 6.7 GHz, coupled at about 40 MHz</td></tr>
@@ -461,11 +467,11 @@ a.cite:visited, a.see:visited { color: var(--link); }
 
     <h2>Controlling and Reading the Qubit</h2>
     <h3>Gates on One Qubit</h3>
-    <p>A single-qubit gate is a short microwave pulse on the XY line at <em>f</em><sub>01</sub>. The strength and length of the pulse set how far the state rotates, and the phase of the microwave sets the axis <a class="cite" href="#ref-krantz" data-at="Sec.&nbsp;IV.D"></a>. A rotation about the third axis needs no pulse at all: the control software shifts the phase of every later pulse.</p>
-    <p>The anharmonicity limits the speed. A shorter pulse covers a wider range of frequencies, and if it reaches <em>f</em><sub>12</sub> it pushes the qubit into level 2. A correction called DRAG, a second signal shaped like the slope of the first, cancels most of this leakage <a class="cite" href="#ref-motzoi"></a>.</p>
+    <p>A single-qubit gate is a short microwave pulse on the XY line at <math><msub><mi>f</mi><mn>01</mn></msub></math>. The strength and length of the pulse set how far the state rotates, and the phase of the microwave sets the axis <a class="cite" href="#ref-krantz" data-at="Sec.&nbsp;IV.D"></a>. A rotation about the third axis needs no pulse at all: the control software shifts the phase of every later pulse.</p>
+    <p>The anharmonicity limits the speed. A shorter pulse covers a wider range of frequencies, and if it reaches <math><msub><mi>f</mi><mn>12</mn></msub></math> it pushes the qubit into level 2. A correction called DRAG, a second signal shaped like the slope of the first, cancels most of this leakage <a class="cite" href="#ref-motzoi"></a>.</p>
 
     <h3>Gates on Two Qubits</h3>
-    <p>Neighbouring qubits are joined by a small capacitor or a resonator. In one common gate, the controlled-Z, a pulse on the Z line tunes one qubit until the state |11⟩ meets the state |20⟩, in which one qubit sits in its level 2. The two states interact, and after the right time only |11⟩ has gained a minus sign <a class="cite" href="#ref-krantz" data-at="Sec.&nbsp;IV.F"></a>. Many chips place a third, tunable circuit between the qubits. At one setting its effect cancels the direct coupling, so the link can be switched off between gates <a class="cite" href="#ref-yan"></a>.</p>
+    <p>Neighbouring qubits are joined by a small capacitor or a resonator. In one common gate, the controlled-Z, a pulse on the Z line tunes one qubit until the state <math><mrow><mo form="prefix" stretchy="false">|</mo><mn>11</mn><mo form="postfix" stretchy="false">⟩</mo></mrow></math> meets the state <math><mrow><mo form="prefix" stretchy="false">|</mo><mn>20</mn><mo form="postfix" stretchy="false">⟩</mo></mrow></math>, in which one qubit sits in its level 2. The two states interact, and after the right time only <math><mrow><mo form="prefix" stretchy="false">|</mo><mn>11</mn><mo form="postfix" stretchy="false">⟩</mo></mrow></math> has gained a minus sign <a class="cite" href="#ref-krantz" data-at="Sec.&nbsp;IV.F"></a>. Many chips place a third, tunable circuit between the qubits. At one setting its effect cancels the direct coupling, so the link can be switched off between gates <a class="cite" href="#ref-yan"></a>.</p>
 
     <h3>Readout</h3>
     <p>The qubit is never measured directly. Its resonator is tuned far from the qubit’s frequency, so the two do not exchange energy. The state of the qubit still shifts the resonator slightly, up for one state and down for the other <a class="cite" href="#ref-krantz" data-at="Sec.&nbsp;V.A"></a>. A weak microwave signal sent to the resonator comes back with a different phase in each case, as <a class="see" href="#fig-readout"></a> shows.</p>
@@ -522,11 +528,11 @@ a.cite:visited, a.see:visited { color: var(--link); }
       <figcaption>Wiring for one qubit, simplified from <a class="cite" href="#ref-krinner"></a>. The temperatures are rounded values for the refrigerator in that paper. Orange boxes are amplifiers; TWPA and HEMT are the names of the two types.</figcaption>
     </figure>
 
-    <p>The attenuators look wasteful, since they throw away 99% of the signal at each of three stages. They are there for the noise. At 5 GHz, a cable at room temperature carries about 1250 thermal photons per unit of bandwidth, enough to scramble the qubit at once. Each 20 dB attenuator reduces the signal and the noise by 100 and adds only the small noise of its own cold stage. Working through the three stages gives about 24 photons after the 4 K stage, 0.3 after the cold plate and 0.003 at the chip, which agrees with the level of 10<sup>−3</sup> that the paper aims for <a class="cite" href="#ref-krinner" data-at="Sec.&nbsp;2.2"></a>. The pulses are simply made stronger at the top to make up for the loss.</p>
+    <p>The attenuators look wasteful, since they throw away 99% of the signal at each of three stages. They are there for the noise. At 5 GHz, a cable at room temperature carries about 1250 thermal photons per unit of bandwidth, enough to scramble the qubit at once. Each 20 dB attenuator reduces the signal and the noise by 100 and adds only the small noise of its own cold stage. Working through the three stages gives about 24 photons after the 4 K stage, 0.3 after the cold plate and 0.003 at the chip, which agrees with the level of <math><msup><mn>10</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup></math> that the paper aims for <a class="cite" href="#ref-krinner" data-at="Sec.&nbsp;2.2"></a>. The pulses are simply made stronger at the top to make up for the loss.</p>
     <p>The output line has the opposite problem. Its signal is already weak, so it gets amplifiers in place of attenuators. Isolators and a circulator let the signal go up but stop amplifier noise from coming down to the chip <a class="cite" href="#ref-krinner" data-at="Sec.&nbsp;3.4"></a>.</p>
 
     <h2>What Limits the Qubit</h2>
-    <p>Two times describe how long a qubit is useful. <em>T</em><sub>1</sub> is how long it stays in |1⟩ before losing its energy. <em>T</em><sub>2</sub> is how long it keeps its phase, and it can never be longer than 2<em>T</em><sub>1</sub> <a class="cite" href="#ref-krantz" data-at="Sec.&nbsp;III.B"></a>. The main causes of loss are physical, and each has a hardware remedy:</p>
+    <p>Two times describe how long a qubit is useful. <math><msub><mi>T</mi><mn>1</mn></msub></math> is how long it stays in <math><mrow><mo form="prefix" stretchy="false">|</mo><mn>1</mn><mo form="postfix" stretchy="false">⟩</mo></mrow></math> before losing its energy. <math><msub><mi>T</mi><mn>2</mn></msub></math> is how long it keeps its phase, and it can never be longer than <math><mn>2</mn><msub><mi>T</mi><mn>1</mn></msub></math> <a class="cite" href="#ref-krantz" data-at="Sec.&nbsp;III.B"></a>. The main causes of loss are physical, and each has a hardware remedy:</p>
     <ul>
       <li><strong>Defects in thin oxides.</strong> Disordered material on surfaces and at interfaces contains tiny two-level systems that absorb the qubit’s energy <a class="cite" href="#ref-murray" data-at="Sec.&nbsp;2.1"></a>. The remedies are cleaner surfaces, better metals, and wider gaps that spread out the electric field.</li>
       <li><strong>Magnetic noise.</strong> It shifts the frequency of qubits with a SQUID. The remedy is to stay at the sweet spot, or to use a single junction.</li>
@@ -537,7 +543,7 @@ a.cite:visited, a.see:visited { color: var(--link); }
 
     <table id="tab-t1" class="stack">
       <caption>Energy lifetimes reported for flat (two-dimensional) transmons. The figures are not all the same kind of measurement, as the last column says.</caption>
-      <thead><tr><th>Year</th><th>Device</th><th><em>T</em><sub>1</sub></th><th>Kind of figure</th></tr></thead>
+      <thead><tr><th>Year</th><th>Device</th><th><math><msub><mi>T</mi><mn>1</mn></msub></math></th><th>Kind of figure</th></tr></thead>
       <tbody>
         <tr><td data-label="Year">2013</td><td data-label="Device">Aluminium on sapphire, Xmon <a class="cite" href="#ref-barends"></a></td><td data-label="Lifetime">0.044 ms</td><td data-label="Kind of figure">Best value</td></tr>
         <tr><td data-label="Year">2021</td><td data-label="Device">Tantalum on sapphire <a class="cite" href="#ref-place"></a></td><td data-label="Lifetime">0.36 ms</td><td data-label="Kind of figure">Best value</td></tr>
@@ -546,7 +552,7 @@ a.cite:visited, a.see:visited { color: var(--link); }
       </tbody>
     </table>
 
-    <p>Even the best of these is far too short for a long computation, so many physical qubits are combined into one better logical qubit. In 2024 Google showed this on a 105-qubit chip of transmons with an average <em>T</em><sub>1</sub> of 0.068 ms. Each time the code grew by one size, the logical error rate fell by a factor of about 2, down to 0.143% per cycle <a class="cite" href="#ref-willow"></a>.</p>
+    <p>Even the best of these is far too short for a long computation, so many physical qubits are combined into one better logical qubit. In 2024 Google showed this on a 105-qubit chip of transmons with an average <math><msub><mi>T</mi><mn>1</mn></msub></math> of 0.068 ms. Each time the code grew by one size, the logical error rate fell by a factor of about 2, down to 0.143% per cycle <a class="cite" href="#ref-willow"></a>.</p>
 
     <h2>Conclusion</h2>
     <p>A superconducting qubit is a capacitor and a Josephson junction. The junction makes the energy steps unequal, the large capacitor protects them from stray charge, and the cold keeps them quiet. Everything else on the chip and in the refrigerator is there to reach the qubit without disturbing it. The design fits in a few formulas. The hard part is now in the materials, in making many junctions alike, and in wiring thousands of qubits into one cold space.</p>

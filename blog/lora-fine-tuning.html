@@ -39,7 +39,7 @@ if (location.hostname.endsWith("github.io")) {
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400;1,700&family=STIX+Two+Math&display=swap">
 <style>
 /* ===== Site header: the same in every post. Only this first line differs, so the header is as wide as the text. ===== */
 .site-header { width: min(100% - 48px, 760px); }
@@ -123,6 +123,13 @@ a{color:rgb(var(--b))}
 .refs li::before{content:"[" counter(ref) "]";position:absolute;left:0}
 .refs li:target{background:var(--code)}
 .back::before{content:"\21A9\FE0E"}
+
+/* ===== Formulas: keep this block the same in every post that has formulas ===== */
+math { font-family: "STIX Two Math", math; }
+math:not([display="block"]) mfrac > * { font-size: 0.85em; }
+.eq math { padding-block: 0.5em; }
+.bar { border-top: 0.06em solid; padding-top: 0.08em; }
+tr:has(mfrac) > * { vertical-align: baseline; }
 </style>
 </head>
 <body>
@@ -144,24 +151,24 @@ a{color:rgb(var(--b))}
   <p class="date">December 16, 2026</p>
 </header>
 
-<p class="abstract"><strong>Abstract.</strong> LoRA adapts a large language model by freezing its weights and training two thin matrices, <em>A</em> and <em>B</em>, for each chosen weight matrix. This post explains the update rule, shows the multiplication in an interactive figure, counts the parameters it saves, and gives a complete training script built on Hugging Face PEFT.</p>
+<p class="abstract"><strong>Abstract.</strong> LoRA adapts a large language model by freezing its weights and training two thin matrices, <math><mi>A</mi></math> and <math><mi>B</mi></math>, for each chosen weight matrix. This post explains the update rule, shows the multiplication in an interactive figure, counts the parameters it saves, and gives a complete training script built on Hugging Face PEFT.</p>
 
 <h2>Introduction</h2>
 <p>A large language model holds millions or billions of weights. Full fine-tuning updates all of them, which needs a lot of GPU memory for gradients and optimizer states <a class="cite" href="#ref-zero">[1]</a>, and produces a full-size copy of the model for every task <a class="cite" href="#ref-hu" data-at="Sec.&nbsp;1">[2, Sec.&nbsp;1]</a>.</p>
 <p><strong>LoRA</strong> (Low-Rank Adaptation), introduced by Hu et al. in 2021 <a class="cite" href="#ref-hu">[2]</a>, takes another route. It freezes the original weights and learns only a small correction.</p>
 
 <h2>The core idea</h2>
-<p>Take one weight matrix <em>W</em> of size <em>d × k</em>. Instead of changing it, LoRA adds the product of two thin matrices <a class="cite" href="#ref-hu" data-at="Sec.&nbsp;4.1">[2, Sec.&nbsp;4.1]</a>:</p>
-<div class="eq" id="eq-update"><span>W′ = W + (α / r) · B A</span></div>
-<p><em>B</em> has size <em>d × r</em>, <em>A</em> has size <em>r × k</em>, and the rank <em>r</em> is much smaller than <em>d</em> or <em>k</em>. The scaling factor <em>α / r</em> controls how strongly the update affects the model.</p>
-<p>At the start, <em>A</em> gets small random values and <em>B</em> is all zeros. So <em>BA</em> = 0, and training begins exactly from the pretrained model <a class="cite" href="#ref-hu" data-at="Sec.&nbsp;4.1">[2, Sec.&nbsp;4.1]</a>.</p>
+<p>Take one weight matrix <math><mi>W</mi></math> of size <math><mi>d</mi><mo>×</mo><mi>k</mi></math>. Instead of changing it, LoRA adds the product of two thin matrices <a class="cite" href="#ref-hu" data-at="Sec.&nbsp;4.1">[2, Sec.&nbsp;4.1]</a>:</p>
+<div class="eq" id="eq-update"><math display="block"><mi>W</mi><mo lspace="0" rspace="0">′</mo><mo>=</mo><mi>W</mi><mo>+</mo><mfrac><mi>α</mi><mi>r</mi></mfrac><mspace width="0.17em"/><mi>B</mi><mi>A</mi></math></div>
+<p><math><mi>B</mi></math> has size <math><mi>d</mi><mo>×</mo><mi>r</mi></math>, <math><mi>A</mi></math> has size <math><mi>r</mi><mo>×</mo><mi>k</mi></math>, and the rank <math><mi>r</mi></math> is much smaller than <math><mi>d</mi></math> or <math><mi>k</mi></math>. The scaling factor <math><mfrac><mi>α</mi><mi>r</mi></mfrac></math> controls how strongly the update affects the model.</p>
+<p>At the start, <math><mi>A</mi></math> gets small random values and <math><mi>B</mi></math> is all zeros. So <math><mi>B</mi><mi>A</mi><mo>=</mo><mn>0</mn></math>, and training begins exactly from the pretrained model <a class="cite" href="#ref-hu" data-at="Sec.&nbsp;4.1">[2, Sec.&nbsp;4.1]</a>.</p>
 
 <h2>See the multiplication</h2>
-<p>Here <em>d = k = 8</em>. Select any cell of the result in <a class="see" href="#fig-product">Figure 1</a> to see which row of <em>B</em> and which column of <em>A</em> create it.</p>
+<p>Here <math><mi>d</mi><mo>=</mo><mi>k</mi><mo>=</mo><mn>8</mn></math>. Select any cell of the result in <a class="see" href="#fig-product">Figure 1</a> to see which row of <math><mi>B</mi></math> and which column of <math><mi>A</mi></math> create it.</p>
 <div class="viz" id="fig-product" role="group" aria-labelledby="product-caption">
   <div class="controls">
-    <label>Rank r = <output id="rv">2</output> <input type="range" id="r" min="1" max="4" value="2"></label>
-    <label>α = <output id="av">2</output> <input type="range" id="al" min="1" max="8" value="2"></label>
+    <label>Rank <math><mi>r</mi></math> = <output id="rv">2</output> <input type="range" id="r" min="1" max="4" value="2"></label>
+    <label><math><mi>α</mi></math> = <output id="av">2</output> <input type="range" id="al" min="1" max="8" value="2"></label>
     <button id="train" type="button">Reset to before training</button>
   </div>
   <div class="row">
@@ -169,18 +176,18 @@ a{color:rgb(var(--b))}
     <span class="op">×</span>
     <figure><div class="grid" id="gA"></div><figcaption id="cA"></figcaption></figure>
     <span class="op">=</span>
-    <figure><div class="grid" id="gW"></div><figcaption>ΔW = (α/r) BA, 8 × 8</figcaption></figure>
+    <figure><div class="grid" id="gW"></div><figcaption><math><mi mathvariant="normal">Δ</mi><mi>W</mi></math>, 8 × 8</figcaption></figure>
   </div>
   <p id="calc" aria-live="polite"></p>
-  <p class="cap" id="product-caption">The update Δ<em>W</em> = (<em>α</em>/<em>r</em>)<em>BA</em> for an 8 × 8 weight matrix. The values are made up for illustration.</p>
+  <p class="cap" id="product-caption">The update <math><mi mathvariant="normal">Δ</mi><mi>W</mi><mo>=</mo><mfrac><mi>α</mi><mi>r</mi></mfrac><mspace width="0.17em"/><mi>B</mi><mi>A</mi></math> for an 8 × 8 weight matrix. The values are made up for illustration.</p>
 </div>
 
 <h2>How many parameters you save</h2>
-<p>A full update trains <em>d × k</em> values. LoRA trains only <em>r × (d + k)</em>. Try your own sizes, and <a class="see" href="#tab-count">Table 1</a> updates:</p>
+<p>A full update trains <math><mi>d</mi><mo>×</mo><mi>k</mi></math> values. LoRA trains only <math><mi>r</mi><mo>×</mo><mrow><mo stretchy="false">(</mo><mi>d</mi><mo>+</mo><mi>k</mi><mo stretchy="false">)</mo></mrow></math>. Try your own sizes, and <a class="see" href="#tab-count">Table 1</a> updates:</p>
 <p class="controls num">
-  <label>d <input type="number" id="d" value="4096" min="1"></label>
-  <label>k <input type="number" id="k" value="4096" min="1"></label>
-  <label>r <input type="number" id="rank" value="8" min="1"></label>
+  <label><math><mi>d</mi></math> <input type="number" id="d" value="4096" min="1"></label>
+  <label><math><mi>k</mi></math> <input type="number" id="k" value="4096" min="1"></label>
+  <label><math><mi>r</mi></math> <input type="number" id="rank" value="8" min="1"></label>
 </p>
 <table id="tab-count">
   <caption>Trainable values for one weight matrix of the size chosen above.</caption>
@@ -316,10 +323,10 @@ function draw() {
   grid($('gA'), A, '--a', 1, (i, j) => j === sj);
   grid($('gW'), W, '--w', 2 * s, (i, j) => i === si && j === sj, true);
 
-  $('cB').textContent = `B, 8 × ${r}`;
-  $('cA').textContent = `A, ${r} × 8`;
+  $('cB').innerHTML = `<math><mi>B</mi></math>, 8 × ${r}`;
+  $('cA').innerHTML = `<math><mi>A</mi></math>, ${r} × 8`;
   const terms = B[si].map((v, n) => `(${v.toFixed(1)} × ${A[n][sj].toFixed(1)})`).join(' + ');
-  $('calc').textContent = `ΔW[${si + 1}, ${sj + 1}] = (${alpha}/${r}) × [${terms}] = ${W[si][sj].toFixed(2)}`;
+  $('calc').innerHTML = `<math><mi mathvariant="normal">Δ</mi><msub><mi>W</mi><mrow><mn>${si + 1}</mn><mo>,</mo><mn>${sj + 1}</mn></mrow></msub></math> = <math><mfrac><mn>${alpha}</mn><mn>${r}</mn></mfrac></math> × [${terms}] = ${W[si][sj].toFixed(2)}`;
   $('train').textContent = trained ? 'Reset to before training' : 'Show after training';
 }
 

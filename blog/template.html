@@ -6,7 +6,8 @@
   2. Change the title and description just below, then the title, subtitle, date and abstract on the page.
   3. Write your sections. Delete the parts you do not need.
   4. Do not type numbers for sections, figures, tables, equations or citations. The page fills them in.
-  5. Add the post to index.html in this folder: copy one <li> there and change the link, title, date and category.
+  5. Write formulas with the math tags, not with / or typed symbols. The table “How to write a formula” shows the parts to copy.
+  6. Add the post to index.html in this folder: copy one <li> there and change the link, title, date and category.
      Write the link without .html: href="my-topic".
 -->
 <html lang="en">
@@ -50,7 +51,7 @@ if (location.hostname.endsWith("github.io")) {
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400;1,700&family=STIX+Two+Math&display=swap">
 <style>
 /* ===== Shared style: keep this block the same in every page that has it ===== */
 :root {
@@ -183,6 +184,13 @@ a.cite:visited, a.see:visited { color: var(--link); }
 .back { text-decoration: none; }
 .back::before { content: "\21A9\FE0E"; }
 .checked { color: var(--muted); font-size: 1rem; font-style: italic; }
+
+/* ===== Formulas: keep this block the same in every post that has formulas ===== */
+math { font-family: "STIX Two Math", math; }
+math:not([display="block"]) mfrac > * { font-size: 0.85em; }
+.eq math { padding-block: 0.5em; }
+.bar { border-top: 0.06em solid; padding-top: 0.08em; }
+tr:has(mfrac) > * { vertical-align: baseline; }
 </style>
 </head>
 <body>
@@ -226,8 +234,24 @@ a.cite:visited, a.see:visited { color: var(--link); }
     </figure>
 
     <p>Equations are numbered on the right. The line in the figure follows <a class="see" href="#eq-line"></a>:</p>
-    <div class="eq" id="eq-line"><span>y = m x + c</span></div>
-    <p>Explain every symbol. Here <em>m</em> is the slope, and <em>c</em> is the value of <em>y</em> where the line starts.</p>
+    <div class="eq" id="eq-line"><math display="block"><mi>y</mi><mo>=</mo><mi>m</mi><mi>x</mi><mo>+</mo><mi>c</mi></math></div>
+    <p>Explain every symbol. Here <math><mi>m</mi></math> is the slope, and <math><mi>c</mi></math> is the value of <math><mi>y</mi></math> where the line starts.</p>
+
+    <p>Write every formula between <code>&lt;math&gt;</code> and <code>&lt;/math&gt;</code>, also inside a sentence, such as <math><mi>m</mi><mo>=</mo><mfrac><mn>3</mn><mn>4</mn></mfrac></math>. <a class="see" href="#tab-math"></a> shows the parts. A part can sit inside another part.</p>
+
+    <div class="scroll"><table id="tab-math">
+      <caption>How to write a formula. An equation on its own line starts with <code>&lt;math display="block"&gt;</code>.</caption>
+      <thead><tr><th>Part</th><th>Shown as</th><th>Code inside the math tags</th></tr></thead>
+      <tbody>
+        <tr><td>Letter, number, sign</td><td><math><mi>y</mi><mo>=</mo><mn>2</mn></math></td><td><code>&lt;mi&gt;y&lt;/mi&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mn&gt;2&lt;/mn&gt;</code></td></tr>
+        <tr><td>Power</td><td><math><msup><mi>x</mi><mn>2</mn></msup></math></td><td><code>&lt;msup&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msup&gt;</code></td></tr>
+        <tr><td>Small letter below</td><td><math><msub><mi>V</mi><mn>1</mn></msub></math></td><td><code>&lt;msub&gt;&lt;mi&gt;V&lt;/mi&gt;&lt;mn&gt;1&lt;/mn&gt;&lt;/msub&gt;</code></td></tr>
+        <tr><td>Fraction</td><td><math><mfrac><mi>a</mi><mi>b</mi></mfrac></math></td><td><code>&lt;mfrac&gt;&lt;mi&gt;a&lt;/mi&gt;&lt;mi&gt;b&lt;/mi&gt;&lt;/mfrac&gt;</code></td></tr>
+        <tr><td>Several parts together</td><td><math><mfrac><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow><mn>2</mn></mfrac></math></td><td><code>&lt;mfrac&gt;&lt;mrow&gt;&lt;mi&gt;a&lt;/mi&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;mi&gt;b&lt;/mi&gt;&lt;/mrow&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/mfrac&gt;</code></td></tr>
+        <tr><td>Root</td><td><math><msqrt><mi>x</mi></msqrt></math></td><td><code>&lt;msqrt&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;/msqrt&gt;</code></td></tr>
+        <tr><td>Bar on top (NOT)</td><td><math><mrow class="bar"><mi>A</mi><mo>+</mo><mi>B</mi></mrow></math></td><td><code>&lt;mrow class="bar"&gt;&lt;mi&gt;A&lt;/mi&gt;&lt;mo&gt;+&lt;/mo&gt;&lt;mi&gt;B&lt;/mi&gt;&lt;/mrow&gt;</code></td></tr>
+      </tbody>
+    </table></div>
 
     <h2>Tables and Code</h2>
     <p><a class="see" href="#tab-names"></a> lists the names that connect the text to its figures, tables, equations and references. Choose any word after the dash, and use the same name in both places.</p>
