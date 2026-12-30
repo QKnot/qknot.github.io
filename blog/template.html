@@ -2,10 +2,12 @@
 <!--
   TEMPLATE FOR A NEW BLOG POST
   1. Copy this file inside the blog folder and give the copy a short name, such as my-topic.html.
+     Its address on the website is then /blog/my-topic, without .html.
   2. Change the title and description just below, then the title, subtitle, date and abstract on the page.
   3. Write your sections. Delete the parts you do not need.
   4. Do not type numbers for sections, figures, tables, equations or citations. The page fills them in.
   5. Add the post to index.html in this folder: copy one <li> there and change the link, title, date and category.
+     Write the link without .html: href="my-topic".
 -->
 <html lang="en">
 <head>
@@ -30,6 +32,21 @@
     root.dataset.theme = next;
   });
 })();
+</script>
+<script>
+/* Short addresses: this script is the same in every page. Links are written without .html, such as blog/mosfet.
+   On the website, an old address that ends in .html drops that ending. On your own computer, the links get .html back,
+   because only the website can open the short form. */
+if (location.hostname.endsWith("github.io")) {
+  const short = location.pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, "");
+  if (short !== location.pathname) history.replaceState(null, "", short + location.search + location.hash);
+} else {
+  addEventListener("DOMContentLoaded", () => document.querySelectorAll("a[href]").forEach(a => {
+    if (a.protocol !== location.protocol || a.host !== location.host || a.pathname === location.pathname) return;
+    if (a.pathname.endsWith("/")) a.pathname += "index.html";
+    else if (!/\.\w+$/.test(a.pathname)) a.pathname += ".html";
+  }));
+}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -170,11 +187,11 @@ a.cite:visited, a.see:visited { color: var(--link); }
 </head>
 <body>
 <header class="site-header">
-  <a class="site-name" href="../index.html">Rahul Kumar Ghosh</a>
+  <a class="site-name" href="../">Rahul Kumar Ghosh</a>
   <nav aria-label="Site">
-    <a href="../index.html">Home</a>
-    <a href="index.html">Blog</a>
-    <a href="../certificates.html">Certificates</a>
+    <a href="../">Home</a>
+    <a href="./">Blog</a>
+    <a href="../certificates">Certificates</a>
     <a href="../CV/cv.pdf">CV</a>
   </nav>
   <button class="theme" type="button" aria-label="Switch between white and dark" title="Switch between white and dark"></button>
@@ -258,7 +275,7 @@ int main() {
 </main>
 
 <footer class="site-footer">
-  <a href="index.html">All posts</a><br>
+  <a href="./">All posts</a><br>
   Rahul Kumar Ghosh<br>
   Department of Computer Science &amp; Engineering, KUET
 </footer>

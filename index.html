@@ -23,6 +23,21 @@
   });
 })();
 </script>
+<script>
+/* Short addresses: this script is the same in every page. Links are written without .html, such as blog/mosfet.
+   On the website, an old address that ends in .html drops that ending. On your own computer, the links get .html back,
+   because only the website can open the short form. */
+if (location.hostname.endsWith("github.io")) {
+  const short = location.pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, "");
+  if (short !== location.pathname) history.replaceState(null, "", short + location.search + location.hash);
+} else {
+  addEventListener("DOMContentLoaded", () => document.querySelectorAll("a[href]").forEach(a => {
+    if (a.protocol !== location.protocol || a.host !== location.host || a.pathname === location.pathname) return;
+    if (a.pathname.endsWith("/")) a.pathname += "index.html";
+    else if (!/\.\w+$/.test(a.pathname)) a.pathname += ".html";
+  }));
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400;1,700&display=swap">
@@ -194,8 +209,8 @@ main { position: relative; }
     </p>
     <ul class="links">
       <li><a href="CV/cv.pdf">Curriculum Vitae</a></li>
-      <li><a href="certificates.html">Certificates</a></li>
-      <li><a href="blog/index.html">Blog</a></li>
+      <li><a href="certificates">Certificates</a></li>
+      <li><a href="blog/">Blog</a></li>
       <li><a href="#academic">Academic</a></li>
       <li><a href="#problem-setting">Problem Setting</a></li>
     </ul>
@@ -239,7 +254,7 @@ main { position: relative; }
       <dt>B.Sc. in CSE</dt>
       <dd>
         Northern University of Business and Technology Khulna (NUBTK), 2022–2025<br>
-        CGPA 3.884 / 4.00, 152 credit hours <span class="nowrap">[ <a href="bsc-result.html">full result</a> ]</span><br>
+        CGPA 3.884 / 4.00, 152 credit hours <span class="nowrap">[ <a href="bsc-result">full result</a> ]</span><br>
         Thesis: <em>RadScribe: Explainable Dual-View Vision-Language Modeling for Parameter-Efficient Chest X-Ray Report Generation via LoRA</em>
       </dd>
     </dl>
@@ -270,7 +285,7 @@ main { position: relative; }
 
   <section id="cp">
     <h2>Competitive Programming</h2>
-    <p>Team results. IUPC stands for Inter-University Programming Contest. See also the <a href="certificates.html">certificates</a>.</p>
+    <p>Team results. IUPC stands for Inter-University Programming Contest. See also the <a href="certificates">certificates</a>.</p>
     <table class="stack contests">
       <thead>
         <tr><th>Contest</th><th>Team</th><th>Rank</th><th>Scope</th></tr>

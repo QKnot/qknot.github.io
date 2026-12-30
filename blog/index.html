@@ -23,6 +23,21 @@
   });
 })();
 </script>
+<script>
+/* Short addresses: this script is the same in every page. Links are written without .html, such as blog/mosfet.
+   On the website, an old address that ends in .html drops that ending. On your own computer, the links get .html back,
+   because only the website can open the short form. */
+if (location.hostname.endsWith("github.io")) {
+  const short = location.pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, "");
+  if (short !== location.pathname) history.replaceState(null, "", short + location.search + location.hash);
+} else {
+  addEventListener("DOMContentLoaded", () => document.querySelectorAll("a[href]").forEach(a => {
+    if (a.protocol !== location.protocol || a.host !== location.host || a.pathname === location.pathname) return;
+    if (a.pathname.endsWith("/")) a.pathname += "index.html";
+    else if (!/\.\w+$/.test(a.pathname)) a.pathname += ".html";
+  }));
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400;1,700&display=swap">
@@ -146,11 +161,11 @@ button:hover { border-color: var(--link); }
 </head>
 <body>
 <header class="site-header">
-  <a class="site-name" href="../index.html">Rahul Kumar Ghosh</a>
+  <a class="site-name" href="../">Rahul Kumar Ghosh</a>
   <nav aria-label="Site">
-    <a href="../index.html">Home</a>
-    <a href="index.html" aria-current="page">Blog</a>
-    <a href="../certificates.html">Certificates</a>
+    <a href="../">Home</a>
+    <a href="./" aria-current="page">Blog</a>
+    <a href="../certificates">Certificates</a>
     <a href="../CV/cv.pdf">CV</a>
   </nav>
   <button class="theme" type="button" aria-label="Switch between white and dark" title="Switch between white and dark"></button>
@@ -160,47 +175,47 @@ button:hover { border-color: var(--link); }
   <h1>Blog</h1>
   <div class="filter" id="filter" role="group" aria-label="Filter posts by category"></div>
 
-  <!-- To add a post: copy template.html, write the post in the copy, then copy one <li> here. Newest first.
+  <!-- To add a post: copy template.html, write the post in the copy, then copy one <li> here. Write its link without .html. Newest first.
        The category buttons and their counts are built from the "category" text in each entry. -->
   <ul class="posts" id="posts">
     <li>
-      <a href="superconducting-qubit.html">How a Superconducting Qubit Works</a>
+      <a href="superconducting-qubit">How a Superconducting Qubit Works</a>
       <p>December 30, 2026 · <span class="category">Quantum computing</span></p>
     </li>
     <li>
-      <a href="masters-entrance-topics.html">Undergrad Topics You Should Know for a Master’s Entrance Examination</a>
+      <a href="masters-entrance-topics">Undergrad Topics You Should Know for a Master’s Entrance Examination</a>
       <p>December 22, 2026 · <span class="category">Masters</span></p>
     </li>
     <li>
-      <a href="mosfet.html">The MOSFET: How It Works and How Logic Gates Are Built</a>
+      <a href="mosfet">The MOSFET: How It Works and How Logic Gates Are Built</a>
       <p>December 18, 2026 · <span class="category">Electronics</span></p>
     </li>
     <li>
-      <a href="linux-commands.html">Linux Commands in the Terminal</a>
+      <a href="linux-commands">Linux Commands in the Terminal</a>
       <p>December 17, 2026 · <span class="category">Linux</span></p>
     </li>
     <li>
-      <a href="lora-fine-tuning.html">Fine-Tuning an LLM with LoRA</a>
+      <a href="lora-fine-tuning">Fine-Tuning an LLM with LoRA</a>
       <p>December 16, 2026 · <span class="category">LLM</span></p>
     </li>
     <li>
-      <a href="cpp-lambda-functions.html">C++ Lambda Functions</a>
+      <a href="cpp-lambda-functions">C++ Lambda Functions</a>
       <p>December 12, 2026 · <span class="category">Programming</span></p>
     </li>
     <li>
-      <a href="kayastha-community.html">A Study of the Kayastha Community</a>
+      <a href="kayastha-community">A Study of the Kayastha Community</a>
       <p>December 11, 2026 · <span class="category">History</span></p>
     </li>
     <li>
-      <a href="heavy-metal.html">How Heavy Metal Was Born</a>
+      <a href="heavy-metal">How Heavy Metal Was Born</a>
       <p>August 23, 2026 · <span class="category">Music</span></p>
     </li>
     <li>
-      <a href="competitive-programming-resources.html">Competitive Programming Resources</a>
+      <a href="competitive-programming-resources">Competitive Programming Resources</a>
       <p>July 8, 2025 · <span class="category">Programming</span></p>
     </li>
     <li>
-      <a href="favorite-number.html">Favorite Number</a>
+      <a href="favorite-number">Favorite Number</a>
       <p>January 20, 2025 · <span class="category">Number theory</span></p>
     </li>
     <!-- Not published yet: polygon-problem-setting.html, music-recommendation.html -->
@@ -213,7 +228,7 @@ button:hover { border-color: var(--link); }
 </footer>
 
 <script>
-// Builds the category buttons from the list. A category can be linked to directly, e.g. index.html#programming
+// Builds the category buttons from the list. A category can be linked to directly, e.g. /blog/#programming
 const posts = [...document.querySelectorAll("#posts li")];
 const filter = document.getElementById("filter");
 const categoryOf = post => post.querySelector(".category").textContent;

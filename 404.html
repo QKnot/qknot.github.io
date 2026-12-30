@@ -136,11 +136,11 @@ button:hover { border-color: var(--link); }
 </head>
 <body>
 <header class="site-header">
-  <a class="site-name" href="index.html">Rahul Kumar Ghosh</a>
+  <a class="site-name" href="./">Rahul Kumar Ghosh</a>
   <nav aria-label="Site">
-    <a href="index.html">Home</a>
-    <a href="blog/index.html">Blog</a>
-    <a href="certificates.html">Certificates</a>
+    <a href="./">Home</a>
+    <a href="blog/">Blog</a>
+    <a href="certificates">Certificates</a>
     <a href="CV/cv.pdf">CV</a>
   </nav>
   <button class="theme" type="button" aria-label="Switch between white and dark" title="Switch between white and dark"></button>
@@ -148,7 +148,7 @@ button:hover { border-color: var(--link); }
 
 <main>
   <h1>Page not found</h1>
-  <p>This address does not exist. Try the <a href="index.html">home page</a>, the <a href="blog/index.html">blog</a> or the <a href="certificates.html">certificates</a>.</p>
+  <p>This address does not exist. Try the <a href="./">home page</a>, the <a href="blog/">blog</a> or the <a href="certificates">certificates</a>.</p>
 </main>
 
 <footer class="site-footer">
@@ -159,24 +159,26 @@ button:hover { border-color: var(--link); }
 <script>
 // GitHub Pages shows this file for any missing address. Old links are forwarded in two cases:
 //   1. the site used to be at qknot.github.io/Portfolio, so that part is removed
-//   2. these files moved when the folders were reorganized
+//   2. these files moved when the folders were reorganized, or people may guess the name "home"
 const moved = {
-  "Certificate/certificate.html": "certificates.html",
-  "Result/bsc-result.html": "bsc-result.html",
+  "Certificate/certificate.html": "certificates",
+  "Result/bsc-result.html": "bsc-result",
   "competitive-programming/SpeedforceMarathon0001.pdf": "assets/contests/speedforce-marathon-2025.pdf",
-  "Blog/blog.html": "blog/index.html",
-  "Blog/categories.html": "blog/index.html",
-  "Blog/content/Number-theory/FavouriteNumber.html": "blog/favorite-number.html",
-  "Blog/content/competitiveProgramming/cp.html": "blog/competitive-programming-resources.html",
-  "Blog/content/competitiveProgramming/cpProblemSetting.html": "blog/polygon-problem-setting.html",
-  "Blog/content/Heavy-metal/Heavy-metal.html": "blog/heavy-metal.html",
-  "Blog/content/History/A-study-of-kayastha/A-study-of-Kayastha.html": "blog/kayastha-community.html",
-  "Blog/content/cpp/cpp-lambda-functions-blog.html": "blog/cpp-lambda-functions.html",
-  "Blog/content/LLM/LoRA/lora-fine-tuning-blog.html": "blog/lora-fine-tuning.html",
-  "Blog/content/linux/linux-commands-blog.html": "blog/linux-commands.html",
-  "Blog/content/electronics/mosfet.html": "blog/mosfet.html",
-  "Blog/content/Masters/masters-blog.html": "blog/masters-entrance-topics.html",
-  "Blog/content/recomendation-music/re-music.html": "blog/music-recommendation.html"
+  "Blog/blog.html": "blog/",
+  "Blog/categories.html": "blog/",
+  "Blog/content/Number-theory/FavouriteNumber.html": "blog/favorite-number",
+  "Blog/content/competitiveProgramming/cp.html": "blog/competitive-programming-resources",
+  "Blog/content/competitiveProgramming/cpProblemSetting.html": "blog/polygon-problem-setting",
+  "Blog/content/Heavy-metal/Heavy-metal.html": "blog/heavy-metal",
+  "Blog/content/History/A-study-of-kayastha/A-study-of-Kayastha.html": "blog/kayastha-community",
+  "Blog/content/cpp/cpp-lambda-functions-blog.html": "blog/cpp-lambda-functions",
+  "Blog/content/LLM/LoRA/lora-fine-tuning-blog.html": "blog/lora-fine-tuning",
+  "Blog/content/linux/linux-commands-blog.html": "blog/linux-commands",
+  "Blog/content/electronics/mosfet.html": "blog/mosfet",
+  "Blog/content/Masters/masters-blog.html": "blog/masters-entrance-topics",
+  "Blog/content/recomendation-music/re-music.html": "blog/music-recommendation",
+  "home": "",
+  "blog/home": "blog/"
 };
 const path = location.pathname.replace(/^\/Portfolio(?=\/|$)\/*/, "/");
 const name = decodeURIComponent(path).slice(1);

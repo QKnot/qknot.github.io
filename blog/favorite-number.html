@@ -23,6 +23,21 @@
   });
 })();
 </script>
+<script>
+/* Short addresses: this script is the same in every page. Links are written without .html, such as blog/mosfet.
+   On the website, an old address that ends in .html drops that ending. On your own computer, the links get .html back,
+   because only the website can open the short form. */
+if (location.hostname.endsWith("github.io")) {
+  const short = location.pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, "");
+  if (short !== location.pathname) history.replaceState(null, "", short + location.search + location.hash);
+} else {
+  addEventListener("DOMContentLoaded", () => document.querySelectorAll("a[href]").forEach(a => {
+    if (a.protocol !== location.protocol || a.host !== location.host || a.pathname === location.pathname) return;
+    if (a.pathname.endsWith("/")) a.pathname += "index.html";
+    else if (!/\.\w+$/.test(a.pathname)) a.pathname += ".html";
+  }));
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400;1,700&display=swap">
@@ -166,11 +181,11 @@ a.cite:visited, a.see:visited { color: var(--link); }
 </head>
 <body>
 <header class="site-header">
-  <a class="site-name" href="../index.html">Rahul Kumar Ghosh</a>
+  <a class="site-name" href="../">Rahul Kumar Ghosh</a>
   <nav aria-label="Site">
-    <a href="../index.html">Home</a>
-    <a href="index.html">Blog</a>
-    <a href="../certificates.html">Certificates</a>
+    <a href="../">Home</a>
+    <a href="./">Blog</a>
+    <a href="../certificates">Certificates</a>
     <a href="../CV/cv.pdf">CV</a>
   </nav>
   <button class="theme" type="button" aria-label="Switch between white and dark" title="Switch between white and dark"></button>
@@ -224,7 +239,7 @@ a.cite:visited, a.see:visited { color: var(--link); }
 </main>
 
 <footer class="site-footer">
-  <a href="index.html">All posts</a><br>
+  <a href="./">All posts</a><br>
   Rahul Kumar Ghosh<br>
   Department of Computer Science &amp; Engineering, KUET
 </footer>
