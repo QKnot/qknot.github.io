@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How a Superconducting Qubit Works | Rahul Kumar Ghosh</title>
+<meta name="description" content="How a superconducting transmon qubit works in hardware: the Josephson junction, the design values, the chip layout, fabrication, control, readout and the refrigerator.">
+<script>
+/* White or dark page: this script is the same in every page.
+   A page follows the reader's phone or computer until the round button at the top is pressed. That choice is then remembered. */
+(() => {
+  const root = document.documentElement, device = matchMedia("(prefers-color-scheme: dark)");
+  const choice = () => { try { return localStorage.getItem("page-colour"); } catch { return null; } };
+  const show = () => { root.dataset.theme = choice() || (device.matches ? "dark" : "light"); };
+  show();
+  device.addEventListener("change", show);
+  ["pageshow", "storage"].forEach(name => addEventListener(name, show));
+  addEventListener("click", event => {
+    if (!event.target.closest(".theme")) return;
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("page-colour", next); } catch { /* storage is blocked: the choice lasts for this page only */ }
+    root.dataset.theme = next;
+  });
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+<style>
+/* ===== Shared style: keep this block the same in every page that has it ===== */
+:root {
+  --paper: #fff;
+  --ink: #1f1f1f;
+  --muted: #5f5f5f;
+  --accent: #0f6a97;
+  --link: #0b57a0;
+  --visited: #5a3d8a;
+  --rule: #d5dadf;
+  --wash: #f5f7f9;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+}
+/* The same colours for the dark page. Paper prints are always white. */
+@media screen {
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #1b1c1e;
+    --ink: #e4e4e2;
+    --muted: #b0b0ac;
+    --accent: #6db6dc;
+    --link: #8db8e6;
+    --visited: #bda9ea;
+    --rule: #3a3d41;
+    --wash: #25272a;
+  }
+}
+*, ::before, ::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.125rem/1.6 "Gentium Book Plus", Georgia, "Times New Roman", serif;
+  overflow-wrap: break-word;
+}
+.site-header, main, .site-footer { width: min(100% - 2.25rem, 42rem); margin-inline: auto; }
+main { padding: 2.25rem 0 3rem; }
+
+.site-header {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem;
+  padding: 0.9rem 0 0.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+.site-header nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-left: auto; }
+.site-header a { padding: 0.2rem 0; color: var(--link); text-decoration: none; }
+.site-header a:hover { text-decoration: underline; }
+.site-header .site-name { color: var(--accent); }
+.site-header a[aria-current] { color: var(--ink); }
+/* The round button that switches between white and dark. */
+.theme { align-self: center; width: 2.2rem; height: 2.1rem; margin: 0 -0.55rem 0 -0.8rem; padding: 0 0.55rem; border: 0; background: none; }
+.theme::before { content: ""; display: block; box-sizing: border-box; width: 1.1rem; height: 1.1rem; border: 1.5px solid; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+html:not([data-theme]) .theme { display: none; }
+@media (max-width: 34rem) { .site-header nav { order: 1; width: 100%; } }
+.site-footer {
+  padding: 1rem 0 2.5rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted); font-size: 1rem; text-align: center;
+}
+
+h1, h2 { color: var(--accent); font-weight: 400; line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(1.9rem, 6.5vw, 2.75rem); margin: 0 0 0.75rem; }
+h2 { font-size: 1.65rem; margin: 1.6em 0 0.4em; }
+h3 { font-size: 1.15rem; line-height: 1.35; margin: 1.6em 0 0.3em; }
+p { margin: 0 0 1em; }
+.subtitle { color: var(--muted); font-size: 1.2rem; font-style: italic; line-height: 1.4; margin: 0 0 0.4rem; }
+.date { color: var(--muted); font-style: italic; margin: 0 0 2rem; }
+
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+a:visited { color: var(--visited); }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+ul { list-style: square; }
+ul, ol { padding-left: 1.4em; margin: 0 0 1.2em; }
+li { margin: 0.4em 0; }
+
+table { width: 100%; border-collapse: collapse; border-block: 2px solid var(--ink); font-size: 1rem; line-height: 1.45; margin: 1.2em 0 1.6em; }
+th, td { padding: 0.4em 0.9em 0.4em 0; text-align: left; vertical-align: top; }
+thead th { border-bottom: 1px solid var(--ink); }
+tbody tr + tr > * { border-top: 1px solid var(--rule); }
+.scroll { overflow-x: auto; }
+
+code { font-family: var(--mono); font-size: 0.85em; background: var(--wash); padding: 0.1em 0.3em; border-radius: 3px; }
+pre { background: var(--wash); border: 1px solid var(--rule); margin: 0 0 1.4em; padding: 0.9rem 1rem; overflow-x: auto; font-size: 0.95rem; line-height: 1.55; }
+pre code { background: none; padding: 0; font-size: inherit; }
+blockquote { margin: 1.8em 0; padding-left: 1.2rem; border-left: 3px solid var(--accent); font-style: italic; }
+figure { margin: 1.8em 0; }
+figcaption { color: var(--muted); font-size: 1rem; font-style: italic; line-height: 1.45; margin-top: 0.5rem; }
+img { max-width: 100%; height: auto; }
+
+button { font: inherit; color: var(--link); background: var(--paper); border: 1px solid var(--rule); border-radius: 3px; padding: 0.2rem 0.8rem; cursor: pointer; }
+button:hover { border-color: var(--link); }
+
+/* Phones: tables marked "stack" show each row as a block, so nothing scrolls sideways. */
+@media (max-width: 40rem) {
+  .stack, .stack tbody, .stack tr, .stack td, .stack caption { display: block; }
+  .stack thead { position: absolute; clip-path: inset(50%); }
+  .stack tr { padding: 0.55rem 0; }
+  .stack tr + tr { border-top: 1px solid var(--rule); }
+  .stack tbody td { padding: 0; border: 0; }
+  .stack td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); }
+}
+@media print { .site-header, .site-footer, .theme { display: none; } }
+
+/* ===== This page only ===== */
+:root { --blue: #0b57a0; --orange: #c2571a; --metal: #c5ced6; --second: #8ea6ba; --base: #f3eee3; --resist: #dccbe6; }
+@media screen {
+  [data-theme="dark"] { --blue: #4f93d8; --orange: #d9763a; --metal: #56626d; --second: #3f6788; --base: #2c2a26; --resist: #5d4c6b; }
+}
+.rt { display: inline-block; border-top: 1px solid; padding: 0 0.15em; line-height: 1.35; }
+/* Drawings: blue is a computed curve, orange is the junction (or its oxide), grey is metal. */
+figure svg { display: block; width: 100%; max-width: 36rem; height: auto; margin-inline: auto; }
+svg text { fill: currentColor; font-size: 15px; }
+svg .s { font-size: 13.5px; }
+svg .b { font-weight: 700; }
+svg .i { font-style: italic; }
+svg .sub { font-size: 0.75em; }
+svg .l, svg .ax, svg .plate { fill: none; stroke: currentColor; stroke-width: 1.5; }
+svg .ax { stroke: var(--muted); stroke-width: 1; }
+svg .plate { stroke: var(--second); stroke-width: 6; }
+svg .thin { stroke-width: 1; }
+svg .dash { stroke: var(--muted); stroke-dasharray: 5 4; }
+svg .c0, svg .c1 { fill: none; stroke: var(--blue); stroke-width: 2.5; }
+svg .c1, svg .j { stroke: var(--orange); }
+svg .j { fill: none; stroke-width: 2.5; }
+svg .ox { fill: none; stroke: var(--orange); stroke-width: 5; }
+#fig-fab .ox { stroke-width: 3; }
+svg .dot { fill: currentColor; }
+svg .d0 { fill: var(--blue); }
+svg .d1 { fill: var(--orange); }
+svg .metal { fill: var(--metal); }
+svg .al2 { fill: var(--second); }
+svg .base { fill: var(--base); }
+svg .resist { fill: var(--resist); }
+svg .paper { fill: var(--paper); }
+svg .cut { fill: none; stroke: var(--base); }
+svg .wire { fill: none; stroke: var(--metal); }
+svg .box { fill: var(--paper); stroke: currentColor; }
+svg .amp { stroke: var(--orange); stroke-width: 2; }
+@media print { figure, table { break-inside: avoid; } }
+
+/* ===== Paper layout: keep this block the same in every post that has it ===== */
+.abstract { margin: 0 clamp(0rem, 4vw, 2rem) 2rem; font-size: 1rem; }
+main { counter-reset: sec fig tab eq; }
+h2:not(#references) { counter-increment: sec; }
+h2:not(#references)::before { content: counter(sec) "\2003"; }
+[id^="fig-"] { counter-increment: fig; }
+[id^="tab-"] { counter-increment: tab; }
+[id^="fig-"] figcaption::before { content: "Figure " counter(fig) ". "; }
+[id^="tab-"] caption::before { content: "Table " counter(tab) ". "; }
+.eq { counter-increment: eq; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin: 1.4em 0; font-size: 1.2rem; font-style: italic; overflow-x: auto; }
+.eq::before { content: ""; }
+.eq::after { content: "(" counter(eq) ")"; justify-self: end; font-size: 1.125rem; font-style: normal; }
+caption { color: var(--muted); font-size: 1rem; font-style: italic; line-height: 1.45; text-align: left; padding-bottom: 0.4rem; }
+.cite, .see { text-decoration: none; }
+.cite:hover, .see:hover { text-decoration: underline; }
+a.cite:visited, a.see:visited { color: var(--link); }
+.refs { list-style: none; padding: 0; counter-reset: ref; font-size: 1rem; line-height: 1.5; }
+.refs li { counter-increment: ref; position: relative; margin: 0.5em 0; padding-left: 2.6em; overflow-wrap: anywhere; }
+.refs li::before { content: "[" counter(ref) "]"; position: absolute; left: 0; }
+.refs li:target { background: var(--wash); }
+.back { text-decoration: none; }
+.back::before { content: "\21A9\FE0E"; }
+.checked { color: var(--muted); font-size: 1rem; font-style: italic; }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="site-name" href="../index.html">Rahul Kumar Ghosh</a>
+  <nav aria-label="Site">
+    <a href="../index.html">Home</a>
+    <a href="index.html">Blog</a>
+    <a href="../certificates.html">Certificates</a>
+    <a href="../CV/cv.pdf">CV</a>
+  </nav>
+  <button class="theme" type="button" aria-label="Switch between white and dark" title="Switch between white and dark"></button>
+</header>
+
+<main>
+  <article>
+    <h1>How a Superconducting Qubit Works</h1>
+    <p class="subtitle">From an Electrical Circuit to a Chip Inside a Refrigerator</p>
+    <p class="date">December 30, 2026</p>
+
+    <p class="abstract"><strong>Abstract.</strong> A superconducting qubit is an electrical circuit on a chip that behaves like an atom with two usable energy levels. This post explains the most common kind, the transmon, at the hardware level: the oscillator it starts from, the Josephson junction that turns it into a qubit, the values a designer chooses, the layout on the chip, the fabrication steps, and the wiring that controls and reads it at about 0.01 K. The energy levels in the figures and tables were computed for this post from the circuit’s own equation.</p>
+
+    <h2>Introduction</h2>
+    <p>A qubit needs two energy levels that can be separated from all others and controlled. Atoms have such levels by nature. A superconducting qubit gets them by design: it is a circuit made with the same kind of lithography as an ordinary chip, and its energy levels are set by the values of its circuit elements <a class="cite" href="#ref-krantz" data-at="Sec.&nbsp;I"></a>.</p>
+    <p>That a whole circuit can have quantum energy levels was shown in 1985, in a current-biased Josephson junction <a class="cite" href="#ref-martinis"></a>. This work earned John Clarke, Michel Devoret and John Martinis the 2025 Nobel Prize in Physics <a class="cite" href="#ref-nobel"></a>. In 1999 a group at NEC controlled the quantum state of a small superconducting circuit in time, using short voltage pulses <a class="cite" href="#ref-nakamura"></a>. The transmon followed in 2007 <a class="cite" href="#ref-koch"></a>, and it is now the most widely used design in experiments of this kind <a class="cite" href="#ref-blais" data-at="Sec.&nbsp;II"></a>. Other designs exist, such as the flux qubit and the fluxonium, but this post stays with the transmon.</p>
+
+    <h2>The Starting Point: A Circuit That Oscillates</h2>
+    <p>Connect an inductor <em>L</em> to a capacitor <em>C</em> and energy moves back and forth between them at the frequency</p>
+    <div class="eq" id="eq-lc"><span>f = 1 / (2π √<span class="rt">L C</span>)</span></div>
+    <p>In quantum mechanics this circuit can hold energy only in steps of <em>hf</em>, where <em>h</em> is Planck’s constant. The steps become visible under two conditions <a class="cite" href="#ref-blais" data-at="Sec.&nbsp;II.A"></a>:</p>
+    <ul>
+      <li><strong>Almost no loss.</strong> A normal metal has resistance, which would blur the levels. A superconductor carries current without resistance. Aluminium becomes superconducting below about 1.2 K <a class="cite" href="#ref-murray" data-at="Sec.&nbsp;4.1"></a>.</li>
+      <li><strong>Very low temperature.</strong> One step must be much larger than the thermal energy <em>k</em><sub>B</sub><em>T</em>. For a 5 GHz circuit, one step equals the thermal energy at 0.24 K, so the chip is kept at 0.01 to 0.02 K.</li>
+    </ul>
+    <p>One problem remains, shown on the left of <a class="see" href="#fig-circuit"></a>. All the steps are equal. A microwave signal that lifts the circuit from level 0 to level 1 will also lift it from 1 to 2, from 2 to 3, and so on. To use only two levels, the steps must be unequal. That takes a circuit element that is nonlinear and still loses no energy.</p>
+
+    <figure id="fig-circuit">
+      <svg viewBox="0 0 480 382" role="img" aria-label="Left: a loop with an inductor and a capacitor, and a parabola with equally spaced energy levels 5.25 gigahertz apart. Right: the inductor is replaced by a Josephson junction, and the energy curve is a cosine with levels 4.99, 4.70 and 4.39 gigahertz apart.">
+      <text x="120" y="18" text-anchor="middle" class="b">LC oscillator</text><text x="360" y="18" text-anchor="middle" class="b">Transmon qubit</text>
+      <path class="l" d="M75 52V40H165V72M165 80V112H75V100M150 72H180M150 80H180M75 52a8 8 0 0 1 0 16a8 8 0 0 1 0 16a8 8 0 0 1 0 16"/>
+      <text x="58" y="81" text-anchor="end" class="i">L</text><text x="188" y="81" text-anchor="start" class="i">C</text>
+      <path class="l" d="M315 64V40H405V72M405 80V112H315V88M390 72H420M390 80H420"/><path class="j" d="M303 64H327V88H303ZM303 64L327 88M327 64L303 88"/>
+      <text x="296" y="81" text-anchor="end">junction</text><text x="428" y="81" text-anchor="start" class="i">C</text>
+      <path class="ax" d="M14 356H226"/><text x="120" y="374" text-anchor="middle">phase <tspan class="i">φ</tspan> across the element</text>
+      <path class="ax" d="M254 356H466"/><text x="360" y="374" text-anchor="middle">phase <tspan class="i">φ</tspan> across the element</text>
+      <path class="c0" d="M56.3 150L59.5 169.5L62.7 188L65.9 205.5L69.1 222L72.3 237.5L75.4 252L78.6 265.5L81.8 278L85 289.5L88.2 300L91.4 309.5L94.5 318L97.7 325.5L100.9 332L104.1 337.5L107.3 342L110.5 345.5L113.6 348L116.8 349.5L120 350L123.2 349.5L126.4 348L129.5 345.5L132.7 342L135.9 337.5L139.1 332L142.3 325.5L145.5 318L148.6 309.5L151.8 300L155 289.5L158.2 278L161.4 265.5L164.6 252L167.7 237.5L170.9 222L174.1 205.5L177.3 188L180.5 169.5L183.7 150"/>
+      <path class="l dash" d="M296.3 150L299.5 169.5L302.7 188L305.9 205.5L309.1 222L312.3 237.5L315.4 252L318.6 265.5L321.8 278L325 289.5L328.2 300L331.4 309.5L334.5 318L337.7 325.5L340.9 332L344.1 337.5L347.3 342L350.5 345.5L353.6 348L356.8 349.5L360 350L363.2 349.5L366.4 348L369.5 345.5L372.7 342L375.9 337.5L379.1 332L382.3 325.5L385.5 318L388.6 309.5L391.8 300L395 289.5L398.2 278L401.4 265.5L404.6 252L407.7 237.5L410.9 222L414.1 205.5L417.3 188L420.5 169.5L423.7 150"/><path class="c0" d="M260 150L263.3 150.5L266.7 152.2L270 154.9L273.3 158.6L276.7 163.4L280 169.1L283.3 175.7L286.7 183.1L290 191.2L293.3 200L296.7 209.3L300 219.1L303.3 229.2L306.7 239.5L310 250L313.3 260.5L316.7 270.8L320 280.9L323.3 290.7L326.7 300L330 308.8L333.3 316.9L336.7 324.3L340 330.9L343.3 336.6L346.7 341.4L350 345.1L353.3 347.8L356.7 349.5L360 350L363.3 349.5L366.7 347.8L370 345.1L373.3 341.4L376.7 336.6L380 330.9L383.3 324.3L386.7 316.9L390 308.8L393.3 300L396.7 290.7L400 280.9L403.3 270.8L406.7 260.5L410 250L413.3 239.5L416.7 229.2L420 219.1L423.3 209.3L426.7 200L430 191.2L433.3 183.1L436.7 175.7L440 169.1L443.3 163.4L446.7 158.6L450 154.9L453.3 152.2L456.7 150.5L460 150"/>
+      <path class="l" d="M100.4 331H139.6"/><text x="148.6" y="337" text-anchor="start">|0⟩</text>
+      <text x="120" y="316.9" text-anchor="middle" class="s">5.25</text>
+      <path class="l" d="M86 292.9H154"/><text x="165" y="298.9" text-anchor="start">|1⟩</text>
+      <text x="120" y="278.8" text-anchor="middle" class="s">5.25 GHz</text>
+      <path class="l" d="M76.1 254.8H163.9"/><text x="174.9" y="260.8" text-anchor="start">|2⟩</text>
+      <text x="120" y="240.7" text-anchor="middle" class="s">5.25 GHz</text>
+      <path class="l" d="M68 216.7H172"/><text x="183" y="222.7" text-anchor="start">|3⟩</text>
+      <path class="l" d="M340.3 331.4H379.7"/><text x="388.7" y="337.4" text-anchor="start">|0⟩</text>
+      <text x="360" y="318.3" text-anchor="middle" class="s">4.99</text>
+      <path class="l" d="M324.9 295.2H395.1"/><text x="406.1" y="301.2" text-anchor="start">|1⟩</text>
+      <text x="360" y="283.2" text-anchor="middle" class="s">4.70 GHz</text>
+      <path class="l" d="M313.5 261.1H406.5"/><text x="417.5" y="267.1" text-anchor="start">|2⟩</text>
+      <text x="360" y="250.2" text-anchor="middle" class="s">4.38 GHz</text>
+      <path class="l" d="M303.4 229.3H416.6"/><text x="427.6" y="235.3" text-anchor="start">|3⟩</text>
+      </svg>
+      <figcaption>The circuit and its energy levels. Left: a plain oscillator has equal steps. Right: with a Josephson junction in place of the inductor, the energy curve becomes a cosine and each step is smaller than the one below it. The dashed curve is the oscillator’s parabola. Computed for the design in <a class="see" href="#tab-design"></a>.</figcaption>
+    </figure>
+
+    <h2>The Josephson Junction</h2>
+    <p>The nonlinear element is the Josephson junction: two superconductors separated by a very thin insulator, as in <a class="see" href="#fig-junction"></a>. In qubits it is usually aluminium, aluminium oxide, aluminium. The oxide is only about 1 to 2 nm thick <a class="cite" href="#ref-zeng"></a>.</p>
+
+    <figure id="fig-junction">
+      <svg viewBox="0 26 480 186" role="img" aria-label="Cross-section of a Josephson junction: a lower aluminium strip covered by a thin oxide, with an upper aluminium strip lying over its end. Cooper pairs cross the oxide where the strips overlap.">
+      <rect x="10" y="170" width="460" height="38" class="base"/>
+      <rect x="30" y="128" width="262" height="42" class="metal"/>
+      <path class="al2" d="M190 121V80H330L346 128H450V170H299V121Z"/>
+      <path class="ox" d="M30 124.5H295.5V170"/>
+      <ellipse cx="222" cy="102" rx="13" ry="7" class="l"/><circle cx="217" cy="102" r="2.8" class="dot"/><circle cx="227" cy="102" r="2.8" class="dot"/><ellipse cx="262" cy="102" rx="13" ry="7" class="l"/><circle cx="257" cy="102" r="2.8" class="dot"/><circle cx="267" cy="102" r="2.8" class="dot"/><ellipse cx="222" cy="150" rx="13" ry="7" class="l"/><circle cx="217" cy="150" r="2.8" class="dot"/><circle cx="227" cy="150" r="2.8" class="dot"/><ellipse cx="262" cy="150" rx="13" ry="7" class="l"/><circle cx="257" cy="150" r="2.8" class="dot"/><circle cx="267" cy="150" r="2.8" class="dot"/>
+      <path class="l" d="M242 94V156M237 149L242 157L247 149"/>
+      <path class="l thin" d="M90 122V62M190 66V58H296V66"/><text x="90" y="54" text-anchor="middle">oxide barrier</text><text x="243" y="48" text-anchor="middle">junction (the overlap)</text><text x="110" y="155" text-anchor="middle">aluminium</text><text x="385" y="155" text-anchor="middle">aluminium</text><text x="240" y="195" text-anchor="middle">silicon or sapphire</text>
+      </svg>
+      <figcaption>Cross-section of a junction, not to scale. The paired dots are Cooper pairs, which tunnel through the oxide where the two strips overlap.</figcaption>
+    </figure>
+
+    <p>In a superconductor the electrons move as Cooper pairs, and all the pairs share one quantum wave with a single phase. In 1962 Josephson predicted that pairs can tunnel through such a barrier <a class="cite" href="#ref-josephson"></a>. The current and the voltage depend on <em>φ</em>, the difference in phase between the two sides <a class="cite" href="#ref-krantz" data-at="Sec.&nbsp;II.A"></a>:</p>
+    <div class="eq" id="eq-josephson"><span>I = I<sub>c</sub> sin φ, &ensp; V = (Φ<sub>0</sub> / 2π) dφ/dt</span></div>
+    <p>Here <em>I</em><sub>c</sub> is the critical current, the largest current the junction can carry without a voltage, and Φ<sub>0</sub> = <em>h</em>/2<em>e</em> is the magnetic flux quantum. An inductor is defined by <em>V</em> = <em>L</em> d<em>I</em>/d<em>t</em>. Putting both relations into that definition gives</p>
+    <div class="eq" id="eq-lj"><span>L<sub>J</sub> = Φ<sub>0</sub> / (2π I<sub>c</sub> cos φ)</span></div>
+    <p>So the junction is an inductor whose value depends on its own phase. This is the nonlinearity we need, and it has no resistance.</p>
+
+    <h2>The Transmon</h2>
+    <p>Replace the inductor by a junction, keep a large capacitor beside it, and the circuit is a transmon. Its energy is <a class="cite" href="#ref-koch" data-at="Sec.&nbsp;II"></a></p>
+    <div class="eq" id="eq-h"><span>H = 4E<sub>C</sub> (n − n<sub>g</sub>)<sup>2</sup> − E<sub>J</sub> cos φ</span></div>
+    <p>The first term is the energy of the capacitor, where <em>n</em> counts the Cooper pairs that have crossed the junction. The second is the energy of the junction. Two design values control everything <a class="cite" href="#ref-krantz" data-at="Sec.&nbsp;II.A"></a>:</p>
+    <ul>
+      <li>the charging energy <em>E</em><sub>C</sub> = <em>e</em><sup>2</sup>/2<em>C</em>, set by the capacitor;</li>
+      <li>the Josephson energy <em>E</em><sub>J</sub> = Φ<sub>0</sub><em>I</em><sub>c</sub>/2π, set by the junction.</li>
+    </ul>
+    <p>When <em>E</em><sub>J</sub> is much larger than <em>E</em><sub>C</sub>, the first step is close to</p>
+    <div class="eq" id="eq-f01"><span>h f<sub>01</sub> ≈ √<span class="rt">8 E<sub>J</sub> E<sub>C</sub></span> − E<sub>C</sub></span></div>
+    <p>and the next step is smaller by about <em>E</em><sub>C</sub>. This difference is called the anharmonicity. It lets a microwave pulse at <em>f</em><sub>01</sub> move the circuit between levels 0 and 1 and mostly leave level 2 alone. Those two levels are the qubit, written |0⟩ and |1⟩.</p>
+
+    <h3>Why the Capacitor Is So Large</h3>
+    <p>The term <em>n</em><sub>g</sub> in <a class="see" href="#eq-h"></a> is stray charge near the circuit. It drifts, and nobody controls it. In a small circuit this drift moves the energy levels, so the qubit loses its timing. The transmon’s answer is a large capacitor, which makes <em>E</em><sub>C</sub> small. As <em>E</em><sub>J</sub>/<em>E</em><sub>C</sub> grows, the sensitivity to charge falls exponentially, while the anharmonicity falls only slowly <a class="cite" href="#ref-koch"></a>. <a class="see" href="#fig-dispersion"></a> and <a class="see" href="#tab-ratio"></a> show the effect.</p>
+
+    <figure id="fig-dispersion">
+      <svg viewBox="0 0 480 262" role="img" aria-label="Three plots of the lowest three energy levels against stray charge. At a ratio of 1 the levels swing strongly, at 10 only the upper level does, and at 50 all three are flat.">
+      <text x="102" y="18" text-anchor="middle"><tspan class="i">E</tspan><tspan class="sub" dy="3">J</tspan><tspan dy="-3"> / </tspan><tspan class="i">E</tspan><tspan class="sub" dy="3">C</tspan><tspan dy="-3"> = 1</tspan></text>
+      <path class="ax" d="M36 34V212H168M32 205H36M32 78.1H36M36 212V216M102.0 212V216M168 212V216"/>
+      <text x="29" y="210" text-anchor="end" class="s">0</text><text x="29" y="83.1" text-anchor="end" class="s">2</text>
+      <text x="36" y="230" text-anchor="middle" class="s">−1</text>
+      <text x="102" y="230" text-anchor="middle" class="s">0</text>
+      <text x="168" y="230" text-anchor="middle" class="s">1</text>
+      <path class="c0" d="M36 205L37.6 205L39.3 204.9L40.9 204.7L42.6 204.4L44.2 204.1L45.9 203.7L47.6 203.3L49.2 202.8L50.8 202.2L52.5 201.6L54.2 200.9L55.8 200.2L57.4 199.5L59.1 198.7L60.8 198L62.4 197.2L64.1 196.6L65.7 196.1L67.4 195.7L69 195.6L70.7 195.7L72.3 196.1L74 196.6L75.6 197.2L77.2 198L78.9 198.7L80.6 199.5L82.2 200.2L83.9 200.9L85.5 201.6L87.2 202.2L88.8 202.8L90.5 203.3L92.1 203.7L93.8 204.1L95.4 204.4L97.1 204.7L98.7 204.9L100.4 205L102 205L103.7 205L105.3 204.9L107 204.7L108.6 204.4L110.2 204.1L111.9 203.7L113.5 203.3L115.2 202.8L116.9 202.2L118.5 201.6L120.2 200.9L121.8 200.2L123.5 199.5L125.1 198.7L126.8 198L128.4 197.2L130.1 196.6L131.7 196.1L133.4 195.7L135 195.6L136.7 195.7L138.3 196.1L140 196.6L141.6 197.2L143.2 198L144.9 198.7L146.6 199.5L148.2 200.2L149.9 200.9L151.5 201.6L153.2 202.2L154.8 202.8L156.5 203.3L158.1 203.7L159.8 204.1L161.4 204.4L163.1 204.7L164.7 204.9L166.3 205L168 205"/>
+      <path class="c0" d="M36 139.9L37.6 142.2L39.3 145.1L40.9 148L42.6 150.9L44.2 153.6L45.9 156.3L47.6 158.8L49.2 161.3L50.8 163.7L52.5 165.9L54.2 168.1L55.8 170.1L57.4 172.1L59.1 173.9L60.8 175.5L62.4 176.9L64.1 178.1L65.7 179L67.4 179.6L69 179.8L70.7 179.6L72.3 179L74 178.1L75.6 176.9L77.2 175.5L78.9 173.9L80.6 172.1L82.2 170.1L83.9 168.1L85.5 165.9L87.2 163.7L88.8 161.3L90.5 158.8L92.1 156.3L93.8 153.6L95.4 150.9L97.1 148L98.7 145.1L100.4 142.2L102 139.9L103.7 142.2L105.3 145.1L107 148L108.6 150.9L110.2 153.6L111.9 156.3L113.5 158.8L115.2 161.3L116.9 163.7L118.5 165.9L120.2 168.1L121.8 170.1L123.5 172.1L125.1 173.9L126.8 175.5L128.4 176.9L130.1 178.1L131.7 179L133.4 179.6L135 179.8L136.7 179.6L138.3 179L140 178.1L141.6 176.9L143.2 175.5L144.9 173.9L146.6 172.1L148.2 170.1L149.9 168.1L151.5 165.9L153.2 163.7L154.8 161.3L156.5 158.8L158.1 156.3L159.8 153.6L161.4 150.9L163.1 148L164.7 145.1L166.3 142.2L168 139.9"/>
+      <path class="l" d="M36 138L37.6 135.7L39.3 132.5L40.9 129.2L42.6 125.7L44.2 122.2L45.9 118.7L47.6 115L49.2 111.3L50.8 107.4L52.5 103.5L54.2 99.5L55.8 95.5L57.4 91.3L59.1 87.1L60.8 82.8L62.4 78.4L64.1 73.9L65.7 69.4L67.4 64.7L69 60.1L70.7 64.7L72.3 69.4L74 73.9L75.6 78.4L77.2 82.8L78.9 87.1L80.6 91.3L82.2 95.5L83.9 99.5L85.5 103.5L87.2 107.4L88.8 111.3L90.5 115L92.1 118.7L93.8 122.2L95.4 125.7L97.1 129.2L98.7 132.5L100.4 135.7L102 138L103.7 135.7L105.3 132.5L107 129.2L108.6 125.7L110.2 122.2L111.9 118.7L113.5 115L115.2 111.3L116.9 107.4L118.5 103.5L120.2 99.5L121.8 95.5L123.5 91.3L125.1 87.1L126.8 82.8L128.4 78.4L130.1 73.9L131.7 69.4L133.4 64.7L135 60.1L136.7 64.7L138.3 69.4L140 73.9L141.6 78.4L143.2 82.8L144.9 87.1L146.6 91.3L148.2 95.5L149.9 99.5L151.5 103.5L153.2 107.4L154.8 111.3L156.5 115L158.1 118.7L159.8 122.2L161.4 125.7L163.1 129.2L164.7 132.5L166.3 135.7L168 138"/>
+      <text x="102" y="197" text-anchor="middle" class="s">|0⟩</text>
+      <text x="135" y="164.8" text-anchor="middle" class="s">|1⟩</text>
+      <text x="135" y="106.1" text-anchor="middle" class="s">|2⟩</text>
+      <text x="254" y="18" text-anchor="middle"><tspan class="i">E</tspan><tspan class="sub" dy="3">J</tspan><tspan dy="-3"> / </tspan><tspan class="i">E</tspan><tspan class="sub" dy="3">C</tspan><tspan dy="-3"> = 10</tspan></text>
+      <path class="ax" d="M188 34V212H320M184 205H188M184 61.5H188M188 212V216M254.0 212V216M320 212V216"/>
+      <text x="181" y="210" text-anchor="end" class="s">0</text><text x="181" y="66.5" text-anchor="end" class="s">4</text>
+      <text x="188" y="230" text-anchor="middle" class="s">−1</text>
+      <text x="254" y="230" text-anchor="middle" class="s">0</text>
+      <text x="320" y="230" text-anchor="middle" class="s">1</text>
+      <path class="c0" d="M188 205L189.7 205L191.3 205L192.9 205L194.6 205L196.2 205L197.9 205L199.6 205L201.2 205L202.8 205L204.5 205L206.2 204.9L207.8 204.9L209.4 204.9L211.1 204.9L212.8 204.9L214.4 204.9L216.1 204.9L217.7 204.9L219.3 204.9L221 204.9L222.7 204.9L224.3 204.9L225.9 204.9L227.6 204.9L229.2 204.9L230.9 204.9L232.6 204.9L234.2 204.9L235.9 204.9L237.5 205L239.2 205L240.8 205L242.4 205L244.1 205L245.8 205L247.4 205L249.1 205L250.7 205L252.4 205L254 205L255.7 205L257.3 205L258.9 205L260.6 205L262.2 205L263.9 205L265.6 205L267.2 205L268.9 205L270.5 205L272.1 204.9L273.8 204.9L275.5 204.9L277.1 204.9L278.8 204.9L280.4 204.9L282.1 204.9L283.7 204.9L285.4 204.9L287 204.9L288.6 204.9L290.3 204.9L292 204.9L293.6 204.9L295.2 204.9L296.9 204.9L298.6 204.9L300.2 204.9L301.9 204.9L303.5 205L305.1 205L306.8 205L308.5 205L310.1 205L311.8 205L313.4 205L315.1 205L316.7 205L318.4 205L320 205"/>
+      <path class="c0" d="M188 134.2L189.7 134.2L191.3 134.2L192.9 134.3L194.6 134.4L196.2 134.5L197.9 134.6L199.6 134.8L201.2 135L202.8 135.1L204.5 135.3L206.2 135.5L207.8 135.6L209.4 135.8L211.1 135.9L212.8 136L214.4 136.1L216.1 136.2L217.7 136.3L219.3 136.3L221 136.3L222.7 136.3L224.3 136.3L225.9 136.2L227.6 136.1L229.2 136L230.9 135.9L232.6 135.8L234.2 135.6L235.9 135.5L237.5 135.3L239.2 135.1L240.8 135L242.4 134.8L244.1 134.6L245.8 134.5L247.4 134.4L249.1 134.3L250.7 134.2L252.4 134.2L254 134.2L255.7 134.2L257.3 134.2L258.9 134.3L260.6 134.4L262.2 134.5L263.9 134.6L265.6 134.8L267.2 135L268.9 135.1L270.5 135.3L272.1 135.5L273.8 135.6L275.5 135.8L277.1 135.9L278.8 136L280.4 136.1L282.1 136.2L283.7 136.3L285.4 136.3L287 136.3L288.6 136.3L290.3 136.3L292 136.2L293.6 136.1L295.2 136L296.9 135.9L298.6 135.8L300.2 135.6L301.9 135.5L303.5 135.3L305.1 135.1L306.8 135L308.5 134.8L310.1 134.6L311.8 134.5L313.4 134.4L315.1 134.3L316.7 134.2L318.4 134.2L320 134.2"/>
+      <path class="l" d="M188 86.2L189.7 86.1L191.3 85.9L192.9 85.6L194.6 85.1L196.2 84.6L197.9 83.9L199.6 83.1L201.2 82.2L202.8 81.2L204.5 80.1L206.2 78.9L207.8 77.7L209.4 76.5L211.1 75.2L212.8 74L214.4 72.8L216.1 71.8L217.7 70.9L219.3 70.4L221 70.2L222.7 70.4L224.3 70.9L225.9 71.8L227.6 72.8L229.2 74L230.9 75.2L232.6 76.5L234.2 77.7L235.9 78.9L237.5 80.1L239.2 81.2L240.8 82.2L242.4 83.1L244.1 83.9L245.8 84.6L247.4 85.1L249.1 85.6L250.7 85.9L252.4 86.1L254 86.2L255.7 86.1L257.3 85.9L258.9 85.6L260.6 85.1L262.2 84.6L263.9 83.9L265.6 83.1L267.2 82.2L268.9 81.2L270.5 80.1L272.1 78.9L273.8 77.7L275.5 76.5L277.1 75.2L278.8 74L280.4 72.8L282.1 71.8L283.7 70.9L285.4 70.4L287 70.2L288.6 70.4L290.3 70.9L292 71.8L293.6 72.8L295.2 74L296.9 75.2L298.6 76.5L300.2 77.7L301.9 78.9L303.5 80.1L305.1 81.2L306.8 82.2L308.5 83.1L310.1 83.9L311.8 84.6L313.4 85.1L315.1 85.6L316.7 85.9L318.4 86.1L320 86.2"/>
+      <text x="254" y="197" text-anchor="middle" class="s">|0⟩</text>
+      <text x="254" y="126.2" text-anchor="middle" class="s">|1⟩</text>
+      <text x="287" y="63.2" text-anchor="middle" class="s">|2⟩</text>
+      <text x="406" y="18" text-anchor="middle"><tspan class="i">E</tspan><tspan class="sub" dy="3">J</tspan><tspan dy="-3"> / </tspan><tspan class="i">E</tspan><tspan class="sub" dy="3">C</tspan><tspan dy="-3"> = 50</tspan></text>
+      <path class="ax" d="M340 34V212H472M336 205H340M336 55H340M340 212V216M406.0 212V216M472 212V216"/>
+      <text x="333" y="210" text-anchor="end" class="s">0</text><text x="333" y="60" text-anchor="end" class="s">10</text>
+      <text x="340" y="230" text-anchor="middle" class="s">−1</text>
+      <text x="406" y="230" text-anchor="middle" class="s">0</text>
+      <text x="472" y="230" text-anchor="middle" class="s">1</text>
+      <path class="c0" d="M340 205L341.6 205L343.3 205L344.9 205L346.6 205L348.2 205L349.9 205L351.6 205L353.2 205L354.9 205L356.5 205L358.1 205L359.8 205L361.4 205L363.1 205L364.8 205L366.4 205L368.1 205L369.7 205L371.4 205L373 205L374.6 205L376.3 205L377.9 205L379.6 205L381.2 205L382.9 205L384.6 205L386.2 205L387.9 205L389.5 205L391.1 205L392.8 205L394.4 205L396.1 205L397.8 205L399.4 205L401.1 205L402.7 205L404.4 205L406 205L407.6 205L409.3 205L410.9 205L412.6 205L414.2 205L415.9 205L417.6 205L419.2 205L420.9 205L422.5 205L424.1 205L425.8 205L427.5 205L429.1 205L430.8 205L432.4 205L434.1 205L435.7 205L437.4 205L439 205L440.6 205L442.3 205L444 205L445.6 205L447.2 205L448.9 205L450.6 205L452.2 205L453.9 205L455.5 205L457.1 205L458.8 205L460.5 205L462.1 205L463.8 205L465.4 205L467.1 205L468.7 205L470.4 205L472 205"/>
+      <path class="c0" d="M340 134L341.6 134L343.3 134L344.9 134L346.6 134L348.2 134L349.9 134L351.6 134L353.2 134L354.9 134L356.5 134L358.1 134L359.8 134L361.4 134L363.1 134L364.8 134L366.4 134L368.1 134L369.7 134L371.4 134L373 134L374.6 134L376.3 134L377.9 134L379.6 134L381.2 134L382.9 134L384.6 134L386.2 134L387.9 134L389.5 134L391.1 134L392.8 134L394.4 134L396.1 134L397.8 134L399.4 134L401.1 134L402.7 134L404.4 134L406 134L407.6 134L409.3 134L410.9 134L412.6 134L414.2 134L415.9 134L417.6 134L419.2 134L420.9 134L422.5 134L424.1 134L425.8 134L427.5 134L429.1 134L430.8 134L432.4 134L434.1 134L435.7 134L437.4 134L439 134L440.6 134L442.3 134L444 134L445.6 134L447.2 134L448.9 134L450.6 134L452.2 134L453.9 134L455.5 134L457.1 134L458.8 134L460.5 134L462.1 134L463.8 134L465.4 134L467.1 134L468.7 134L470.4 134L472 134"/>
+      <path class="l" d="M340 67.2L341.6 67.2L343.3 67.2L344.9 67.2L346.6 67.2L348.2 67.2L349.9 67.2L351.6 67.2L353.2 67.2L354.9 67.2L356.5 67.2L358.1 67.2L359.8 67.2L361.4 67.2L363.1 67.2L364.8 67.2L366.4 67.2L368.1 67.2L369.7 67.2L371.4 67.2L373 67.2L374.6 67.2L376.3 67.2L377.9 67.2L379.6 67.2L381.2 67.2L382.9 67.2L384.6 67.2L386.2 67.2L387.9 67.2L389.5 67.2L391.1 67.2L392.8 67.2L394.4 67.2L396.1 67.2L397.8 67.2L399.4 67.2L401.1 67.2L402.7 67.2L404.4 67.2L406 67.2L407.6 67.2L409.3 67.2L410.9 67.2L412.6 67.2L414.2 67.2L415.9 67.2L417.6 67.2L419.2 67.2L420.9 67.2L422.5 67.2L424.1 67.2L425.8 67.2L427.5 67.2L429.1 67.2L430.8 67.2L432.4 67.2L434.1 67.2L435.7 67.2L437.4 67.2L439 67.2L440.6 67.2L442.3 67.2L444 67.2L445.6 67.2L447.2 67.2L448.9 67.2L450.6 67.2L452.2 67.2L453.9 67.2L455.5 67.2L457.1 67.2L458.8 67.2L460.5 67.2L462.1 67.2L463.8 67.2L465.4 67.2L467.1 67.2L468.7 67.2L470.4 67.2L472 67.2"/>
+      <text x="406" y="197" text-anchor="middle" class="s">|0⟩</text>
+      <text x="406" y="126" text-anchor="middle" class="s">|1⟩</text>
+      <text x="406" y="59.2" text-anchor="middle" class="s">|2⟩</text>
+      <text x="240" y="254" text-anchor="middle">stray charge <tspan class="i">n</tspan><tspan class="sub" dy="3">g</tspan><tspan dy="-3">, in Cooper pairs</tspan></text><text x="2" y="26" text-anchor="start" class="s">GHz</text>
+      </svg>
+      <figcaption>The three lowest energy levels against stray charge, for <em>E</em><sub>C</sub>/<em>h</em> = 250 MHz. At a ratio of 50 the levels are flat. The vertical scale is different in each plot.</figcaption>
+    </figure>
+
+    <table id="tab-ratio" class="stack">
+      <caption>The same circuit at different ratios, computed from <a class="see" href="#eq-h"></a> with <em>E</em><sub>C</sub>/<em>h</em> = 250 MHz. The shift is the largest change in <em>f</em><sub>01</sub> that stray charge can cause. Frequency and anharmonicity are taken at <em>n</em><sub>g</sub> = 1/2.</caption>
+      <thead><tr><th><em>E</em><sub>J</sub>/<em>E</em><sub>C</sub></th><th><em>f</em><sub>01</sub></th><th>Shift from charge</th><th>Anharmonicity</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Ratio">1</td><td data-label="Frequency">0.25 GHz</td><td data-label="Shift from charge">776 MHz</td><td data-label="Anharmonicity">+1638 MHz</td></tr>
+        <tr><td data-label="Ratio">10</td><td data-label="Frequency">1.91 GHz</td><td data-label="Shift from charge">63 MHz</td><td data-label="Anharmonicity">−68 MHz</td></tr>
+        <tr><td data-label="Ratio">20</td><td data-label="Frequency">2.88 GHz</td><td data-label="Shift from charge">4.4 MHz</td><td data-label="Anharmonicity">−288 MHz</td></tr>
+        <tr><td data-label="Ratio">50</td><td data-label="Frequency">4.74 GHz</td><td data-label="Shift from charge">9.9 kHz</td><td data-label="Anharmonicity">−287 MHz</td></tr>
+        <tr><td data-label="Ratio">100</td><td data-label="Frequency">6.81 GHz</td><td data-label="Shift from charge">6 Hz</td><td data-label="Anharmonicity">−274 MHz</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Choosing the Values</h2>
+    <p>Typical transmons have a frequency of 3 to 6 GHz, an anharmonicity of 100 to 300 MHz and a ratio of at least 50 <a class="cite" href="#ref-krantz" data-at="Sec.&nbsp;II.B"></a>. <a class="see" href="#tab-design"></a> works through one design with a target of 5 GHz.</p>
+
+    <table id="tab-design" class="stack">
+      <caption>One transmon design, worked out from the formulas above.</caption>
+      <thead><tr><th>Quantity</th><th>Value</th><th>Where it comes from</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Charging energy</strong> <em>E</em><sub>C</sub>/<em>h</em></td><td>250 MHz</td><td>Chosen, to set the anharmonicity</td></tr>
+        <tr><td><strong>Total capacitance</strong> <em>C</em></td><td>77 fF</td><td><em>e</em><sup>2</sup>/2<em>E</em><sub>C</sub></td></tr>
+        <tr><td><strong>Josephson energy</strong> <em>E</em><sub>J</sub>/<em>h</em></td><td>13.8 GHz</td><td><a class="see" href="#eq-f01"></a> with <em>f</em><sub>01</sub> = 5 GHz; the ratio is 55</td></tr>
+        <tr><td><strong>Critical current</strong> <em>I</em><sub>c</sub></td><td>28 nA</td><td>2π<em>E</em><sub>J</sub>/Φ<sub>0</sub></td></tr>
+        <tr><td><strong>Junction inductance</strong> <em>L</em><sub>J</sub></td><td>11.9 nH</td><td><a class="see" href="#eq-lj"></a> at <em>φ</em> = 0</td></tr>
+        <tr><td><strong>Junction resistance when warm</strong></td><td>about 10 kΩ</td><td>πΔ/2<em>eI</em><sub>c</sub>, with a superconducting gap Δ of 0.18 meV</td></tr>
+        <tr><td><strong>Exact first step</strong> <em>f</em><sub>01</sub></td><td>4.99 GHz</td><td>Solving <a class="see" href="#eq-h"></a> numerically</td></tr>
+        <tr><td><strong>Exact second step</strong> <em>f</em><sub>12</sub></td><td>4.70 GHz</td><td>Solving <a class="see" href="#eq-h"></a> numerically</td></tr>
+      </tbody>
+    </table>
+
+    <p>On the chip, only two things produce all these numbers: the shape of the capacitor, and the junction, through its area and oxide thickness. The resistance row is useful in practice. By the Ambegaokar–Baratoff relation <a class="cite" href="#ref-ab"></a>, the critical current follows from the junction’s ordinary resistance. A plain resistance measurement at room temperature can therefore predict the qubit’s frequency before the chip is ever cooled. IBM researchers did this with a typical error of 14.5 MHz <a class="cite" href="#ref-hertzberg"></a>.</p>
+
+    <h3>Making the Frequency Adjustable</h3>
+    <p>If one junction is replaced by two in a loop, called a SQUID, a magnetic flux Φ through the loop changes the effective <em>E</em><sub>J</sub>. For two equal junctions,</p>
+    <div class="eq" id="eq-squid"><span>E<sub>J</sub>(Φ) = E<sub>J</sub>(0) |cos(πΦ/Φ<sub>0</sub>)|</span></div>
+    <p>A small current in a nearby wire then tunes the qubit, as <a class="see" href="#fig-squid"></a> shows. The price is a new sensitivity to magnetic noise. At zero flux the curve is flat, so small flux changes have almost no effect there <a class="cite" href="#ref-krantz" data-at="Secs.&nbsp;II.B, III.C"></a>. This point is called the sweet spot.</p>
+
+    <figure id="fig-squid">
+      <svg viewBox="0 0 480 234" role="img" aria-label="Left: a loop with two Josephson junctions and magnetic flux through it. Right: the qubit frequency is highest, about 5 gigahertz, at zero flux and falls on both sides.">
+      <path class="l" d="M85 50V24M85 160V186M85 50H45V160H85H125V50H85"/><rect x="33" y="93" width="24" height="24" class="paper"/><rect x="113" y="93" width="24" height="24" class="paper"/><path class="j" d="M33 93H57V117H33ZM33 93L57 117M57 93L33 117M113 93H137V117H113ZM113 93L137 117M137 93L113 117"/>
+      <circle cx="85" cy="98" r="9" class="l"/><circle cx="85" cy="98" r="2.5" class="dot"/>
+      <text x="85" y="130" text-anchor="middle">flux Φ</text>
+      <path class="ax" d="M205 29.2V186H455M201 154H205M201 102H205M201 50H205M210 186V190M270 186V190M330 186V190M390 186V190M450 186V190"/>
+      <text x="197" y="159" text-anchor="end" class="s">3</text>
+      <text x="197" y="107" text-anchor="end" class="s">4</text>
+      <text x="197" y="55" text-anchor="end" class="s">5</text>
+      <text x="210" y="204" text-anchor="middle" class="s">−0.4</text>
+      <text x="270" y="204" text-anchor="middle" class="s">−0.2</text>
+      <text x="330" y="204" text-anchor="middle" class="s">0</text>
+      <text x="390" y="204" text-anchor="middle" class="s">0.2</text>
+      <text x="450" y="204" text-anchor="middle" class="s">0.4</text>
+      <path class="c0" d="M210 172.7L214 163.2L218 154.3L222 146.1L226 138.3L230 131L234 124.2L238 117.8L242 111.7L246 106L250 100.6L254 95.5L258 90.8L262 86.3L266 82.1L270 78.3L274 74.6L278 71.3L282 68.2L286 65.4L290 62.8L294 60.5L298 58.4L302 56.6L306 55L310 53.7L314 52.6L318 51.8L322 51.2L326 50.8L330 50.7L334 50.8L338 51.2L342 51.8L346 52.6L350 53.7L354 55L358 56.6L362 58.4L366 60.5L370 62.8L374 65.4L378 68.2L382 71.3L386 74.6L390 78.3L394 82.1L398 86.3L402 90.8L406 95.5L410 100.6L414 106L418 111.7L422 117.8L426 124.2L430 131L434 138.3L438 146.1L442 154.3L446 163.2L450 172.7"/><circle cx="330" cy="50.7" r="5" class="d0"/><text x="330" y="74.7" text-anchor="middle">sweet spot</text><text x="330" y="226" text-anchor="middle">flux <tspan class="i">Φ</tspan> / <tspan class="i">Φ</tspan><tspan class="sub" dy="3">0</tspan></text><text x="205" y="20" text-anchor="middle" class="s">frequency, GHz</text>
+      </svg>
+      <figcaption>A SQUID and the qubit frequency it gives, computed for the design in <a class="see" href="#tab-design"></a>.</figcaption>
+    </figure>
+
+    <h2>The Layout on the Chip</h2>
+    <p><a class="see" href="#fig-chip"></a> shows how the circuit looks from above. It follows the “Xmon”, a cross-shaped transmon published in 2013 <a class="cite" href="#ref-barends"></a>. Nearly everything is one flat film of metal with gaps cut into it. The capacitor is the cross facing the surrounding metal, and each arm has its own job. <a class="see" href="#tab-parts"></a> lists the parts.</p>
+
+    <figure id="fig-chip">
+      <svg viewBox="0 0 480 440" role="img" aria-label="Top view of a qubit chip. A cross-shaped capacitor sits in the middle. Its top arm faces a folded readout resonator next to a feedline, its left arm faces the XY line, its right arm faces a line to the next qubit, and its bottom arm ends in a SQUID beside the Z line.">
+      <rect width="480" height="440" class="metal"/><path d="M0 40H480" class="cut" stroke-width="15"/><path d="M110 70H330A11 11 0 0 1 330 92H150A11 11 0 0 0 150 114H330A11 11 0 0 1 330 136H240V168M216 200V168H264V200" class="cut" stroke-width="15"/><path d="M0 270H138" class="cut" stroke-width="15"/><path d="M336 270H480" class="cut" stroke-width="15"/><path d="M326 270H340" class="cut" stroke-width="15"/><path d="M292 440V404H226" class="cut" stroke-width="15"/><path d="M240 180V360M150 270H330" class="cut" stroke-width="34"/><rect x="208" y="340" width="64" height="50" class="base"/><path d="M0 40H480" class="wire" stroke-width="5"/><path d="M110 70H330A11 11 0 0 1 330 92H150A11 11 0 0 0 150 114H330A11 11 0 0 1 330 136H240V168M216 200V168H264V200" class="wire" stroke-width="5"/><path d="M0 270H130" class="wire" stroke-width="5"/><path d="M336 270H480" class="wire" stroke-width="5"/><path d="M292 440V404H222" class="wire" stroke-width="5"/><path d="M240 190V353M160 270H320" class="wire" stroke-width="15"/><path d="M240 345V354H221V379H259V354H240M240 379V392" class="wire" stroke-width="5"/><path class="base" d="M217 362H225V371H217ZM255 362H263V371H255Z"/><path class="j" d="M215 361L227 372M227 361L215 372M253 361L265 372M265 361L253 372"/><g class="on"><text x="470" y="64" text-anchor="end">feedline</text><text x="354" y="118" text-anchor="start">readout</text><text x="354" y="135" text-anchor="start">resonator</text><text x="12" y="254" text-anchor="start">XY line</text><text x="264" y="226" text-anchor="start">capacitor</text><text x="264" y="243" text-anchor="start">(the cross)</text><text x="468" y="254" text-anchor="end">to the next qubit</text><text x="280" y="371" text-anchor="start">SQUID</text><text x="308" y="424" text-anchor="start">Z line</text><text x="12" y="424" text-anchor="start">ground plane</text></g>
+      </svg>
+      <figcaption>Top view of a cross-shaped transmon, not to scale. Grey is metal, the gaps in it are bare substrate, and the orange crosses are the two junctions. Drawn after the device in <a class="cite" href="#ref-barends"></a>.</figcaption>
+    </figure>
+
+    <table id="tab-parts" class="stack">
+      <caption>The parts around one qubit, with values from the Xmon device <a class="cite" href="#ref-barends"></a>.</caption>
+      <thead><tr><th>Part</th><th>What it does</th><th>Value in the device</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Cross</strong></td><td>The capacitor, which sets <em>E</em><sub>C</sub></td><td>Arms 130 or 165 µm long</td></tr>
+        <tr><td><strong>SQUID</strong></td><td>The two junctions, which set <em>E</em><sub>J</sub></td><td>Each junction 0.30 × 0.20 µm</td></tr>
+        <tr><td><strong>XY line</strong></td><td>Brings the microwave pulses that change the state</td><td>Coupled by only 60 aF</td></tr>
+        <tr><td><strong>Z line</strong></td><td>Carries the current that tunes the frequency</td><td>Mutual inductance 2.2 pH</td></tr>
+        <tr><td><strong>Readout resonator</strong></td><td>Reports the state to the outside</td><td>6.4 to 6.7 GHz, coupled at about 40 MHz</td></tr>
+        <tr><td><strong>Bus</strong></td><td>Links the qubit to its neighbours</td><td>A second resonator</td></tr>
+      </tbody>
+    </table>
+
+    <p>The weak coupling of the XY line is deliberate. Any wire that can drive the qubit can also drain it. At 60 aF, about a thousandth of the qubit’s own capacitance, a pulse can still flip the state in 10 ns, while the estimated lifetime limit from the wire is 0.3 ms <a class="cite" href="#ref-barends"></a>.</p>
+
+    <h2>How the Chip Is Made</h2>
+    <p>The large parts and the junctions are normally made in separate stages, because the junctions are hundreds of times smaller. The steps below follow a 2025 process from Princeton that uses tantalum on silicon <a class="cite" href="#ref-bland" data-at="Methods"></a>.</p>
+    <ol>
+      <li><strong>Clean the wafer.</strong> High-resistivity silicon is cleaned with acids, and the oxide on its surface is removed.</li>
+      <li><strong>Deposit the metal.</strong> A tantalum film is sputtered over the whole surface. Other groups use aluminium or niobium.</li>
+      <li><strong>Pattern the large parts.</strong> Light-sensitive resist is exposed in the shape of the pattern, and a chlorine plasma etches away the unprotected metal. This leaves the capacitors, resonators and lines.</li>
+      <li><strong>Write the junction mask.</strong> Two layers of resist are added, and an electron beam draws the tiny junction pattern.</li>
+      <li><strong>Make the junctions.</strong> In one vacuum system, 20 nm of aluminium is deposited at an angle, oxygen is let in for 15 minutes to grow the barrier, and 70 nm of aluminium is deposited from a second angle.</li>
+      <li><strong>Lift off the rest.</strong> A solvent dissolves the resist and carries away the metal on top of it.</li>
+    </ol>
+    <p>Step 5 is the clever part. Two overlapping strips with an oxide between them seem to need two masks and perfect alignment. Tilting the wafer does it with one mask, a method Dolan described in 1977 <a class="cite" href="#ref-dolan"></a>. <a class="see" href="#fig-fab"></a> shows the version with a hanging bridge of resist. In another version, called Manhattan style, the two strips cross at a right angle and no bridge is needed <a class="cite" href="#ref-murray" data-at="Sec.&nbsp;5.2"></a>.</p>
+
+    <figure id="fig-fab">
+      <svg viewBox="0 0 480 366" role="img" aria-label="Four cross-sections. First, a resist mask with a hanging bridge. Second, aluminium arrives at a slant from the left and lands shifted to the right. Third, after oxidation, aluminium arrives from the other side and lands shifted to the left. Fourth, the resist is gone and the two layers overlap only where the bridge was.">
+      <defs><marker id="tip" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="currentColor"/></marker></defs>
+      <g transform="translate(2 24)"><text x="0" y="-8" text-anchor="start">1. Resist mask with a bridge</text><rect x="0" y="130" width="230" height="22" class="base"/><path class="resist" d="M0 62H51V70H20V130H0ZM97 62H133V70H97ZM230 62H179V70H210V130H230Z"/><path class="l thin" d="M115 60V40"/><text x="115" y="34" text-anchor="middle">bridge</text></g>
+      <g transform="translate(248 24)"><text x="0" y="-8" text-anchor="start">2. First aluminium, tilted</text><rect x="0" y="130" width="230" height="22" class="base"/><path class="resist" d="M0 62H51V70H20V130H0ZM97 62H133V70H97ZM230 62H179V70H210V130H230Z"/><path class="metal" d="M79 122H125V130H79ZM161 122H207V130H161Z"/><path class="metal" d="M0 55H51V62H0ZM97 55H133V62H97ZM179 55H230V62H179Z"/><path class="l" d="M60 14L74 46" marker-end="url(#tip)"/><path class="l" d="M142 14L156 46" marker-end="url(#tip)"/></g>
+      <g transform="translate(2 210)"><text x="0" y="-8" text-anchor="start">3. Oxygen, then the second</text><rect x="0" y="130" width="230" height="22" class="base"/><path class="resist" d="M0 62H51V70H20V130H0ZM97 62H133V70H97ZM230 62H179V70H210V130H230Z"/><path class="metal" d="M79 122H125V130H79ZM161 122H207V130H161Z"/><path class="ox" d="M79 120.5H126V130M161 120.5H208V130"/><path class="al2" d="M23 118H69V130H23ZM105 119V107H129L134 118H151V130H127V119Z"/><path class="metal" d="M0 55H51V62H0ZM97 55H133V62H97ZM179 55H230V62H179Z"/><path class="al2" d="M0 44H51V55H0ZM97 44H133V55H97ZM179 44H230V55H179Z"/><path class="l" d="M88 4L74 36" marker-end="url(#tip)"/><path class="l" d="M170 4L156 36" marker-end="url(#tip)"/></g>
+      <g transform="translate(248 210)"><text x="0" y="-8" text-anchor="start">4. Resist lifted off</text><rect x="0" y="130" width="230" height="22" class="base"/><path class="metal" d="M79 122H125V130H79ZM161 122H207V130H161Z"/><path class="ox" d="M79 120.5H126V130M161 120.5H208V130"/><path class="al2" d="M23 118H69V130H23ZM105 119V107H129L134 118H151V130H127V119Z"/><path class="l thin" d="M115 102V76"/><text x="115" y="68" text-anchor="middle">junction</text></g>
+      </svg>
+      <figcaption>Making a junction with one mask, in cross-section and not to scale. Each opening is printed twice, shifted right and then left. The two prints overlap only under the bridge, with the oxide (orange) between them.</figcaption>
+    </figure>
+
+    <p>The oxide is hard to repeat exactly, and the frequency depends on it. In one set of IBM qubits the frequencies had a standard deviation of 132 MHz as made. Heating single junctions with a laser reduced this to 14 MHz <a class="cite" href="#ref-hertzberg"></a>.</p>
+    <p>Industrial methods are arriving too. In 2024 a team at imec made transmons on 300 mm wafers with only optical lithography and etching, with no tilted deposition. Of the 400 qubits they tested, 394 worked <a class="cite" href="#ref-vandamme"></a>. The finished wafer is cut into small chips, and each chip is wire-bonded into a package.</p>
+
+    <h2>Controlling and Reading the Qubit</h2>
+    <h3>Gates on One Qubit</h3>
+    <p>A single-qubit gate is a short microwave pulse on the XY line at <em>f</em><sub>01</sub>. The strength and length of the pulse set how far the state rotates, and the phase of the microwave sets the axis <a class="cite" href="#ref-krantz" data-at="Sec.&nbsp;IV.D"></a>. A rotation about the third axis needs no pulse at all: the control software shifts the phase of every later pulse.</p>
+    <p>The anharmonicity limits the speed. A shorter pulse covers a wider range of frequencies, and if it reaches <em>f</em><sub>12</sub> it pushes the qubit into level 2. A correction called DRAG, a second signal shaped like the slope of the first, cancels most of this leakage <a class="cite" href="#ref-motzoi"></a>.</p>
+
+    <h3>Gates on Two Qubits</h3>
+    <p>Neighbouring qubits are joined by a small capacitor or a resonator. In one common gate, the controlled-Z, a pulse on the Z line tunes one qubit until the state |11⟩ meets the state |20⟩, in which one qubit sits in its level 2. The two states interact, and after the right time only |11⟩ has gained a minus sign <a class="cite" href="#ref-krantz" data-at="Sec.&nbsp;IV.F"></a>. Many chips place a third, tunable circuit between the qubits. At one setting its effect cancels the direct coupling, so the link can be switched off between gates <a class="cite" href="#ref-yan"></a>.</p>
+
+    <h3>Readout</h3>
+    <p>The qubit is never measured directly. Its resonator is tuned far from the qubit’s frequency, so the two do not exchange energy. The state of the qubit still shifts the resonator slightly, up for one state and down for the other <a class="cite" href="#ref-krantz" data-at="Sec.&nbsp;V.A"></a>. A weak microwave signal sent to the resonator comes back with a different phase in each case, as <a class="see" href="#fig-readout"></a> shows.</p>
+
+    <figure id="fig-readout">
+      <svg viewBox="0 0 480 264" role="img" aria-label="Two falling phase curves shifted sideways from each other. At the middle frequency the curve for state 0 is at plus 90 degrees and the curve for state 1 is at minus 90 degrees.">
+      <path class="ax" d="M62 20V216H450M58 208H62M58 163H62M58 118H62M58 73H62M58 28H62M69 216V220M131 216V220M193 216V220M255 216V220M317 216V220M379 216V220M441 216V220"/>
+      <text x="54" y="213" text-anchor="end" class="s">−180°</text>
+      <text x="54" y="168" text-anchor="end" class="s">−90°</text>
+      <text x="54" y="123" text-anchor="end" class="s">0°</text>
+      <text x="54" y="78" text-anchor="end" class="s">90°</text>
+      <text x="54" y="33" text-anchor="end" class="s">180°</text>
+      <text x="69" y="235" text-anchor="middle" class="s">−3</text>
+      <text x="131" y="235" text-anchor="middle" class="s">−2</text>
+      <text x="193" y="235" text-anchor="middle" class="s">−1</text>
+      <text x="255" y="235" text-anchor="middle" class="s">0</text>
+      <text x="317" y="235" text-anchor="middle" class="s">1</text>
+      <text x="379" y="235" text-anchor="middle" class="s">2</text>
+      <text x="441" y="235" text-anchor="middle" class="s">3</text>
+      <path class="l dash" d="M255 20V216"/><path class="c1" d="M69 39.3L72.1 39.5L75.2 39.8L78.3 40L81.4 40.3L84.5 40.5L87.6 40.8L90.7 41.1L93.8 41.4L96.9 41.7L100 42L103.1 42.4L106.2 42.7L109.3 43.1L112.4 43.5L115.5 43.9L118.6 44.4L121.7 44.9L124.8 45.4L127.9 45.9L131 46.4L134.1 47L137.2 47.7L140.3 48.3L143.4 49L146.5 49.8L149.6 50.6L152.7 51.5L155.8 52.4L158.9 53.5L162 54.6L165.1 55.8L168.2 57.1L171.3 58.5L174.4 60L177.5 61.7L180.6 63.5L183.7 65.6L186.8 67.8L189.9 70.3L193 73L196.1 76L199.2 79.3L202.3 83L205.4 87L208.5 91.4L211.6 96.2L214.7 101.3L217.8 106.7L220.9 112.3L224 118L227.1 123.7L230.2 129.3L233.3 134.7L236.4 139.8L239.5 144.6L242.6 149L245.7 153L248.8 156.7L251.9 160L255 163L258.1 165.7L261.2 168.2L264.3 170.4L267.4 172.5L270.5 174.3L273.6 176L276.7 177.5L279.8 178.9L282.9 180.2L286 181.4L289.1 182.5L292.2 183.6L295.3 184.5L298.4 185.4L301.5 186.2L304.6 187L307.7 187.7L310.8 188.3L313.9 189L317 189.6L320.1 190.1L323.2 190.6L326.3 191.1L329.4 191.6L332.5 192.1L335.6 192.5L338.7 192.9L341.8 193.3L344.9 193.6L348 194L351.1 194.3L354.2 194.6L357.3 194.9L360.4 195.2L363.5 195.5L366.6 195.7L369.7 196L372.8 196.2L375.9 196.5L379 196.7L382.1 196.9L385.2 197.1L388.3 197.3L391.4 197.5L394.5 197.7L397.6 197.9L400.7 198L403.8 198.2L406.9 198.4L410 198.5L413.1 198.7L416.2 198.8L419.3 199L422.4 199.1L425.5 199.3L428.6 199.4L431.7 199.5L434.8 199.6L437.9 199.8L441 199.9"/><path class="c0" d="M69 36.1L72.1 36.2L75.2 36.4L78.3 36.5L81.4 36.6L84.5 36.7L87.6 36.9L90.7 37L93.8 37.2L96.9 37.3L100 37.5L103.1 37.6L106.2 37.8L109.3 38L112.4 38.1L115.5 38.3L118.6 38.5L121.7 38.7L124.8 38.9L127.9 39.1L131 39.3L134.1 39.5L137.2 39.8L140.3 40L143.4 40.3L146.5 40.5L149.6 40.8L152.7 41.1L155.8 41.4L158.9 41.7L162 42L165.1 42.4L168.2 42.7L171.3 43.1L174.4 43.5L177.5 43.9L180.6 44.4L183.7 44.9L186.8 45.4L189.9 45.9L193 46.4L196.1 47L199.2 47.7L202.3 48.3L205.4 49L208.5 49.8L211.6 50.6L214.7 51.5L217.8 52.4L220.9 53.5L224 54.6L227.1 55.8L230.2 57.1L233.3 58.5L236.4 60L239.5 61.7L242.6 63.5L245.7 65.6L248.8 67.8L251.9 70.3L255 73L258.1 76L261.2 79.3L264.3 83L267.4 87L270.5 91.4L273.6 96.2L276.7 101.3L279.8 106.7L282.9 112.3L286 118L289.1 123.7L292.2 129.3L295.3 134.7L298.4 139.8L301.5 144.6L304.6 149L307.7 153L310.8 156.7L313.9 160L317 163L320.1 165.7L323.2 168.2L326.3 170.4L329.4 172.5L332.5 174.3L335.6 176L338.7 177.5L341.8 178.9L344.9 180.2L348 181.4L351.1 182.5L354.2 183.6L357.3 184.5L360.4 185.4L363.5 186.2L366.6 187L369.7 187.7L372.8 188.3L375.9 189L379 189.6L382.1 190.1L385.2 190.6L388.3 191.1L391.4 191.6L394.5 192.1L397.6 192.5L400.7 192.9L403.8 193.3L406.9 193.6L410 194L413.1 194.3L416.2 194.6L419.3 194.9L422.4 195.2L425.5 195.5L428.6 195.7L431.7 196L434.8 196.2L437.9 196.5L441 196.7"/><circle cx="255" cy="73" r="5" class="d0"/><circle cx="255" cy="163" r="5" class="d1"/>
+      <text x="300" y="60" text-anchor="start">qubit in |0⟩</text><text x="208" y="186" text-anchor="end">qubit in |1⟩</text><text x="263" y="32" text-anchor="start" class="s">probe here</text>
+      <text x="255" y="256" text-anchor="middle">probe frequency, in resonator linewidths from the middle</text><text x="66" y="12" text-anchor="start" class="s">phase of the reflected signal</text>
+      </svg>
+      <figcaption>The phase of the signal reflected from the resonator, for the two qubit states. Here the two resonances are one linewidth apart, so at the middle frequency the phases differ by 180°. Computed for an ideal resonator with no loss inside it.</figcaption>
+    </figure>
+
+    <p>The returning signal holds only a few photons, so it needs excellent amplifiers. In a 2017 experiment, the state was read correctly with a fidelity of 98.25% in 48 ns and 99.2% in 88 ns <a class="cite" href="#ref-walter"></a>.</p>
+
+    <h2>The Refrigerator and Its Wiring</h2>
+    <p>The chip sits at the bottom of a dilution refrigerator, a set of metal plates that get colder from top to bottom. Every wire from the control electronics must reach the chip without bringing heat or noise with it. <a class="see" href="#fig-fridge"></a> shows a typical arrangement, based on a system built at ETH Zurich <a class="cite" href="#ref-krinner"></a>.</p>
+
+    <figure id="fig-fridge">
+      <svg viewBox="0 0 480 452" role="img" aria-label="The six temperature stages of a dilution refrigerator, from 300 kelvin at the top to 0.01 kelvin at the bottom. The XY and readout input lines pass 20 decibel attenuators at three stages. The Z line has one attenuator and a filter. The output line passes a first amplifier, isolators, a circulator and a HEMT amplifier.">
+      <path class="plate" d="M112 50H478"/><text x="0" y="48" text-anchor="start" class="s">Room</text><text x="0" y="65" text-anchor="start" class="s">300 K</text>
+      <path class="plate" d="M112 112H478"/><text x="0" y="110" text-anchor="start" class="s">50 K stage</text><text x="0" y="127" text-anchor="start" class="s">35 K</text>
+      <path class="plate" d="M112 174H478"/><text x="0" y="172" text-anchor="start" class="s">4 K stage</text><text x="0" y="189" text-anchor="start" class="s">3 K</text>
+      <path class="plate" d="M112 236H478"/><text x="0" y="234" text-anchor="start" class="s">Still</text><text x="0" y="251" text-anchor="start" class="s">0.9 K</text>
+      <path class="plate" d="M112 298H478"/><text x="0" y="296" text-anchor="start" class="s">Cold plate</text><text x="0" y="313" text-anchor="start" class="s">0.08 K</text>
+      <path class="plate" d="M112 360H478"/><text x="0" y="358" text-anchor="start" class="s">Mixing chamber</text><text x="0" y="375" text-anchor="start" class="s">0.01 K</text>
+      <path class="l" d="M150 28V424M236 28V424M322 28V424M424 424V28"/>
+      <text x="150" y="18" text-anchor="middle">XY line</text>
+      <text x="236" y="18" text-anchor="middle">Z line</text>
+      <text x="322" y="18" text-anchor="middle">readout in</text>
+      <text x="424" y="18" text-anchor="middle">readout out</text>
+      <rect x="123.0" y="161" width="54" height="26" rx="3" class="box"/><text x="150" y="179" text-anchor="middle" class="s">−20 dB</text>
+      <rect x="123.0" y="285" width="54" height="26" rx="3" class="box"/><text x="150" y="303" text-anchor="middle" class="s">−20 dB</text>
+      <rect x="123.0" y="347" width="54" height="26" rx="3" class="box"/><text x="150" y="365" text-anchor="middle" class="s">−20 dB</text>
+      <rect x="295.0" y="161" width="54" height="26" rx="3" class="box"/><text x="322" y="179" text-anchor="middle" class="s">−20 dB</text>
+      <rect x="295.0" y="285" width="54" height="26" rx="3" class="box"/><text x="322" y="303" text-anchor="middle" class="s">−20 dB</text>
+      <rect x="295.0" y="347" width="54" height="26" rx="3" class="box"/><text x="322" y="365" text-anchor="middle" class="s">−20 dB</text>
+      <rect x="209.0" y="161" width="54" height="26" rx="3" class="box"/><text x="236" y="179" text-anchor="middle" class="s">−20 dB</text><rect x="209.0" y="347" width="54" height="26" rx="3" class="box"/><text x="236" y="365" text-anchor="middle" class="s">filter</text><rect x="376.0" y="161" width="96" height="26" rx="3" class="box amp"/><text x="424" y="179" text-anchor="middle" class="s">HEMT, +40 dB</text><rect x="386.0" y="285" width="76" height="26" rx="3" class="box"/><text x="424" y="303" text-anchor="middle" class="s">circulator</text><rect x="386.0" y="331" width="76" height="26" rx="3" class="box"/><text x="424" y="349" text-anchor="middle" class="s">isolators</text><rect x="386.0" y="361" width="76" height="26" rx="3" class="box amp"/><text x="424" y="379" text-anchor="middle" class="s">TWPA</text>
+      <rect x="112" y="414" width="366" height="34" rx="3" class="metal"/><g class="on"><text x="295" y="436" text-anchor="middle">qubit chip in a shielded package</text></g>
+      </svg>
+      <figcaption>Wiring for one qubit, simplified from <a class="cite" href="#ref-krinner"></a>. The temperatures are rounded values for the refrigerator in that paper. Orange boxes are amplifiers; TWPA and HEMT are the names of the two types.</figcaption>
+    </figure>
+
+    <p>The attenuators look wasteful, since they throw away 99% of the signal at each of three stages. They are there for the noise. At 5 GHz, a cable at room temperature carries about 1250 thermal photons per unit of bandwidth, enough to scramble the qubit at once. Each 20 dB attenuator reduces the signal and the noise by 100 and adds only the small noise of its own cold stage. Working through the three stages gives about 24 photons after the 4 K stage, 0.3 after the cold plate and 0.003 at the chip, which agrees with the level of 10<sup>−3</sup> that the paper aims for <a class="cite" href="#ref-krinner" data-at="Sec.&nbsp;2.2"></a>. The pulses are simply made stronger at the top to make up for the loss.</p>
+    <p>The output line has the opposite problem. Its signal is already weak, so it gets amplifiers in place of attenuators. Isolators and a circulator let the signal go up but stop amplifier noise from coming down to the chip <a class="cite" href="#ref-krinner" data-at="Sec.&nbsp;3.4"></a>.</p>
+
+    <h2>What Limits the Qubit</h2>
+    <p>Two times describe how long a qubit is useful. <em>T</em><sub>1</sub> is how long it stays in |1⟩ before losing its energy. <em>T</em><sub>2</sub> is how long it keeps its phase, and it can never be longer than 2<em>T</em><sub>1</sub> <a class="cite" href="#ref-krantz" data-at="Sec.&nbsp;III.B"></a>. The main causes of loss are physical, and each has a hardware remedy:</p>
+    <ul>
+      <li><strong>Defects in thin oxides.</strong> Disordered material on surfaces and at interfaces contains tiny two-level systems that absorb the qubit’s energy <a class="cite" href="#ref-murray" data-at="Sec.&nbsp;2.1"></a>. The remedies are cleaner surfaces, better metals, and wider gaps that spread out the electric field.</li>
+      <li><strong>Magnetic noise.</strong> It shifts the frequency of qubits with a SQUID. The remedy is to stay at the sweet spot, or to use a single junction.</li>
+      <li><strong>Stray photons in the resonator.</strong> They shift the qubit in the same way that readout does <a class="cite" href="#ref-krantz" data-at="Sec.&nbsp;III.C"></a>. The remedy is the filtering and attenuation described above.</li>
+      <li><strong>Broken Cooper pairs.</strong> Unpaired electrons that cross the junction can take energy from the qubit <a class="cite" href="#ref-krantz" data-at="Sec.&nbsp;III.C"></a>. Stray infrared light can break pairs, so the package is shielded against it, as in the Xmon experiment <a class="cite" href="#ref-barends"></a>.</li>
+    </ul>
+    <p><a class="see" href="#tab-t1"></a> lists reported lifetimes over the years. The authors of both tantalum results credit mainly the better materials.</p>
+
+    <table id="tab-t1" class="stack">
+      <caption>Energy lifetimes reported for flat (two-dimensional) transmons. The figures are not all the same kind of measurement, as the last column says.</caption>
+      <thead><tr><th>Year</th><th>Device</th><th><em>T</em><sub>1</sub></th><th>Kind of figure</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Year">2013</td><td data-label="Device">Aluminium on sapphire, Xmon <a class="cite" href="#ref-barends"></a></td><td data-label="Lifetime">0.044 ms</td><td data-label="Kind of figure">Best value</td></tr>
+        <tr><td data-label="Year">2021</td><td data-label="Device">Tantalum on sapphire <a class="cite" href="#ref-place"></a></td><td data-label="Lifetime">0.36 ms</td><td data-label="Kind of figure">Best value</td></tr>
+        <tr><td data-label="Year">2024</td><td data-label="Device">Aluminium on a 300 mm silicon wafer <a class="cite" href="#ref-vandamme"></a></td><td data-label="Lifetime">0.075 ms</td><td data-label="Kind of figure">Median over the wafer</td></tr>
+        <tr><td data-label="Year">2025</td><td data-label="Device">Tantalum on silicon <a class="cite" href="#ref-bland"></a></td><td data-label="Lifetime">1.68 ms</td><td data-label="Kind of figure">Best value</td></tr>
+      </tbody>
+    </table>
+
+    <p>Even the best of these is far too short for a long computation, so many physical qubits are combined into one better logical qubit. In 2024 Google showed this on a 105-qubit chip of transmons with an average <em>T</em><sub>1</sub> of 0.068 ms. Each time the code grew by one size, the logical error rate fell by a factor of about 2, down to 0.143% per cycle <a class="cite" href="#ref-willow"></a>.</p>
+
+    <h2>Conclusion</h2>
+    <p>A superconducting qubit is a capacitor and a Josephson junction. The junction makes the energy steps unequal, the large capacitor protects them from stray charge, and the cold keeps them quiet. Everything else on the chip and in the refrigerator is there to reach the qubit without disturbing it. The design fits in a few formulas. The hard part is now in the materials, in making many junctions alike, and in wiring thousands of qubits into one cold space.</p>
+
+    <h2 id="references">References</h2>
+    <ol class="refs">
+      <li id="ref-krantz">P. Krantz, M. Kjaergaard, F. Yan, T. P. Orlando, S. Gustavsson, and W. D. Oliver, “A quantum engineer’s guide to superconducting qubits,” <em>Applied Physics Reviews</em>, vol. 6, no. 2, Art. no. 021318, 2019. <a href="https://doi.org/10.1063/1.5089550">doi:10.1063/1.5089550</a>. Free copy: <a href="https://arxiv.org/abs/1904.06560">arXiv:1904.06560</a></li>
+      <li id="ref-martinis">J. M. Martinis, M. H. Devoret, and J. Clarke, “Energy-level quantization in the zero-voltage state of a current-biased Josephson junction,” <em>Physical Review Letters</em>, vol. 55, no. 15, pp. 1543–1546, 1985. <a href="https://doi.org/10.1103/PhysRevLett.55.1543">doi:10.1103/PhysRevLett.55.1543</a></li>
+      <li id="ref-nobel">The Royal Swedish Academy of Sciences, “The Nobel Prize in Physics 2025,” press release, Oct. 7, 2025. <a href="https://www.nobelprize.org/prizes/physics/2025/press-release/">nobelprize.org/prizes/physics/2025/press-release</a></li>
+      <li id="ref-nakamura">Y. Nakamura, Yu. A. Pashkin, and J. S. Tsai, “Coherent control of macroscopic quantum states in a single-Cooper-pair box,” <em>Nature</em>, vol. 398, pp. 786–788, 1999. <a href="https://doi.org/10.1038/19718">doi:10.1038/19718</a>. Free copy: <a href="https://arxiv.org/abs/cond-mat/9904003">arXiv:cond-mat/9904003</a></li>
+      <li id="ref-koch">J. Koch <em>et al.</em>, “Charge-insensitive qubit design derived from the Cooper pair box,” <em>Physical Review A</em>, vol. 76, no. 4, Art. no. 042319, 2007. <a href="https://doi.org/10.1103/PhysRevA.76.042319">doi:10.1103/PhysRevA.76.042319</a>. Free copy: <a href="https://arxiv.org/abs/cond-mat/0703002">arXiv:cond-mat/0703002</a></li>
+      <li id="ref-blais">A. Blais, A. L. Grimsmo, S. M. Girvin, and A. Wallraff, “Circuit quantum electrodynamics,” <em>Reviews of Modern Physics</em>, vol. 93, no. 2, Art. no. 025005, 2021. <a href="https://doi.org/10.1103/RevModPhys.93.025005">doi:10.1103/RevModPhys.93.025005</a>. Free copy: <a href="https://arxiv.org/abs/2005.12667">arXiv:2005.12667</a></li>
+      <li id="ref-murray">C. E. Murray, “Material matters in superconducting qubits,” <em>Materials Science and Engineering: R: Reports</em>, vol. 146, Art. no. 100646, 2021. <a href="https://doi.org/10.1016/j.mser.2021.100646">doi:10.1016/j.mser.2021.100646</a>. Free copy: <a href="https://arxiv.org/abs/2106.05919">arXiv:2106.05919</a></li>
+      <li id="ref-zeng">L. J. Zeng <em>et al.</em>, “Direct observation of the thickness distribution of ultra thin AlO<sub>x</sub> barriers in Al/AlO<sub>x</sub>/Al Josephson junctions,” <em>Journal of Physics D: Applied Physics</em>, vol. 48, no. 39, Art. no. 395308, 2015. <a href="https://doi.org/10.1088/0022-3727/48/39/395308">doi:10.1088/0022-3727/48/39/395308</a>. Free copy: <a href="https://arxiv.org/abs/1407.0173">arXiv:1407.0173</a></li>
+      <li id="ref-josephson">B. D. Josephson, “Possible new effects in superconductive tunnelling,” <em>Physics Letters</em>, vol. 1, no. 7, pp. 251–253, 1962. <a href="https://doi.org/10.1016/0031-9163(62)91369-0">doi:10.1016/0031-9163(62)91369-0</a></li>
+      <li id="ref-ab">V. Ambegaokar and A. Baratoff, “Tunneling between superconductors,” <em>Physical Review Letters</em>, vol. 10, no. 11, pp. 486–489, 1963. <a href="https://doi.org/10.1103/PhysRevLett.10.486">doi:10.1103/PhysRevLett.10.486</a></li>
+      <li id="ref-hertzberg">J. B. Hertzberg <em>et al.</em>, “Laser-annealing Josephson junctions for yielding scaled-up superconducting quantum processors,” <em>npj Quantum Information</em>, vol. 7, Art. no. 129, 2021. <a href="https://doi.org/10.1038/s41534-021-00464-5">doi:10.1038/s41534-021-00464-5</a>. Free copy: <a href="https://arxiv.org/abs/2009.00781">arXiv:2009.00781</a></li>
+      <li id="ref-barends">R. Barends <em>et al.</em>, “Coherent Josephson qubit suitable for scalable quantum integrated circuits,” <em>Physical Review Letters</em>, vol. 111, no. 8, Art. no. 080502, 2013. <a href="https://doi.org/10.1103/PhysRevLett.111.080502">doi:10.1103/PhysRevLett.111.080502</a>. Free copy: <a href="https://arxiv.org/abs/1304.2322">arXiv:1304.2322</a></li>
+      <li id="ref-bland">M. P. Bland <em>et al.</em>, “Millisecond lifetimes and coherence times in 2D transmon qubits,” <em>Nature</em>, vol. 647, pp. 343–348, 2025. <a href="https://doi.org/10.1038/s41586-025-09687-4">doi:10.1038/s41586-025-09687-4</a>. Free copy: <a href="https://arxiv.org/abs/2503.14798">arXiv:2503.14798</a></li>
+      <li id="ref-dolan">G. J. Dolan, “Offset masks for lift-off photoprocessing,” <em>Applied Physics Letters</em>, vol. 31, no. 5, pp. 337–339, 1977. <a href="https://doi.org/10.1063/1.89690">doi:10.1063/1.89690</a></li>
+      <li id="ref-vandamme">J. Van Damme <em>et al.</em>, “Advanced CMOS manufacturing of superconducting qubits on 300 mm wafers,” <em>Nature</em>, vol. 634, pp. 74–79, 2024. <a href="https://doi.org/10.1038/s41586-024-07941-9">doi:10.1038/s41586-024-07941-9</a>. Free copy: <a href="https://arxiv.org/abs/2403.01312">arXiv:2403.01312</a></li>
+      <li id="ref-motzoi">F. Motzoi, J. M. Gambetta, P. Rebentrost, and F. K. Wilhelm, “Simple pulses for elimination of leakage in weakly nonlinear qubits,” <em>Physical Review Letters</em>, vol. 103, no. 11, Art. no. 110501, 2009. <a href="https://doi.org/10.1103/PhysRevLett.103.110501">doi:10.1103/PhysRevLett.103.110501</a>. Free copy: <a href="https://arxiv.org/abs/0901.0534">arXiv:0901.0534</a></li>
+      <li id="ref-yan">F. Yan <em>et al.</em>, “Tunable coupling scheme for implementing high-fidelity two-qubit gates,” <em>Physical Review Applied</em>, vol. 10, no. 5, Art. no. 054062, 2018. <a href="https://doi.org/10.1103/PhysRevApplied.10.054062">doi:10.1103/PhysRevApplied.10.054062</a>. Free copy: <a href="https://arxiv.org/abs/1803.09813">arXiv:1803.09813</a></li>
+      <li id="ref-walter">T. Walter <em>et al.</em>, “Rapid high-fidelity single-shot dispersive readout of superconducting qubits,” <em>Physical Review Applied</em>, vol. 7, no. 5, Art. no. 054020, 2017. <a href="https://doi.org/10.1103/PhysRevApplied.7.054020">doi:10.1103/PhysRevApplied.7.054020</a>. Free copy: <a href="https://arxiv.org/abs/1701.06933">arXiv:1701.06933</a></li>
+      <li id="ref-krinner">S. Krinner <em>et al.</em>, “Engineering cryogenic setups for 100-qubit scale superconducting circuit systems,” <em>EPJ Quantum Technology</em>, vol. 6, Art. no. 2, 2019. <a href="https://doi.org/10.1140/epjqt/s40507-019-0072-0">doi:10.1140/epjqt/s40507-019-0072-0</a>. Free copy: <a href="https://arxiv.org/abs/1806.07862">arXiv:1806.07862</a></li>
+      <li id="ref-place">A. P. M. Place <em>et al.</em>, “New material platform for superconducting transmon qubits with coherence times exceeding 0.3 milliseconds,” <em>Nature Communications</em>, vol. 12, Art. no. 1779, 2021. <a href="https://doi.org/10.1038/s41467-021-22030-5">doi:10.1038/s41467-021-22030-5</a>. Free copy: <a href="https://arxiv.org/abs/2003.00024">arXiv:2003.00024</a></li>
+      <li id="ref-willow">Google Quantum AI and Collaborators, “Quantum error correction below the surface code threshold,” <em>Nature</em>, vol. 638, pp. 920–926, 2025. <a href="https://doi.org/10.1038/s41586-024-08449-y">doi:10.1038/s41586-024-08449-y</a>. Free copy: <a href="https://arxiv.org/abs/2408.13687">arXiv:2408.13687</a></li>
+    </ol>
+    <p class="checked">Sources were last checked on December 30, 2026. Josephson’s 1962 paper is cited for priority; its content was checked through <a class="cite" href="#ref-krantz"></a>.</p>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <a href="index.html">All posts</a><br>
+  Rahul Kumar Ghosh<br>
+  Department of Computer Science &amp; Engineering, KUET
+</footer>
+
+<script>
+/* Numbering, as in a research paper: this script is the same in every post.
+   The order on the page decides every number, so nothing is renumbered by hand. A wrong name shows as [?].
+   New reference: add <li id="ref-name">…</li> to the list, then <a class="cite" href="#ref-name"></a> in the text.
+   New figure, table or equation: give it an id that starts with fig-, tab- or eq-, then <a class="see" href="#fig-name"></a> in the text. */
+(() => {
+  const target = a => document.getElementById(a.hash.slice(1));
+  document.querySelectorAll("a.cite").forEach(a => {
+    const ref = target(a);
+    if (!ref) { a.textContent = "[?]"; return; }
+    const n = [...ref.parentElement.children].indexOf(ref) + 1;
+    a.textContent = `[${n}${a.dataset.at ? `, ${a.dataset.at}` : ""}]`;
+    a.title = ref.textContent.trim();
+    if (!ref.querySelector(".back")) {
+      a.id = `cite-${n}`;
+      ref.insertAdjacentHTML("beforeend", ` <a class="back" href="#${a.id}" aria-label="Back to the text"></a>`);
+    }
+  });
+  document.querySelectorAll("a.see").forEach(a => {
+    const kind = a.hash.slice(1).split("-")[0];
+    const n = [...document.querySelectorAll(`[id^="${kind}-"]`)].indexOf(target(a)) + 1 || "?";
+    a.textContent = { fig: `Figure ${n}`, tab: `Table ${n}`, eq: `Eq. (${n})` }[kind] || "[?]";
+  });
+})();
+</script>
+</body>
+</html>
