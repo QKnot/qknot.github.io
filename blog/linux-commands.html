@@ -5,8 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Linux Commands in the Terminal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400;1,700&display=swap">
 <style>
+/* ===== Site header: the same in every post. Only this first line differs, so the header is as wide as the text. ===== */
+.site-header { width: min(100% - 3rem, 44.5rem); }
+.site-header {
+  box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem;
+  margin: 0 auto; padding: 0.9rem 0 0.5rem; border-bottom: 1px solid #d5dadf;
+}
+.site-header nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.site-header a { padding: 0.2rem 0; color: #0b57a0; font-weight: 400; text-decoration: none; }
+.site-header a:visited { color: #5a3d8a; }
+.site-header a.site-name { color: #0f6a97; }
+.site-header a:hover { text-decoration: underline; }
+@media (prefers-color-scheme: dark) {
+  .site-header { border-color: #3a3d41; }
+  .site-header a { color: #8db8e6; }
+  .site-header a:visited { color: #bda9ea; }
+  .site-header a.site-name { color: #6db6dc; }
+}
+@media print { .site-header { display: none; } }
+
+/* ===== This post ===== */
   :root {
     --bg: #ffffff;
     --ink: #333333;
@@ -33,11 +54,9 @@
     margin: 0;
     background: var(--bg);
     color: var(--ink);
-    font-family: "Noto Serif", Georgia, "Times New Roman", serif;
-    font-size: 1.1rem;
-    line-height: 1.8;
+    font: 1.125rem/1.6 "Gentium Book Plus", Georgia, "Times New Roman", serif;
   }
-  main { max-width: 760px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  main { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.5rem 6rem; }
   h1 {
     font-weight: 400;
     font-size: clamp(2.4rem, 7vw, 4.2rem);
@@ -57,7 +76,7 @@
   p { margin: 0 0 1.3rem; }
   code {
     font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-    font-size: 0.88em;
+    font-size: 0.85em;
     background: var(--code-bg);
     padding: 0.1em 0.35em;
     border-radius: 3px;
@@ -78,7 +97,7 @@
     top: 0.5rem;
     right: 0.5rem;
     font: inherit;
-    font-size: 0.8rem;
+    font-size: 0.95rem;
     color: var(--sub);
     background: var(--bg);
     border: 1px solid var(--rule);
@@ -89,7 +108,7 @@
   .copy:hover { color: var(--ink); }
   .copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .tablewrap { overflow-x: auto; margin: 0 0 1.8rem; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.98rem; line-height: 1.55; }
+  table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.5; }
   th {
     text-align: left;
     font-weight: 600;
@@ -128,19 +147,52 @@
   .toc strong { display: block; margin-bottom: 0.4rem; }
   .toc ol { margin: 0; padding-left: 1.3rem; }
   .toc li { margin: 0; }
-  .note { color: var(--sub); font-size: 0.98rem; }
+  /* Paper layout: abstract, numbered sections and references */
+  main { counter-reset: sec fig tab; }
+  .abstract { margin: 0 clamp(0rem, 4vw, 2.2rem) 2.4rem; color: var(--sub); font-size: 1rem; }
+  h2:not(#references) { counter-increment: sec; }
+  h2:not(#references)::before { content: counter(sec) "\2003"; }
+  h2 { counter-reset: sub; }
+  h3 { counter-increment: sub; }
+  h3::before { content: counter(sec) "." counter(sub) "\2003"; }
+  table[id] { counter-increment: tab; }
+  caption { caption-side: top; text-align: left; font-style: italic; color: var(--sub); font-size: 1rem; padding-bottom: 0.3rem; }
+  caption::before { content: "Table " counter(tab) ". "; }
+  .toc > a { display: block; padding-left: 1.3rem; }
+  h2 + .recap { margin-top: 0; padding-top: 0; border-top: 0; }
+  .cite, .see, .back { text-decoration: none; }
+  .cite:hover, .see:hover { text-decoration: underline; }
+  .refs { list-style: none; margin: 0 0 1.3rem; padding: 0; counter-reset: ref; font-size: 1rem; line-height: 1.65; }
+  .refs li { counter-increment: ref; position: relative; margin: 0.6em 0; padding-left: 3em; overflow-wrap: anywhere; }
+  .refs li::before { content: "[" counter(ref) "]"; position: absolute; left: 0; }
+  .refs li:target { background: var(--code-bg); }
+  .back::before { content: "\21A9\FE0E"; }
+  .checked { color: var(--sub); font-size: 1rem; font-style: italic; }
 </style>
 </head>
 <body>
+<header class="site-header">
+  <a class="site-name" href="../index.html">Rahul Kumar Ghosh</a>
+  <nav aria-label="Site">
+    <a href="../index.html">Home</a>
+    <a href="index.html">Blog</a>
+    <a href="../certificates.html">Certificates</a>
+    <a href="../CV/cv.pdf">CV</a>
+  </nav>
+</header>
+
 <main>
   <article>
     <h1>Linux Commands in the Terminal</h1>
     <p class="subtitle">From Your First ls to Pipelines, Permissions, and Automation</p>
     <p class="date"><time datetime="2026-12-17">December 17, 2026</time></p>
 
+    <p class="abstract"><strong>Abstract.</strong> This guide teaches the Linux command line in three steps: moving around and handling files, searching and combining commands with pipes, and automating real work with scripts and scheduled jobs. It then uses five commands to find out why a server is slow, and points to the official manual for every group of commands.</p>
+
     <nav class="toc" aria-label="Contents">
       <strong>In this guide</strong>
       <ol>
+        <li><a href="#introduction">Introduction</a></li>
         <li><a href="#beginner">Beginner: find your way around</a></li>
         <li><a href="#intermediate">Intermediate: search, combine, and control</a></li>
         <li><a href="#advanced">Advanced: transform, transfer, and automate</a></li>
@@ -148,14 +200,18 @@
         <li><a href="#habits">Habits that keep you safe</a></li>
         <li><a href="#shortcuts">Shortcuts that save time</a></li>
         <li><a href="#books">Reference books</a></li>
+        <li><a href="#conclusion">Conclusion</a></li>
       </ol>
+      <a href="#references">References</a>
     </nav>
 
-    <p>The terminal is a text window where you type commands to a program called the shell, usually bash. Every command has the same shape: a name, optional flags that change how it behaves, and arguments that say what to work on. Once that pattern clicks, hundreds of commands feel familiar. This guide moves from the first commands you will type to the ones that automate real work.</p>
+    <h2 id="introduction">Introduction</h2>
+    <p>The terminal is a text window where you type commands to a program called the shell, usually bash <a class="cite" href="#ref-shotts" data-at="p.&nbsp;3">[1, p.&nbsp;3]</a>. Every command has the same shape: a name, optional flags that change how it behaves, and arguments that say what to work on <a class="cite" href="#ref-shotts" data-at="p.&nbsp;14">[1, p.&nbsp;14]</a>. Once that pattern clicks, hundreds of commands feel familiar. This guide moves from the first commands you will type to the ones that automate real work.</p>
 
     <h2 id="beginner">Beginner: find your way around</h2>
-    <p>Start by learning where you are and what is around you.</p>
-    <div class="tablewrap"><table>
+    <p>Start by learning where you are and what is around you (<a class="see" href="#tab-moving">Table 1</a>).</p>
+    <div class="tablewrap"><table id="tab-moving">
+      <caption>Moving around and getting help <a class="cite" href="#ref-bash">[2]</a>, <a class="cite" href="#ref-coreutils">[3]</a>, <a class="cite" href="#ref-man" data-at="man(1)">[4, man(1)]</a>.</caption>
       <thead><tr><th>Command</th><th>What it does</th></tr></thead>
       <tbody>
         <tr><td><code>pwd</code></td><td>Prints the folder you are in.</td></tr>
@@ -171,7 +227,9 @@
     </table></div>
 
     <h3>Working with files</h3>
-    <div class="tablewrap"><table>
+    <p><a class="see" href="#tab-files">Table 2</a> lists the commands that create, copy, read and delete files.</p>
+    <div class="tablewrap"><table id="tab-files">
+      <caption>Creating, copying, reading and deleting files <a class="cite" href="#ref-coreutils">[3]</a>, <a class="cite" href="#ref-man" data-at="less(1)">[4, less(1)]</a>.</caption>
       <thead><tr><th>Command</th><th>What it does</th></tr></thead>
       <tbody>
         <tr><td><code>mkdir notes</code></td><td>Creates a folder.</td></tr>
@@ -194,11 +252,12 @@ cd project
 touch notes.txt
 cp notes.txt backup.txt
 ls</code></pre></div>
-    <p>The last command prints <code>backup.txt notes.txt</code>. Be careful with <code>rm</code>: there is no trash can, so a deleted file is gone. Run <code>ls</code> with the same pattern first to see what will be removed.</p>
+    <p>The last command prints <code>backup.txt notes.txt</code>. Be careful with <code>rm</code>: there is no trash can, so a deleted file is gone <a class="cite" href="#ref-shotts" data-at="p.&nbsp;31">[1, p.&nbsp;31]</a>. Run <code>ls</code> with the same pattern first to see what will be removed.</p>
 
     <h3>How the filesystem is laid out</h3>
-    <p>Linux has a single tree that starts at <code>/</code>. There are no drive letters. Knowing what lives where tells you where to look when something breaks.</p>
-    <div class="tablewrap"><table>
+    <p>Linux has a single tree that starts at <code>/</code>. There are no drive letters <a class="cite" href="#ref-ward" data-at="Sec.&nbsp;2.19">[5, Sec.&nbsp;2.19]</a>. Knowing what lives where (<a class="see" href="#tab-folders">Table 3</a>) tells you where to look when something breaks.</p>
+    <div class="tablewrap"><table id="tab-folders">
+      <caption>The main folders of a Linux system <a class="cite" href="#ref-fhs">[6]</a>, <a class="cite" href="#ref-man" data-at="proc(5)">[4, proc(5)]</a>.</caption>
       <thead><tr><th>Folder</th><th>What lives there</th></tr></thead>
       <tbody>
         <tr><td><code>/</code></td><td>The root of the whole tree. Everything else sits beneath it.</td></tr>
@@ -214,9 +273,11 @@ ls</code></pre></div>
     </table></div>
 
     <h2 id="intermediate">Intermediate: search, combine, and control</h2>
-    <p>The real power of the shell comes from small tools that do one job and can be chained together.</p>
+    <p>The real power of the shell comes from small tools that do one job and can be chained together <a class="cite" href="#ref-mcilroy">[7]</a>, <a class="cite" href="#ref-ritchie">[8]</a>.</p>
     <h3>Searching and counting</h3>
-    <div class="tablewrap"><table>
+    <p>The commands in <a class="see" href="#tab-search">Table 4</a> find files and lines, then sort and count them.</p>
+    <div class="tablewrap"><table id="tab-search">
+      <caption>Searching, sorting and counting <a class="cite" href="#ref-grep">[9]</a>, <a class="cite" href="#ref-findutils">[10]</a>, <a class="cite" href="#ref-coreutils">[3]</a>.</caption>
       <thead><tr><th>Command</th><th>What it does</th></tr></thead>
       <tbody>
         <tr><td><code>grep -rn "error" .</code></td><td>Searches every file under the current folder and prints matching lines with their line numbers.</td></tr>
@@ -229,7 +290,9 @@ ls</code></pre></div>
     </table></div>
 
     <h3>Redirection and pipes</h3>
-    <div class="tablewrap"><table>
+    <p><a class="see" href="#tab-pipes">Table 5</a> shows how to send output to a file or into another command.</p>
+    <div class="tablewrap"><table id="tab-pipes">
+      <caption>Redirection and pipes in bash <a class="cite" href="#ref-bash" data-at="Secs.&nbsp;3.2.3, 3.6">[2, Secs.&nbsp;3.2.3, 3.6]</a>.</caption>
       <thead><tr><th>Syntax</th><th>What it does</th></tr></thead>
       <tbody>
         <tr><td><code>ls &gt; files.txt</code></td><td>Writes the output to a file, replacing what was there.</td></tr>
@@ -242,7 +305,9 @@ ls</code></pre></div>
     <p>This sorts the log so identical lines sit together, counts each group, sorts the counts from largest to smallest, and keeps the top five. Four tiny programs become one useful report.</p>
 
     <h3>Permissions and processes</h3>
-    <div class="tablewrap"><table>
+    <p><a class="see" href="#tab-processes">Table 6</a> covers who may use a file and which programs are running.</p>
+    <div class="tablewrap"><table id="tab-processes">
+      <caption>Permissions and processes <a class="cite" href="#ref-coreutils">[3]</a>, <a class="cite" href="#ref-sudo">[11]</a>, <a class="cite" href="#ref-man" data-at="ps(1), top(1), kill(1)">[4, ps(1), top(1), kill(1)]</a>, <a class="cite" href="#ref-bash" data-at="Ch.&nbsp;7">[2, Ch.&nbsp;7]</a>.</caption>
       <thead><tr><th>Command</th><th>What it does</th></tr></thead>
       <tbody>
         <tr><td><code>ls -l</code></td><td>Shows permissions such as <code>-rwxr-xr--</code>, which read as owner, group, then everyone else.</td></tr>
@@ -259,7 +324,9 @@ ls</code></pre></div>
     </table></div>
 
     <h3>Networking</h3>
-    <div class="tablewrap"><table>
+    <p>The commands in <a class="see" href="#tab-network">Table 7</a> test a connection, list open ports, download files and look up names.</p>
+    <div class="tablewrap"><table id="tab-network">
+      <caption>Networking commands <a class="cite" href="#ref-man" data-at="ping(8), ip-address(8), ss(8)">[4, ping(8), ip-address(8), ss(8)]</a>, <a class="cite" href="#ref-curl">[12]</a>, <a class="cite" href="#ref-bind">[13]</a>.</caption>
       <thead><tr><th>Command</th><th>What it does</th></tr></thead>
       <tbody>
         <tr><td><code>ping -c 4 example.com</code></td><td>Checks that a host answers. <code>-c 4</code> stops after four packets.</td></tr>
@@ -272,8 +339,9 @@ ls</code></pre></div>
     </table></div>
 
     <h3>Installing software</h3>
-    <p>The command depends on your distribution’s package manager.</p>
-    <div class="tablewrap"><table>
+    <p>The command depends on your distribution’s package manager (<a class="see" href="#tab-packages">Table 8</a>).</p>
+    <div class="tablewrap"><table id="tab-packages">
+      <caption>Package managers of common distributions <a class="cite" href="#ref-apt">[14]</a>, <a class="cite" href="#ref-dnf">[15]</a>, <a class="cite" href="#ref-pacman">[16]</a>.</caption>
       <thead><tr><th>Command</th><th>What it does</th></tr></thead>
       <tbody>
         <tr><td><code>sudo apt install htop</code></td><td>Installs a package on Debian and Ubuntu.</td></tr>
@@ -285,8 +353,9 @@ ls</code></pre></div>
     </table></div>
 
     <h2 id="advanced">Advanced: transform, transfer, and automate</h2>
-    <p>At this level you stop running commands one at a time and start building repeatable workflows.</p>
-    <div class="tablewrap"><table>
+    <p>At this level you stop running commands one at a time and start building repeatable workflows with the tools in <a class="see" href="#tab-advanced">Table 9</a>.</p>
+    <div class="tablewrap"><table id="tab-advanced">
+      <caption>Changing text <a class="cite" href="#ref-findutils">[10]</a>, <a class="cite" href="#ref-sed">[17]</a>, <a class="cite" href="#ref-gawk">[18]</a>, moving files <a class="cite" href="#ref-tar">[19]</a>, <a class="cite" href="#ref-openssh">[20]</a>, <a class="cite" href="#ref-rsync">[21]</a>, checking disks <a class="cite" href="#ref-coreutils">[3]</a>, and managing services and jobs <a class="cite" href="#ref-systemd">[22]</a>, <a class="cite" href="#ref-man" data-at="crontab(1)">[4, crontab(1)]</a>.</caption>
       <thead><tr><th>Command</th><th>What it does</th></tr></thead>
       <tbody>
         <tr><td><code>xargs</code></td><td>Turns lines of input into arguments for another command.</td></tr>
@@ -312,10 +381,12 @@ alias ll='ls -la'</code></pre></div>
     <p>The first line lists every log file that mentions a timeout. The second finds the five most frequent visitors in a web log. The third renames every <code>.txt</code> file to <code>.md</code> with a loop. The fourth creates a shortcut, so typing <code>ll</code> runs <code>ls -la</code>. Add the alias to <code>~/.bashrc</code> to keep it.</p>
     <p>To schedule work, put a line like this one in your crontab.</p>
     <div class="codewrap"><pre><code>30 2 * * * /home/user/backup.sh</code></pre></div>
-    <p>The five fields are minute, hour, day of month, month and day of week. This entry runs the script at 2:30 every night.</p>
+    <p>The five fields are minute, hour, day of month, month and day of week <a class="cite" href="#ref-man" data-at="crontab(5)">[4, crontab(5)]</a>. This entry runs the script at 2:30 every night.</p>
 
     <h3>Environment variables and PATH</h3>
-    <div class="tablewrap"><table>
+    <p><a class="see" href="#tab-variables">Table 10</a> shows how to read and set the variables that the shell passes to programs.</p>
+    <div class="tablewrap"><table id="tab-variables">
+      <caption>Environment variables and the search path <a class="cite" href="#ref-bash">[2]</a>, <a class="cite" href="#ref-coreutils">[3]</a>.</caption>
       <thead><tr><th>Command</th><th>What it does</th></tr></thead>
       <tbody>
         <tr><td><code>echo $PATH</code></td><td>Prints the folders the shell searches when you type a command.</td></tr>
@@ -334,10 +405,10 @@ backup_dir="$HOME/backups"
 mkdir -p "$backup_dir"
 tar -czf "$backup_dir/docs-$(date +%F).tar.gz" "$HOME/Documents"
 echo "Backup finished"</code></pre></div>
-    <p>The first line tells the system to run the file with bash. <code>set -euo pipefail</code> makes the script stop at the first error, at any unset variable, and at a failure inside a pipe, instead of carrying on and doing damage. The variables are wrapped in quotes so a path containing spaces does not break the command. <code>$(date +%F)</code> inserts today’s date, such as <code>2026-12-17</code>, into the archive name. Make it executable and run it.</p>
+    <p>The first line tells the system to run the file with bash. <code>set -euo pipefail</code> makes the script stop at the first error, at any unset variable, and at a failure inside a pipe <a class="cite" href="#ref-bash" data-at="Sec.&nbsp;4.3.1">[2, Sec.&nbsp;4.3.1]</a>, instead of carrying on and doing damage. The variables are wrapped in quotes so a path containing spaces does not break the command. <code>$(date +%F)</code> inserts today’s date, such as <code>2026-12-17</code>, into the archive name. Make it executable and run it.</p>
     <div class="codewrap"><pre><code>chmod +x backup.sh
 ./backup.sh</code></pre></div>
-    <p>The <code>./</code> is required because the current folder is not in your <code>PATH</code>, so the shell would not find the script by name alone.</p>
+    <p>The <code>./</code> is required because the current folder is not in your <code>PATH</code>, so the shell would not find the script by name alone <a class="cite" href="#ref-shotts" data-at="p.&nbsp;311">[1, p.&nbsp;311]</a>.</p>
 
     <h2 id="troubleshooting">A worked example: why is the server slow?</h2>
     <p>Real troubleshooting is a habit of starting broad and narrowing down. These five commands cover most slow-machine problems.</p>
@@ -346,20 +417,22 @@ ps aux --sort=-%mem | head -5
 df -h
 du -sh /var/log/* | sort -h | tail -3
 journalctl -p err -n 20</code></pre></div>
-    <p><code>uptime</code> prints the load average for the last one, five and fifteen minutes. Compare it with the number of CPU cores from <code>nproc</code>: a load well above that number means the machine is overloaded. The second command lists the five processes using the most memory, which usually names the culprit. <code>df -h</code> checks for a full disk, since a filesystem at 100 percent breaks databases, logs and package installs in confusing ways. If a disk is full, <code>du</code> piped through <code>sort -h</code> shows which folders are largest. Finally, <code>journalctl -p err</code> prints the most recent error-level log entries, which often explain what the other commands only hint at.</p>
+    <p><code>uptime</code> prints the load average for the last one, five and fifteen minutes. Compare it with the number of CPU cores from <code>nproc</code>: a load well above that number means the machine is overloaded <a class="cite" href="#ref-man" data-at="uptime(1)">[4, uptime(1)]</a>, <a class="cite" href="#ref-ward" data-at="Sec.&nbsp;8.8">[5, Sec.&nbsp;8.8]</a>. The second command lists the five processes using the most memory, which usually names the culprit. <code>df -h</code> checks for a full disk, since a filesystem at 100 percent breaks databases, logs and package installs in confusing ways. If a disk is full, <code>du</code> piped through <code>sort -h</code> shows which folders are largest. Finally, <code>journalctl -p err</code> prints the most recent error-level log entries, which often explain what the other commands only hint at.</p>
 
     <h2 id="habits">Habits that keep you safe</h2>
     <ul>
       <li>Quote variables and paths that might contain spaces.</li>
       <li>Preview destructive commands. Run <code>ls</code> with the same pattern before <code>rm</code>, and use <code>rm -i</code> when unsure.</li>
-      <li>Use <code>sudo</code> only for the command that needs it, never as a default shell.</li>
+      <li>Use <code>sudo</code> only for the command that needs it, never as a default shell <a class="cite" href="#ref-ward" data-at="Sec.&nbsp;2.20">[5, Sec.&nbsp;2.20]</a>.</li>
       <li>Read a script before running it, especially one piped from the internet straight into a shell.</li>
       <li>Check <code>man</code> or <code>--help</code> for any flag you do not recognize.</li>
-      <li>Keep a copy before bulk edits. <code>sed -i.bak</code> saves the original beside the changed file.</li>
+      <li>Keep a copy before bulk edits. <code>sed -i.bak</code> saves the original beside the changed file <a class="cite" href="#ref-sed">[17]</a>.</li>
     </ul>
 
     <h2 id="shortcuts">Shortcuts that save time</h2>
-    <div class="tablewrap"><table>
+    <p>The keys in <a class="see" href="#tab-keys">Table 11</a> work at the bash prompt.</p>
+    <div class="tablewrap"><table id="tab-keys">
+      <caption>Keyboard shortcuts in bash <a class="cite" href="#ref-bash" data-at="Secs.&nbsp;8.4, 9.3">[2, Secs.&nbsp;8.4, 9.3]</a>.</caption>
       <thead><tr><th>Keys</th><th>What they do</th></tr></thead>
       <tbody>
         <tr><td><code>Tab</code></td><td>Completes file and command names. Press it twice to see the options.</td></tr>
@@ -375,24 +448,77 @@ journalctl -p err -n 20</code></pre></div>
     <blockquote>Read the manual page before you reach for a search engine. Most answers are already on your machine.</blockquote>
 
     <h2 id="books">Reference books</h2>
-    <p>Two books are worth keeping beside the terminal. The first, by William Shotts, is a patient introduction to the shell and shell scripting. The second, by Brian Ward, explains what happens underneath: booting, the kernel, devices, networking and services.</p>
+    <p>Two books are worth keeping beside the terminal. The first, by William Shotts <a class="cite" href="#ref-shotts">[1]</a>, is a patient introduction to the shell and shell scripting. The second, by Brian Ward <a class="cite" href="#ref-ward">[5]</a>, explains what happens underneath: booting, the kernel, devices, networking and services.</p>
     <ul>
       <li>
-        <a href="books/How_Linux_Works_what_Every_Superuser_Should_Know_2nd_Edition.pdf">
-          How Linux Works: What Every Superuser Should Know, 2nd Edition
-        </a>
-      </li>
-      <li>
-        <a href="books/ShottsWEJr-The-Linux-Command-Line-A-Complete-Introduction-2012.pdf">
+        <a href="../assets/books/the-linux-command-line.pdf">
           The Linux Command Line: A Complete Introduction
         </a>
       </li>
+      <li>
+        <a href="../assets/books/how-linux-works-2nd.pdf">
+          How Linux Works: What Every Superuser Should Know, 2nd Edition
+        </a>
+      </li>
     </ul>
-    <p class="note">The links point to a <code>books</code> folder, so keep the PDFs in a folder named <code>books</code> next to this HTML file.</p>
 
+    <h2 id="conclusion">Conclusion</h2>
     <p class="recap">In short: learn to move and read files first, then learn to chain commands with pipes, and finally script the repeating parts so the terminal does the work for you.</p>
+
+    <h2 id="references">References</h2>
+    <ol class="refs">
+      <li id="ref-shotts">W. E. Shotts, Jr., <em>The Linux Command Line: A Complete Introduction</em>. San Francisco, CA: No Starch Press, 2012. <a href="../assets/books/the-linux-command-line.pdf">PDF</a></li>
+      <li id="ref-bash">C. Ramey and B. Fox, <em>Bash Reference Manual</em>, ed. 5.3. Free Software Foundation, 2025. <a href="https://www.gnu.org/software/bash/manual/bash.html">gnu.org/software/bash/manual/bash.html</a></li>
+      <li id="ref-coreutils">Free Software Foundation, <em>GNU Coreutils</em>, version 9.13. <a href="https://www.gnu.org/software/coreutils/manual/coreutils.html">gnu.org/software/coreutils/manual/coreutils.html</a></li>
+      <li id="ref-man">M. Kerrisk, Ed., <em>Linux Man Pages Online</em>. <a href="https://man7.org/linux/man-pages/index.html">man7.org/linux/man-pages/index.html</a></li>
+      <li id="ref-ward">B. Ward, <em>How Linux Works: What Every Superuser Should Know</em>, 2nd ed. San Francisco, CA: No Starch Press, 2015. <a href="../assets/books/how-linux-works-2nd.pdf">PDF</a></li>
+      <li id="ref-fhs">LSB Workgroup, The Linux Foundation, <em>Filesystem Hierarchy Standard</em>, version 3.0, 2015. <a href="https://specifications.freedesktop.org/fhs/latest/">specifications.freedesktop.org/fhs/latest</a></li>
+      <li id="ref-mcilroy">M. D. McIlroy, E. N. Pinson, and B. A. Tague, “UNIX time-sharing system: Foreword,” <em>Bell System Technical Journal</em>, vol. 57, no. 6, pp. 1899–1904, 1978. <a href="https://doi.org/10.1002/j.1538-7305.1978.tb02135.x">doi:10.1002/j.1538-7305.1978.tb02135.x</a></li>
+      <li id="ref-ritchie">D. M. Ritchie and K. Thompson, “The UNIX time-sharing system,” <em>Communications of the ACM</em>, vol. 17, no. 7, pp. 365–375, 1974. <a href="https://doi.org/10.1145/361011.361061">doi:10.1145/361011.361061</a></li>
+      <li id="ref-grep">Free Software Foundation, <em>GNU Grep</em>, version 3.12. <a href="https://www.gnu.org/software/grep/manual/grep.html">gnu.org/software/grep/manual/grep.html</a></li>
+      <li id="ref-findutils">Free Software Foundation, <em>GNU Findutils</em>, version 4.11.0. <a href="https://www.gnu.org/software/findutils/manual/html_node/index.html">gnu.org/software/findutils/manual/html_node/index.html</a></li>
+      <li id="ref-sudo">T. C. Miller, “sudo,” <em>Sudo Manual</em>. <a href="https://www.sudo.ws/docs/man/sudo.man/">sudo.ws/docs/man/sudo.man</a></li>
+      <li id="ref-curl">D. Stenberg <em>et al.</em>, “curl.1 the man page,” <em>curl documentation</em>. <a href="https://curl.se/docs/manpage.html">curl.se/docs/manpage.html</a></li>
+      <li id="ref-bind">Internet Systems Consortium, “Manual pages” (dig), <em>BIND 9 Administrator Reference Manual</em>. <a href="https://bind9.readthedocs.io/en/latest/manpages.html">bind9.readthedocs.io/en/latest/manpages.html</a></li>
+      <li id="ref-apt">Debian Project, “apt(8),” <em>Debian Manpages</em>. <a href="https://manpages.debian.org/stable/apt/apt.8.en.html">manpages.debian.org/stable/apt/apt.8.en.html</a></li>
+      <li id="ref-dnf">DNF contributors, “DNF command reference,” <em>DNF documentation</em>. <a href="https://dnf.readthedocs.io/en/latest/command_ref.html">dnf.readthedocs.io/en/latest/command_ref.html</a></li>
+      <li id="ref-pacman">Arch Linux, “pacman(8),” <em>Arch Manual Pages</em>. <a href="https://man.archlinux.org/man/pacman.8.en">man.archlinux.org/man/pacman.8.en</a></li>
+      <li id="ref-sed">Free Software Foundation, <em>GNU sed</em>, version 4.10. <a href="https://www.gnu.org/software/sed/manual/sed.html">gnu.org/software/sed/manual/sed.html</a></li>
+      <li id="ref-gawk">A. D. Robbins, <em>GAWK: Effective AWK Programming</em>, ed. 5.4. Free Software Foundation, 2026. <a href="https://www.gnu.org/software/gawk/manual/gawk.html">gnu.org/software/gawk/manual/gawk.html</a></li>
+      <li id="ref-tar">Free Software Foundation, <em>GNU tar</em>, version 1.35.90. <a href="https://www.gnu.org/software/tar/manual/tar.html">gnu.org/software/tar/manual/tar.html</a></li>
+      <li id="ref-openssh">OpenBSD, “ssh(1)” and “scp(1),” <em>OpenBSD Manual Pages</em>. <a href="https://man.openbsd.org/ssh.1">man.openbsd.org/ssh.1</a>, <a href="https://man.openbsd.org/scp.1">man.openbsd.org/scp.1</a></li>
+      <li id="ref-rsync">W. Davison <em>et al.</em>, “rsync(1),” <em>rsync manual</em>. <a href="https://download.samba.org/pub/rsync/rsync.1">download.samba.org/pub/rsync/rsync.1</a></li>
+      <li id="ref-systemd">systemd project, “systemctl(1)” and “journalctl(1),” <em>systemd manual pages</em>. <a href="https://www.freedesktop.org/software/systemd/man/latest/systemctl.html">freedesktop.org/software/systemd/man/latest/systemctl.html</a>, <a href="https://www.freedesktop.org/software/systemd/man/latest/journalctl.html">freedesktop.org/software/systemd/man/latest/journalctl.html</a></li>
+    </ol>
+    <p class="checked">Web pages were last checked on December 30, 2026.</p>
   </article>
 </main>
+
+<script>
+/* Numbering, as in a research paper: this script is the same in every post.
+   The order on the page decides every number, so nothing is renumbered by hand. A wrong name shows as [?].
+   New reference: add <li id="ref-name">…</li> to the list, then <a class="cite" href="#ref-name"></a> in the text.
+   New figure, table or equation: give it an id that starts with fig-, tab- or eq-, then <a class="see" href="#fig-name"></a> in the text. */
+(() => {
+  const target = a => document.getElementById(a.hash.slice(1));
+  document.querySelectorAll("a.cite").forEach(a => {
+    const ref = target(a);
+    if (!ref) { a.textContent = "[?]"; return; }
+    const n = [...ref.parentElement.children].indexOf(ref) + 1;
+    a.textContent = `[${n}${a.dataset.at ? `, ${a.dataset.at}` : ""}]`;
+    a.title = ref.textContent.trim();
+    if (!ref.querySelector(".back")) {
+      a.id = `cite-${n}`;
+      ref.insertAdjacentHTML("beforeend", ` <a class="back" href="#${a.id}" aria-label="Back to the text"></a>`);
+    }
+  });
+  document.querySelectorAll("a.see").forEach(a => {
+    const kind = a.hash.slice(1).split("-")[0];
+    const n = [...document.querySelectorAll(`[id^="${kind}-"]`)].indexOf(target(a)) + 1 || "?";
+    a.textContent = { fig: `Figure ${n}`, tab: `Table ${n}`, eq: `Eq. (${n})` }[kind] || "[?]";
+  });
+})();
+</script>
 
 <script>
   document.querySelectorAll(".codewrap").forEach(function (wrap) {

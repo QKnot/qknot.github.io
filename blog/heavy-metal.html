@@ -5,49 +5,331 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>How Heavy Metal Was Born?</title>
-    <link rel="stylesheet" href="Heavy-metal.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+    <style>
+/* ===== Site header: the same in every post. Only this first line differs, so the header is as wide as the text. ===== */
+.site-header { width: 100%; }
+.site-header {
+  box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem;
+  margin: 0 auto; padding: 0.9rem 0 0.5rem; border-bottom: 1px solid #d5dadf;
+}
+.site-header nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.site-header a { padding: 0.2rem 0; color: #0b57a0; font-weight: 400; text-decoration: none; }
+.site-header a:visited { color: #5a3d8a; }
+.site-header a.site-name { color: #0f6a97; }
+.site-header a:hover { text-decoration: underline; }
+@media print { .site-header { display: none; } }
+
+/* ===== This post ===== */
+body {
+    font: 1.125rem/1.6 "Gentium Book Plus", Georgia, "Times New Roman", serif;
+    margin: 0 auto;
+    padding: 0 20px 30px;
+    max-width: 800px;
+    color: #333;
+    background-color: #ffffff;
+}
+
+.navigation {
+    text-align: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 15px;
+}
+
+.navigation a {
+    color: #0066cc;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 0 10px;
+    font-size: 1.1rem;
+    transition: color 0.3s ease;
+}
+
+.navigation a:hover {
+    color: #004499;
+}
+
+h1, h2 {
+    line-height: 1.25;
+}
+
+h1 {
+    color: #333;
+    font-size: 2.8rem;
+    margin-bottom: 5px;
+    margin-top: 40px;
+    text-align: left;
+    font-weight: normal;
+}
+
+button {
+    font-family: inherit;
+}
+
+.date {
+    color: #999;
+    font-size: 1rem;
+    margin-top: 0;
+    margin-bottom: 30px;
+    font-style: italic;
+}
+
+.position {
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.info-section {
+    margin-top: 40px;
+}
+
+h2 {
+    color: #2c3e50;
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+    margin-top: 30px;
+    text-align: left;
+    border-left: 4px solid #3498db;
+    padding-left: 15px;
+}
+
+.blog-content {
+    background-color: #ffffff;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+    margin-bottom: 20px;
+}
+
+ul, ol {
+    margin: 20px 0;
+    padding-left: 30px;
+    color: #444;
+}
+
+ul {
+    list-style-type: square;
+}
+
+ol {
+    list-style-type: decimal-leading-zero;
+    padding-left: 40px;
+}
+
+ol li {
+    margin-bottom: 12px;
+    padding: 10px 15px;
+    background-color: #fafafa;
+    border-radius: 8px;
+    border: 1px solid #eaeaea;
+    transition: all 0.3s ease;
+}
+
+ol li:hover {
+    background-color: #f0f7ff;
+    border-color: #cce0ff;
+    transform: translateX(5px);
+    box-shadow: 0 2px 8px rgba(0, 102, 204, 0.1);
+}
+
+ul li {
+    margin-bottom: 10px;
+}
+
+a {
+    color: #0099cc;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: #0077a3;
+    text-decoration: underline;
+}
+
+p {
+    text-align: justify;
+    margin-bottom: 15px;
+    clear: both;
+}
+
+figure {
+    display: inline-block;
+    vertical-align: top;
+    margin: 10px;
+    max-width: 200px;
+    background-color: #fff;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+figure img {
+    max-width: 100%;
+    border-radius: 4px;
+    display: block;
+}
+
+figcaption {
+    text-align: center;
+    font-style: italic;
+    font-size: 0.85rem;
+    color: #666;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #eee;
+}
+
+.image-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+    padding: 15px;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+}
+    /* Paper layout: abstract, numbered sections, figure and references */
+.blog-content {
+    counter-reset: sec fig tab;
+}
+
+.abstract {
+    font-size: 0.9em;
+    margin: 0 clamp(0px, 4vw, 36px) 30px;
+}
+
+h2:not(#references) {
+    counter-increment: sec;
+}
+
+h2:not(#references)::before {
+    content: counter(sec) "\2003";
+}
+
+#fig-band {
+    counter-increment: fig;
+}
+
+#fig-band p::before {
+    content: "Figure " counter(fig) ". ";
+}
+
+.cite, .see, .back, .refs a {
+    color: #0066cc;
+}
+
+ol.refs {
+    list-style: none;
+    margin: 0 0 20px;
+    padding: 0;
+    counter-reset: ref;
+    font-size: 0.9em;
+}
+
+ol.refs li, ol.refs li:hover {
+    counter-increment: ref;
+    position: relative;
+    margin: 0 0 0.6em;
+    padding: 0 0 0 2.7em;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+    overflow-wrap: anywhere;
+}
+
+ol.refs li::before {
+    content: "[" counter(ref) "]";
+    position: absolute;
+    left: 0;
+}
+
+ol.refs li:target {
+    background: #f0f7ff;
+}
+
+.back::before {
+    content: "\21A9\FE0E";
+}
+
+.checked {
+    color: #666;
+    font-size: 1rem;
+    font-style: italic;
+}
+</style>
 </head>
 
 <body>
+<header class="site-header">
+  <a class="site-name" href="../index.html">Rahul Kumar Ghosh</a>
+  <nav aria-label="Site">
+    <a href="../index.html">Home</a>
+    <a href="index.html">Blog</a>
+    <a href="../certificates.html">Certificates</a>
+    <a href="../CV/cv.pdf">CV</a>
+  </nav>
+</header>
+
     <h1>How Heavy Metal Was Born?</h1>
     <div style="margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
         <button onclick="toggleAudio(this, 'audio-lz')"
-            style="cursor: pointer; padding: 5px 15px; border-radius: 20px; border: 1px solid #ccc; background: #fff; font-size: 0.9rem;">▶
+            style="cursor: pointer; padding: 5px 15px; border-radius: 20px; border: 1px solid #ccc; background: #fff; font-size: 1rem;">▶
             Play</button>
         <span style="font-size: 0.9em; font-style: italic; color: #555;">Led Zeppelin Solo</span>
-        <audio id="audio-lz" src="./Music/led-zepline-solo.mp3"></audio>
+        <audio id="audio-lz" src="../assets/audio/led-zeppelin-solo.mp3"></audio>
     </div>
     <p class="date">August 23, 2026</p>
     <div class="blog-content">
+        <p class="abstract">
+            <strong>Abstract.</strong> Heavy metal grew out of blues rock at the end of the 1960s. This post follows its
+            turning point in Birmingham, where Black Sabbath borrowed the mood of horror films, looks at the interval
+            behind the band's signature riff, and closes with the bands and songs that define the genre.
+        </p>
+
+        <h2>Introduction</h2>
         <p>
             Heavy metal is a genre of rock music that developed in the late 1960s and early 1970s. It is characterized
-            by heavily distorted guitars, powerful drumming, and dark or fantastical themes. The genre grew out of
-            blues rock and psychedelic rock, with bands such as Black Sabbath, Deep Purple, and Led Zeppelin playing
-            important roles in its development.
+            by heavily distorted guitars, powerful drumming, and dark or fantastical themes <a class="cite" href="#ref-walser">[1]</a>. The genre grew out of
+            blues rock <a class="cite" href="#ref-barton">[2]</a> and psychedelic rock, with bands such as Black Sabbath, Deep Purple, and Led Zeppelin playing
+            important roles in its development <a class="cite" href="#ref-havers">[3]</a>.
         </p>
+
+        <h2>From Blues Rock to Horror</h2>
         <p>
-            Heavy metal took shape in Birmingham, England, when Black Sabbath moved from blues rock toward a darker,
-            heavier sound influenced by horror films. The band, originally called Earth, noticed crowds gathering at a
+            Heavy metal took shape in Birmingham, England, when Black Sabbath (<a class="see" href="#fig-band">Figure 1</a>) moved from blues rock toward
+            a darker, heavier sound influenced by horror films <a class="cite" href="#ref-cope" data-at="Ch.&nbsp;1">[4, Ch.&nbsp;1]</a>, <a class="cite" href="#ref-rolling-stone">[5]</a>. The band, then called Earth, noticed crowds gathering at a
             cinema across from their rehearsal space to watch scary movies. They decided to create music that evoked
-            the same sense of fear.
+            the same sense of fear <a class="cite" href="#ref-rolling-stone">[5]</a>, <a class="cite" href="#ref-carr">[6]</a>.
         </p>
         <p>
             The band's name and signature song were inspired by the 1963 Italian horror film <a
                 href="https://youtu.be/FPDFII0DMwA" target="_blank"><em>Black Sabbath</em></a>,
-            directed by Mario Bava and starring Boris Karloff. Bassist Geezer Butler was also inspired to write the
+            directed by Mario Bava and starring Boris Karloff <a class="cite" href="#ref-bava">[7]</a>, <a class="cite" href="#ref-benitez-eves">[8]</a>. Bassist Geezer Butler was also inspired to write the
             song after having a nightmare about a black figure standing at the foot of his bed. Vocalist Ozzy Osbourne
-            then imagined the figure as a demon.
+            then imagined the figure as a demon <a class="cite" href="#ref-rolling-stone">[5]</a>.
         </p>
-        <div style="text-align: center; margin: 30px 0;">
-            <img src="./image/black-sabbath.png" alt="Black Sabbath" style="max-width: 100%; border-radius: 8px;">
-            <p style="font-size: 0.9rem; color: #666; font-style: italic; margin-top: 10px; text-align: center;">Black
+        <div id="fig-band" style="text-align: center; margin: 30px 0;">
+            <img src="../assets/images/black-sabbath.jpg" alt="Black Sabbath" style="max-width: 100%; border-radius: 8px;">
+            <p style="font-size: 1rem; color: #666; font-style: italic; margin-top: 10px; text-align: center;">Black
                 Sabbath</p>
         </div>
+
+        <h2>The Devil's Interval</h2>
         <p>
-            Released in 1970, the resulting track featured guitarist Tony Iommi's down-tuned, dissonant riff, which
-            uses the interval known as the <em>diabolus in musica</em>, or "the Devil's interval." The combination of
-            occult imagery, slow tempos, and crushing instrumentation helped establish the template for heavy metal.
+            Released in 1970, the resulting track featured guitarist Tony Iommi's dissonant riff, which uses the
+            interval known as the <em>diabolus in musica</em>, or "the Devil's interval" <a class="cite" href="#ref-rohrer">[9]</a>, <a class="cite" href="#ref-ingram">[10]</a>. The combination of
+            occult imagery, slow tempos, and crushing instrumentation helped establish the template for heavy metal <a class="cite" href="#ref-rolling-stone">[5]</a>.
         </p>
+
+        <h2>Bands and Songs</h2>
         <p>
             The most iconic heavy metal bands include Led Zeppelin, Black Sabbath, Iron Maiden, Judas Priest, Metallica,
             Megadeth, Slayer, Pantera, Motörhead, Dio, Slipknot, and Avenged Sevenfold.
@@ -56,27 +338,27 @@
             The most iconic heavy metal songs include
             <span style="color: #0099cc; text-decoration: underline;">Stairway to Heaven</span>
             <button onclick="toggleAudio(this, 'audio-stairway')"
-                style="cursor: pointer; padding: 2px 8px; border-radius: 12px; border: 1px solid #ccc; background: #fff; font-size: 0.8rem; margin: 0 5px; vertical-align: middle;">▶
+                style="cursor: pointer; padding: 2px 8px; border-radius: 12px; border: 1px solid #ccc; background: #fff; font-size: 0.95rem; margin: 0 5px; vertical-align: middle;">▶
                 Play</button>
-            <audio id="audio-stairway" src="./Music/Stairway-To-Heaven- Led-Zeppelin.mp3"></audio>,
+            <audio id="audio-stairway" src="../assets/audio/stairway-to-heaven.mp3"></audio>,
 
             <span style="color: #0099cc; text-decoration: underline;">War Pigs</span>
             <button onclick="toggleAudio(this, 'audio-list-warpig')"
-                style="cursor: pointer; padding: 2px 8px; border-radius: 12px; border: 1px solid #ccc; background: #fff; font-size: 0.8rem; margin: 0 5px; vertical-align: middle;">▶
+                style="cursor: pointer; padding: 2px 8px; border-radius: 12px; border: 1px solid #ccc; background: #fff; font-size: 0.95rem; margin: 0 5px; vertical-align: middle;">▶
                 Play</button>
-            <audio id="audio-list-warpig" src="./Music/War-pig-Black-sabbath.mp3"></audio>,
+            <audio id="audio-list-warpig" src="../assets/audio/war-pigs.mp3"></audio>,
 
             <span style="color: #0099cc; text-decoration: underline;">Paranoid</span>
             <button onclick="toggleAudio(this, 'audio-list-paranoid')"
-                style="cursor: pointer; padding: 2px 8px; border-radius: 12px; border: 1px solid #ccc; background: #fff; font-size: 0.8rem; margin: 0 5px; vertical-align: middle;">▶
+                style="cursor: pointer; padding: 2px 8px; border-radius: 12px; border: 1px solid #ccc; background: #fff; font-size: 0.95rem; margin: 0 5px; vertical-align: middle;">▶
                 Play</button>
-            <audio id="audio-list-paranoid" src="./Music/Paranoid-Black-abbath.mp3"></audio>,
+            <audio id="audio-list-paranoid" src="../assets/audio/paranoid.mp3"></audio>,
 
             <span style="color: #0099cc; text-decoration: underline;">Iron Man</span>
             <button onclick="toggleAudio(this, 'audio-list-ironman')"
-                style="cursor: pointer; padding: 2px 8px; border-radius: 12px; border: 1px solid #ccc; background: #fff; font-size: 0.8rem; margin: 0 5px; vertical-align: middle;">▶
+                style="cursor: pointer; padding: 2px 8px; border-radius: 12px; border: 1px solid #ccc; background: #fff; font-size: 0.95rem; margin: 0 5px; vertical-align: middle;">▶
                 Play</button>
-            <audio id="audio-list-ironman" src="./Music/Iron-Man-Black-Sabbath.mp3"></audio>,
+            <audio id="audio-list-ironman" src="../assets/audio/iron-man.mp3"></audio>,
 
             <span style="color: #0099cc; text-decoration: underline;">Enter Sandman</span>,
             <span style="color: #0099cc; text-decoration: underline;">Master of Puppets</span>,
@@ -87,6 +369,26 @@
             <span style="color: #0099cc; text-decoration: underline;">Duality</span>, and
             <span style="color: #0099cc; text-decoration: underline;">Bat Country</span>.
         </p>
+        <p>
+            Eleven of these twelve bands and nine of these twelve songs also appear in Rolling Stone's 2023 list of the
+            100 greatest heavy metal songs <a class="cite" href="#ref-rolling-stone">[5]</a>.
+        </p>
+
+        <h2 id="references">References</h2>
+        <ol class="refs">
+          <li id="ref-walser">R. Walser, <em>Running with the Devil: Power, Gender, and Madness in Heavy Metal Music</em>. Hanover, NH: Wesleyan University Press, 1993.</li>
+          <li id="ref-barton">G. Barton, “Bastard offspring: How blues rock gave birth to heavy metal,” <em>Louder</em>, Feb. 15, 2022. <a href="https://www.loudersound.com/features/bastard-offspring-how-blues-rock-gave-birth-to-heavy-metal">loudersound.com/features/bastard-offspring-how-blues-rock-gave-birth-to-heavy-metal</a></li>
+          <li id="ref-havers">R. Havers, “Heavy metal thunder: The origins of heavy metal,” <em>uDiscover Music</em>. <a href="https://www.udiscovermusic.com/in-depth-features/metal-music-heavy-thunder/">udiscovermusic.com/in-depth-features/metal-music-heavy-thunder</a></li>
+          <li id="ref-cope">A. L. Cope, <em>Black Sabbath and the Rise of Heavy Metal Music</em>. Farnham: Ashgate, 2010. <a href="https://doi.org/10.4324/9781315569499">doi:10.4324/9781315569499</a></li>
+          <li id="ref-rolling-stone">“The 100 greatest heavy metal songs of all time,” <em>Rolling Stone</em>, Mar. 13, 2023. <a href="https://www.rollingstone.com/music/music-lists/100-greatest-heavy-metal-songs-1234688425/">rollingstone.com/music/music-lists/100-greatest-heavy-metal-songs-1234688425</a></li>
+          <li id="ref-carr">S. Carr, “Black Sabbath by Black Sabbath: The story behind the album that shaped heavy metal,” <em>Louder</em>, Sept. 7, 2020. <a href="https://www.loudersound.com/features/black-sabbath-invented-heavy-metal-and-it-only-took-them-eight-hours">loudersound.com/features/black-sabbath-invented-heavy-metal-and-it-only-took-them-eight-hours</a></li>
+          <li id="ref-bava">M. Bava, Director, <em>Black Sabbath</em> (<em>I tre volti della paura</em>), film with B. Karloff. Italy and France: Galatea Film, Emmepi Cinematografica, and Lyre Film, 1963.</li>
+          <li id="ref-benitez-eves">T. Benitez-Eves, “Behind the band name: Black Sabbath,” <em>American Songwriter</em>, Aug. 12, 2022. <a href="https://americansongwriter.com/behind-the-band-name-black-sabbath/">americansongwriter.com/behind-the-band-name-black-sabbath</a></li>
+          <li id="ref-rohrer">F. Rohrer, “The Devil’s music,” <em>BBC News Magazine</em>, Apr. 28, 2006. <a href="http://news.bbc.co.uk/2/hi/uk_news/magazine/4952646.stm">news.bbc.co.uk/2/hi/uk_news/magazine/4952646.stm</a></li>
+          <li id="ref-ingram">S. Ingram, “The science behind why Black Sabbath and Ozzy Osbourne’s music sounded ‘satanic,’” <em>National Geographic</em>, July 25, 2025. <a href="https://www.nationalgeographic.com/science/article/black-sabbath-devils-interval">nationalgeographic.com/science/article/black-sabbath-devils-interval</a></li>
+        </ol>
+        <p class="checked">Web pages were last checked on December 30, 2026.</p>
+
         <script>
             function toggleAudio(btn, audioId) {
                 // Pause all other audio elements and reset their buttons
@@ -120,6 +422,32 @@
             }
         </script>
     </div>
+
+<script>
+/* Numbering, as in a research paper: this script is the same in every post.
+   The order on the page decides every number, so nothing is renumbered by hand. A wrong name shows as [?].
+   New reference: add <li id="ref-name">…</li> to the list, then <a class="cite" href="#ref-name"></a> in the text.
+   New figure, table or equation: give it an id that starts with fig-, tab- or eq-, then <a class="see" href="#fig-name"></a> in the text. */
+(() => {
+  const target = a => document.getElementById(a.hash.slice(1));
+  document.querySelectorAll("a.cite").forEach(a => {
+    const ref = target(a);
+    if (!ref) { a.textContent = "[?]"; return; }
+    const n = [...ref.parentElement.children].indexOf(ref) + 1;
+    a.textContent = `[${n}${a.dataset.at ? `, ${a.dataset.at}` : ""}]`;
+    a.title = ref.textContent.trim();
+    if (!ref.querySelector(".back")) {
+      a.id = `cite-${n}`;
+      ref.insertAdjacentHTML("beforeend", ` <a class="back" href="#${a.id}" aria-label="Back to the text"></a>`);
+    }
+  });
+  document.querySelectorAll("a.see").forEach(a => {
+    const kind = a.hash.slice(1).split("-")[0];
+    const n = [...document.querySelectorAll(`[id^="${kind}-"]`)].indexOf(target(a)) + 1 || "?";
+    a.textContent = { fig: `Figure ${n}`, tab: `Table ${n}`, eq: `Eq. (${n})` }[kind] || "[?]";
+  });
+})();
+</script>
 </body>
 
 </html>

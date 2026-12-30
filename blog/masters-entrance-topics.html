@@ -4,16 +4,38 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Undergrad Topics You Should Know for a Master’s Entrance Examination</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;1,400&family=STIX+Two+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400;1,700&display=swap">
 <style>
+/* ===== Site header: the same in every post. Only this first line differs, so the header is as wide as the text. ===== */
+.site-header { width: min(100% - 2rem, 60rem); }
+.site-header {
+  box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem;
+  margin: 0 auto; padding: 0.9rem 0 0.5rem; border-bottom: 1px solid #d5dadf;
+}
+.site-header nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.site-header a { padding: 0.2rem 0; color: #0b57a0; font-weight: 400; text-decoration: none; }
+.site-header a:visited { color: #5a3d8a; }
+.site-header a.site-name { color: #0f6a97; }
+.site-header a:hover { text-decoration: underline; }
+@media (prefers-color-scheme: dark) {
+  .site-header { border-color: #3a3d41; }
+  .site-header a { color: #8db8e6; }
+  .site-header a:visited { color: #bda9ea; }
+  .site-header a.site-name { color: #6db6dc; }
+}
+@media print { .site-header { display: none; } }
+
+/* ===== This post ===== */
 :root{--bg:#fff;--ink:#111;--mut:#666;--line:#ccc;--blue:#1A56A8;--alt:#f4f4f4;--a:#F4D3CC;--b:#FAE3BF;--c:#DCEAD6;--d:#DCE5F1}
 @media screen and (prefers-color-scheme:dark){:root{--bg:#1b1c1e;--ink:#eaeaea;--mut:#aaa;--line:#444;--blue:#8ab4f0;--alt:#242528;--a:#55302b;--b:#52401f;--c:#2c4429;--d:#29384f;color-scheme:dark}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "STIX Two Text",Georgia,serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.125rem/1.6 "Gentium Book Plus", Georgia, "Times New Roman", serif}
 main{max-width:60rem;margin:auto;padding:2.5rem 1rem}
-header{font-family:"Noto Serif",Georgia,serif;margin-bottom:2.5rem}h1{font-weight:400;font-size:clamp(2.1rem,7vw,3.6rem);line-height:1.15;margin:0}.sub,.date{font-style:italic}.sub{font-size:1.2rem;color:var(--mut);margin:1.5rem 0 .75rem}.date{color:var(--mut);opacity:.85;margin:0}
+main header{margin-bottom:2.5rem}h1{font-weight:400;font-size:clamp(2.1rem,7vw,3.6rem);line-height:1.15;margin:0}.sub,.date{font-style:italic}.sub{font-size:1.2rem;color:var(--mut);margin:1.5rem 0 .75rem}.date{color:var(--mut);opacity:.85;margin:0}
 h2{font-size:1.35rem;margin:2.2rem 0 .7rem}
 a{color:var(--blue);text-decoration:none;font-weight:700}
-table{width:100%;border-collapse:collapse;border-block:2px solid var(--ink)}
+table{width:100%;border-collapse:collapse;border-block:2px solid var(--ink);font-size:1rem;line-height:1.45}
 th{text-align:left;border-bottom:1px solid var(--ink)}
 th,td{padding:.35rem .4rem;vertical-align:top}
 tr:nth-child(even) td{background:var(--alt)}
@@ -24,22 +46,42 @@ tr.done .x{text-decoration:line-through;color:var(--mut)}
 button{font:inherit;color:var(--blue);background:none;border:1px solid var(--blue);border-radius:3px;padding:.2rem .7rem;cursor:pointer}
 .bar{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin:1rem 0}
 li{margin:.15rem 0}
-@media print{.bar,input{display:none}body{font-size:10pt}tr{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media print{.bar,input{display:none}body,table,.abstract,.refs{font-size:10pt}tr{break-inside:avoid}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+/* Abstract, table caption and reference list */
+.abstract{font-size:1rem;color:var(--mut);margin:0 clamp(0rem,4vw,2.2rem) 1.6rem}
+caption{text-align:left;font-style:italic;color:var(--mut);padding-bottom:.4rem}
+.refs{list-style:none;padding:0;counter-reset:ref;font-size:1rem;line-height:1.5}
+.refs li{counter-increment:ref;position:relative;padding-left:2.4rem;margin:.35rem 0;overflow-wrap:anywhere}
+.refs li::before{content:"[" counter(ref) "]";position:absolute;left:0}
+@media (max-width:359px){table{font-size:.85rem}th,td{padding:.35rem .25rem}td.tier{white-space:normal}}
 </style>
 </head>
 <body>
+<header class="site-header">
+  <a class="site-name" href="../index.html">Rahul Kumar Ghosh</a>
+  <nav aria-label="Site">
+    <a href="../index.html">Home</a>
+    <a href="index.html">Blog</a>
+    <a href="../certificates.html">Certificates</a>
+    <a href="../CV/cv.pdf">CV</a>
+  </nav>
+</header>
+
 <main>
 <header>
 <h1>Undergrad Topics You Should Know for a Master’s Entrance Examination</h1>
 <p class="sub">100 Computer Science Topics, Ranked, with Subtopics and Resources</p>
 <p class="date">December 22, 2026</p>
 </header>
+<p class="abstract"><b>Abstract.</b> This checklist ranks 100 undergraduate computer science topics by how likely they are to appear in a master’s entrance examination. Each topic lists what to master and points to study resources by number, and the reference list gives the full details of all 57 resources.</p>
+<h2>1&emsp;How to use this list</h2>
+<p><b>Sec.</b> T = theory, P = programming, T/P = either. Each number in brackets opens a resource and matches the entry with the same number in the references. The ranking is an estimate, so check your university’s own syllabus.</p>
+<p>Tick a topic when you have mastered it. The ticks are saved in this browser, and the buttons below save the list with your ticks.</p>
 <div class="bar"><span id="count"></span><button id="clear">Clear all</button><button onclick="saveTex()">Download LaTeX</button><button onclick="print()">Save as PDF</button><button onclick="saveDocx()">Download DOCX</button></div>
-<p><b>Sec.</b> T = theory, P = programming, T/P = either. Resource numbers are clickable. The ranking is an estimate, so check your university’s own syllabus.</p>
-<h2>1&emsp;The ranked list</h2>
-<table><thead><tr><th>Rank</th><th>Topic and what to master</th><th>Sec.</th><th>Resources</th></tr></thead><tbody id="rows"></tbody></table>
-<h2>2&emsp;Study resources</h2>
-<ol id="res"></ol>
+<h2>2&emsp;The ranked list</h2>
+<table><caption>Table 1. The 100 topics, from most to least likely.</caption><thead><tr><th>Rank</th><th>Topic and what to master</th><th>Sec.</th><th>Resources</th></tr></thead><tbody id="rows"></tbody></table>
+<h2>References</h2>
+<ol id="res" class="refs"></ol>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
 <script>
@@ -143,69 +185,70 @@ Graphics: clipping, visibility & curves|Window-to-viewport; Cohen–Sutherland, 
 Disk scheduling & file systems|FCFS, SSTF, SCAN, C-SCAN, LOOK, C-LOOK; contiguous, linked, indexed allocation; free space; RAID levels.|T|37 38
 Laplace, Fourier & Z transforms|Laplace properties and inverses; initial-value problems; Fourier series and transform; convolution; Z-transform basics.|T|25 24
 Queueing theory & Markov chains|Little’s law; M/M/1 utilization, L, Lq, W, Wq; M/M/c; birth–death processes; transition matrices and steady state.|T|30 26`.split('\n').map(s=>s.split('|'));
-const R=`gateoverflow.in/|GATE Overflow: previous questions
-www.geeksforgeeks.org/gate/gate-cs-notes-gq/|GeeksforGeeks GATE CS notes
-www.indiabix.com/c-programming/questions-and-answers/|IndiaBix C questions
-beej.us/guide/bgc/|Beej’s Guide to C
-www.w3resource.com/c-programming-exercises/|w3resource C exercises
-www.hackerrank.com/domains/c|HackerRank C
-cses.fi/problemset/|CSES Problem Set
-cses.fi/book/book.pdf|Competitive Programmer’s Handbook
-math.hws.edu/javanotes/|Eck, Programming Using Java
-docs.oracle.com/javase/tutorial/java/index.html|Oracle Java: the language
-docs.oracle.com/javase/tutorial/essential/index.html|Oracle Java: essential classes
-mitpress.mit.edu/9780262046305/introduction-to-algorithms/|CLRS, Introduction to Algorithms
-ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/|MIT 6.006 Algorithms
-ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/|MIT 6.046J Algorithm design
-jeffe.cs.illinois.edu/teaching/algorithms/|Erickson, Algorithms
-opendatastructures.org/|Open Data Structures
-visualgo.net/en|VisuAlgo animations
-www.shafaetsplanet.com/|Shafaet’s Planet (Bangla)
-ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/|MIT 6.042J Math for CS
-courses.csail.mit.edu/6.042/spring18/mcs.pdf|Mathematics for CS (textbook)
-discrete.openmathbooks.org/|Discrete Mathematics: An Open Introduction
-ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/|MIT 18.06 Linear Algebra
-www.3blue1brown.com/topics/linear-algebra|3Blue1Brown linear algebra
-tutorial.math.lamar.edu/|Paul’s Notes: calculus
-tutorial.math.lamar.edu/Classes/DE/DE.aspx|Paul’s Notes: differential equations
-ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/|MIT 6.041SC Probability
-openstax.org/details/books/introductory-statistics-2e|OpenStax Introductory Statistics
-www.khanacademy.org/math/statistics-probability|Khan Academy statistics
-nm.mathforcollege.com/|Holistic Numerical Methods
-ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/|MIT 6.262 Stochastic Processes
-www.allaboutcircuits.com/textbook/digital/|All About Circuits: digital
-learn.circuitverse.org/|CircuitVerse
-ocw.mit.edu/courses/6-004-computation-structures-spring-2017/|MIT 6.004 Computation Structures
-csapp.cs.cmu.edu/|Computer Systems: A Programmer’s Perspective
-www.tutorialspoint.com/assembly_programming/index.htm|Tutorialspoint assembly
-www.tutorialspoint.com/microprocessor/index.htm|Tutorialspoint microprocessor
-pages.cs.wisc.edu/~remzi/OSTEP/|Operating Systems: Three Easy Pieces
-www.os-book.com/OS10/index.html|Operating System Concepts
-www.db-book.com/|Database System Concepts
-15445.courses.cs.cmu.edu/|CMU 15-445 Databases
-sqlzoo.net/|SQLZoo
-gaia.cs.umass.edu/kurose_ross/interactive/|Kurose & Ross interactive problems
-gaia.cs.umass.edu/kurose_ross/index.php|Kurose & Ross, Computer Networking
-book.systemsapproach.org/|Computer Networks: A Systems Approach
-subnettingpractice.com/|Subnetting Practice
-www.cryptography-textbook.com/|Understanding Cryptography
-software-engineering-book.com/|Sommerville, Software Engineering
-www.uml-diagrams.org/|uml-diagrams.org
-refactoring.guru/design-patterns|Refactoring.Guru patterns
-scrumguides.org/scrum-guide.html|The Scrum Guide
-web.stanford.edu/class/cs143/|Stanford CS143 Compilers
-ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/|MIT 18.404J Theory of Computation
-www.jflap.org/|JFLAP
-aima.cs.berkeley.edu/|AI: A Modern Approach
-inst.eecs.berkeley.edu/~cs188/textbook/|Berkeley CS188 textbook
-www.tutorialspoint.com/computer_graphics/index.htm|Tutorialspoint graphics
-ocw.mit.edu/courses/6-837-computer-graphics-fall-2012/|MIT 6.837 Graphics`.split('\n').map(s=>{const[u,n]=s.split('|');return['https://'+u,n]});
+// Each line: address|author|title|details. The number of a resource is its position here, and the topics above use that number.
+const R=`gateoverflow.in/||GATE Overflow|previous questions
+www.geeksforgeeks.org/gate/gate-cs-notes-gq/|GeeksforGeeks|GATE CS notes|
+www.indiabix.com/c-programming/questions-and-answers/|IndiaBix|C programming questions and answers|
+beej.us/guide/bgc/|B. Hall|Beej’s Guide to C Programming|
+www.w3resource.com/c-programming-exercises/|w3resource|C programming exercises|
+www.hackerrank.com/domains/c|HackerRank|C domain|
+cses.fi/problemset/||CSES problem set|
+cses.fi/book/book.pdf|A. Laaksonen|Competitive Programmer’s Handbook|2018
+math.hws.edu/javanotes/|D. J. Eck|Introduction to Programming Using Java|ver. 9, 2022
+docs.oracle.com/javase/tutorial/java/index.html|Oracle|The Java Tutorials: the language|
+docs.oracle.com/javase/tutorial/essential/index.html|Oracle|The Java Tutorials: essential classes|
+mitpress.mit.edu/9780262046305/introduction-to-algorithms/|T. H. Cormen, C. E. Leiserson, R. L. Rivest, and C. Stein|Introduction to Algorithms|4th ed., MIT Press, 2022
+ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/|E. Demaine, J. Ku, and J. Solomon|6.006 Introduction to Algorithms|MIT OpenCourseWare, 2020
+ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/|E. Demaine, S. Devadas, and N. Lynch|6.046J Design and Analysis of Algorithms|MIT OpenCourseWare, 2015
+jeffe.cs.illinois.edu/teaching/algorithms/|J. Erickson|Algorithms|1st ed., 2019
+opendatastructures.org/|P. Morin|Open Data Structures|
+visualgo.net/en|S. Halim|VisuAlgo|animations of data structures and algorithms
+www.shafaetsplanet.com/|S. Ashraf|Shafaet’s Planet|in Bangla
+ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/|A. R. Meyer and A. Chlipala|6.042J Mathematics for Computer Science|MIT OpenCourseWare, 2015
+courses.csail.mit.edu/6.042/spring18/mcs.pdf|E. Lehman, F. T. Leighton, and A. R. Meyer|Mathematics for Computer Science|textbook, 2018
+discrete.openmathbooks.org/|O. Levin|Discrete Mathematics: An Open Introduction|4th ed.
+ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/|G. Strang|18.06 Linear Algebra|MIT OpenCourseWare, 2010
+www.3blue1brown.com/topics/linear-algebra|G. Sanderson|Linear algebra|3Blue1Brown videos
+tutorial.math.lamar.edu/|P. Dawkins|Paul’s Online Notes: calculus|
+tutorial.math.lamar.edu/Classes/DE/DE.aspx|P. Dawkins|Paul’s Online Notes: differential equations|
+ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/|J. Tsitsiklis|6.041SC Probabilistic Systems Analysis and Applied Probability|MIT OpenCourseWare, 2013
+openstax.org/details/books/introductory-statistics-2e|B. Illowsky and S. Dean|Introductory Statistics|2nd ed., OpenStax
+www.khanacademy.org/math/statistics-probability|Khan Academy|Statistics and probability|
+nm.mathforcollege.com/|A. Kaw et al.|Holistic Numerical Methods|
+ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/|R. Gallager|6.262 Discrete Stochastic Processes|MIT OpenCourseWare, 2011
+www.allaboutcircuits.com/textbook/digital/|All About Circuits|Lessons in Electric Circuits: digital|
+learn.circuitverse.org/|CircuitVerse|Interactive Book: digital logic design|
+ocw.mit.edu/courses/6-004-computation-structures-spring-2017/|C. Terman|6.004 Computation Structures|MIT OpenCourseWare, 2017
+csapp.cs.cmu.edu/|R. E. Bryant and D. R. O’Hallaron|Computer Systems: A Programmer’s Perspective|3rd ed., Pearson
+www.tutorialspoint.com/assembly_programming/index.htm|Tutorialspoint|Assembly programming tutorial|
+www.tutorialspoint.com/microprocessor/index.htm|Tutorialspoint|Microprocessor tutorial|
+pages.cs.wisc.edu/~remzi/OSTEP/|R. H. Arpaci-Dusseau and A. C. Arpaci-Dusseau|Operating Systems: Three Easy Pieces|ver. 1.10
+www.os-book.com/OS10/index.html|A. Silberschatz, P. B. Galvin, and G. Gagne|Operating System Concepts|10th ed., Wiley, 2018
+www.db-book.com/|A. Silberschatz, H. F. Korth, and S. Sudarshan|Database System Concepts|7th ed., McGraw-Hill, 2019
+15445.courses.cs.cmu.edu/|Carnegie Mellon University|15-445 Database Systems|
+sqlzoo.net/||SQLZoo|SQL tutorial
+gaia.cs.umass.edu/kurose_ross/interactive/|J. F. Kurose and K. W. Ross|Interactive problems for Computer Networking|
+gaia.cs.umass.edu/kurose_ross/index.php|J. F. Kurose and K. W. Ross|Computer Networking: A Top-Down Approach|9th ed., Pearson, 2025
+book.systemsapproach.org/|L. Peterson and B. Davie|Computer Networks: A Systems Approach|6th ed.
+subnettingpractice.com/||Subnetting Practice|
+www.cryptography-textbook.com/|C. Paar, J. Pelzl, and T. Güneysu|Understanding Cryptography|2nd ed., Springer
+software-engineering-book.com/|I. Sommerville|Software Engineering|10th ed., 2015
+www.uml-diagrams.org/||uml-diagrams.org|UML diagram examples and reference
+refactoring.guru/design-patterns|Refactoring.Guru|Design patterns|
+scrumguides.org/scrum-guide.html|K. Schwaber and J. Sutherland|The Scrum Guide|2020
+web.stanford.edu/class/cs143/|Stanford University|CS143: Compilers|
+ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/|M. Sipser|18.404J Theory of Computation|MIT OpenCourseWare, 2020
+www.jflap.org/||JFLAP|simulator for automata and grammars
+aima.cs.berkeley.edu/|S. Russell and P. Norvig|Artificial Intelligence: A Modern Approach|4th US ed.
+inst.eecs.berkeley.edu/~cs188/textbook/|N. Sharma, J. Hug, J. Liang, and H. Zhu|Introduction to Artificial Intelligence|CS 188 textbook, UC Berkeley
+www.tutorialspoint.com/computer_graphics/index.htm|Tutorialspoint|Computer graphics tutorial|
+ocw.mit.edu/courses/6-837-computer-graphics-fall-2012/|W. Matusik and F. Durand|6.837 Computer Graphics|MIT OpenCourseWare, 2012`.split('\n').map(s=>{const[u,a,t,x]=s.split('|');return{u:'https://'+u,a:a&&a+', ',t,x:((x&&', '+x)+'.').replace('..','.')}});
 const TIERS={0:['a','Tier 1: very high likelihood (ranks 1–20)'],20:['b','Tier 2: high likelihood (ranks 21–45)'],45:['c','Tier 3: moderate likelihood (ranks 46–75)'],75:['d','Tier 4: lower but plausible (ranks 76–100)']};
 const $=id=>document.getElementById(id),KEY='masters-checklist-v2';
 let done=new Set();
 try{const s=localStorage.getItem(KEY);if(s)done=new Set(JSON.parse(s))}catch(e){}
-$('rows').innerHTML=T.map(([t,d,s,r],i)=>(TIERS[i]?`<tr><td colspan="4" class="tier" style="--t:var(--${TIERS[i][0]})">${TIERS[i][1]}</td></tr>`:'')+`<tr data-i="${i}"><td><label><input type="checkbox"> ${i+1}</label></td><td class="x"><b>${t}.</b> ${d.replace(/~(.*?)~/g,'<s>$1</s>')}</td><td>${s}</td><td>${r.split(' ').map(n=>`<a href="${R[n-1][0]}" title="${R[n-1][1]}">${n}</a>`).join(', ')}</td></tr>`).join('');
-$('res').innerHTML=R.map(([u,n])=>`<li><a href="${u}">${n}</a></li>`).join('');
+$('rows').innerHTML=T.map(([t,d,s,r],i)=>(TIERS[i]?`<tr><td colspan="4" class="tier" style="--t:var(--${TIERS[i][0]})">${TIERS[i][1]}</td></tr>`:'')+`<tr data-i="${i}"><td><label><input type="checkbox"> ${i+1}</label></td><td class="x"><b>${t}.</b> ${d.replace(/~(.*?)~/g,'<s>$1</s>')}</td><td>${s}</td><td>${r.split(' ').map(n=>`<a href="${R[n-1].u}" title="${R[n-1].a+R[n-1].t+R[n-1].x}">[${n}]</a>`).join(', ')}</td></tr>`).join('');
+$('res').innerHTML=R.map(({u,a,t,x})=>`<li>${a}<a href="${u}">${t}</a>${x}</li>`).join('');
 const paint=()=>{
   document.querySelectorAll('tr[data-i]').forEach(tr=>{const on=done.has(+tr.dataset.i);tr.className=on?'done':'';tr.querySelector('input').checked=on});
   $('count').textContent=done.size+' of 100 done';
@@ -240,9 +283,9 @@ function saveTex(){
     if(TIERS[i])o+=`\\rowcolor{${TIERS[i][0]}}\\multicolumn{4}{@{}l@{}}{\\textbf{${TIERS[i][1]}}}\\\\\n`;
     let x=`\\textbf{${esc(t)}.} ${tex(d)}`;
     if(done.has(i))x=`\\sout{\\textbf{${esc(t)}.} ${esc(d.replace(/~/g,''))}}`;
-    o+=`${i+1} & ${x} & ${s} & ${r.split(' ').map(n=>`\\href{${R[n-1][0].replace('~','\\string~')}}{${n}}`).join(', ')}\\\\\n`;
+    o+=`${i+1} & ${x} & ${s} & ${r.split(' ').map(n=>`\\href{${R[n-1].u.replace('~','\\string~')}}{[${n}]}`).join(', ')}\\\\\n`;
   });
-  o+='\\bottomrule\n\\end{longtable}\n\\section{Study resources}\n\\begin{enumerate}\n'+R.map(([u,n])=>`\\item \\href{${u.replace('~','\\string~')}}{${esc(n)}}`).join('\n')+'\n\\end{enumerate}\n\\end{document}\n';
+  o+='\\bottomrule\n\\end{longtable}\n\\begin{thebibliography}{57}\n'+R.map(({u,a,t,x},i)=>`\\bibitem{r${i+1}} ${esc(a)}\\href{${u.replace('~','\\string~')}}{${esc(t)}}${esc(x)}`).join('\n')+'\n\\end{thebibliography}\n\\end{document}\n';
   download(new Blob([o],{type:'text/plain'}),'masters-checklist.tex');
 }
 async function saveDocx(){
@@ -259,7 +302,7 @@ async function saveDocx(){
       cell([txt((strike?'☒ ':'☐ ')+(i+1))],700),
       cell([txt(t+'.',{bold:true,strike}),...body],6700),
       cell([txt(s)],700),
-      cell(r.split(' ').flatMap(n=>[link(n,R[n-1][0]),txt(' ')]),1500)]}));
+      cell(r.split(' ').flatMap(n=>[link(`[${n}]`,R[n-1].u),txt(' ')]),1500)]}));
   });
   const h=(text,level)=>new D.Paragraph({text,heading:level});
   const doc=new D.Document({sections:[{properties:{page:{margin:{left:850,right:850}}},children:[
@@ -268,8 +311,8 @@ async function saveDocx(){
     para([txt('December 22, 2026',{italics:true,color:'777777'})]),
     h('The ranked list',D.HeadingLevel.HEADING_1),
     new D.Table({rows,columnWidths:[700,6700,700,1500]}),
-    h('Study resources',D.HeadingLevel.HEADING_1),
-    ...R.map(([u,n],i)=>para([txt(i+1+'. '),link(n,u)]))]}]});
+    h('References',D.HeadingLevel.HEADING_1),
+    ...R.map(({u,a,t,x},i)=>para([txt(`[${i+1}] ${a}`),link(t,u),txt(x)]))]}]});
   download(await D.Packer.toBlob(doc),'masters-checklist.docx');
 }
 </script>

@@ -4,44 +4,99 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fine-Tuning an LLM with LoRA</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400;1,700&display=swap">
 <style>
+/* ===== Site header: the same in every post. Only this first line differs, so the header is as wide as the text. ===== */
+.site-header { width: min(100% - 48px, 760px); }
+.site-header {
+  box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem;
+  margin: 0 auto; padding: 0.9rem 0 0.5rem; border-bottom: 1px solid #d5dadf;
+}
+.site-header nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.site-header a { padding: 0.2rem 0; color: #0b57a0; font-weight: 400; text-decoration: none; }
+.site-header a:visited { color: #5a3d8a; }
+.site-header a.site-name { color: #0f6a97; }
+.site-header a:hover { text-decoration: underline; }
+@media (prefers-color-scheme: dark) {
+  .site-header { border-color: #3a3d41; }
+  .site-header a { color: #8db8e6; }
+  .site-header a:visited { color: #bda9ea; }
+  .site-header a.site-name { color: #6db6dc; }
+}
+@media print { .site-header { display: none; } }
+
+/* ===== This post ===== */
 :root{color-scheme:light;--bg:#fff;--ink:#333;--soft:#555;--mute:#888;--line:#e4e4e4;--code:#f6f6f6;--b:36,113,163;--a:196,110,30;--w:46,125,80}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#181818;--ink:#e6e6e6;--soft:#c4c4c4;--mute:#999;--line:#383838;--code:#222;--b:80,160,215;--a:225,145,65;--w:80,175,120}}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Noto Serif",Georgia,serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.125rem/1.6 "Gentium Book Plus", Georgia, "Times New Roman", serif}
 main{max-width:760px;margin:0 auto;padding:0 24px 80px}
-header{padding:80px 0 40px}
+main header{padding:40px 0}
 h1{font-size:clamp(2.2rem,7vw,3.8rem);font-weight:400;line-height:1.15;margin:0 0 28px}
 .sub{font-style:italic;color:var(--soft);font-size:1.25rem;margin:0 0 28px}
 .date{font-style:italic;color:var(--mute);font-size:1rem;margin:0}
 h2{font-weight:400;font-size:1.8rem;margin:56px 0 12px;line-height:1.3}
 .eq{text-align:center;font-style:italic;font-size:1.25rem;margin:24px 0;overflow-x:auto}
 pre{background:var(--code);padding:18px;overflow-x:auto;font:14px/1.6 Consolas,Menlo,monospace;border-radius:4px}
+:not(pre)>code{font-size:.85em}
 .viz{border-block:1px solid var(--line);padding:24px 0;margin:24px 0}
-.controls{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;font-size:.95rem}
+.controls{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;font-size:1rem}
 button{font:inherit;background:none;color:var(--ink);border:1px solid var(--mute);border-radius:4px;padding:4px 14px;cursor:pointer}
 input{font:inherit;accent-color:rgb(var(--b))}
 .row{display:flex;align-items:center;gap:14px;overflow-x:auto;padding:24px 2px 8px}
 figure{margin:0;text-align:center;flex:none}
-figcaption{font-style:italic;font-size:.85rem;color:var(--soft);margin-top:6px}
+figcaption{font-style:italic;font-size:1rem;line-height:1.4;color:var(--soft);margin-top:6px}
 .grid{display:grid;gap:2px}
 .c{width:30px;height:26px;display:flex;align-items:center;justify-content:center;font:10px Consolas,monospace;border:0;padding:0;border-radius:2px;color:var(--ink)}
 button.c{cursor:pointer}
 .c.hl{outline:2px solid var(--ink);outline-offset:-2px}
 .op{font-size:1.5rem;color:var(--mute);flex:none}
-#calc{font-size:.95rem;min-height:3.5em;overflow-wrap:anywhere}
-table{border-collapse:collapse;width:100%;font-size:.95rem}
+#calc{font-size:1rem;min-height:3.5em;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:1rem}
 td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;font-weight:400}
 th{font-style:italic;color:var(--soft)}
 .num input{width:90px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:4px 8px}
 .codebox{position:relative;margin:16px 0}
 .codebox pre{margin:0;padding-top:48px}
-.copy{position:absolute;top:8px;right:8px;font:13px/1.6 "Noto Serif",Georgia,serif;background:var(--bg)}
+.copy{position:absolute;top:8px;right:8px;font-size:.95rem;line-height:1.5;background:var(--bg)}
 .tc{color:#6a737d;font-style:italic}.ts{color:#22763d}.tk{color:#a626a4}.tn{color:#a85400}.tf{color:#1f5fbf}
 @media(prefers-color-scheme:dark){.tc{color:#8b949e}.ts{color:#98c379}.tk{color:#c678dd}.tn{color:#d19a66}.tf{color:#61afef}}
+/* Paper layout: abstract, numbered sections, equation, figure, table and references */
+main{counter-reset:sec fig tab eq}
+.abstract{font-size:1rem;color:var(--soft);margin:0 clamp(0px,4vw,36px) 32px}
+h2:not(#references){counter-increment:sec}
+h2:not(#references)::before{content:counter(sec) "\2003"}
+.eq{counter-increment:eq;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.eq::before{content:""}
+.eq::after{content:"(" counter(eq) ")";justify-self:end;font-size:1rem;font-style:normal}
+[id^="fig-"]{counter-increment:fig}
+[id^="tab-"]{counter-increment:tab}
+.cap,caption{font-style:italic;font-size:1rem;color:var(--soft);text-align:left;margin:0}
+caption{padding-bottom:8px}
+.cap::before{content:"Figure " counter(fig) ". "}
+caption::before{content:"Table " counter(tab) ". "}
+a{color:rgb(var(--b))}
+.cite,.see,.back{text-decoration:none}
+.cite:hover,.see:hover{text-decoration:underline}
+.refs{list-style:none;padding:0;counter-reset:ref;font-size:1rem;line-height:1.5}
+.refs li{counter-increment:ref;position:relative;margin:.6em 0;padding-left:3em;overflow-wrap:anywhere}
+.refs li::before{content:"[" counter(ref) "]";position:absolute;left:0}
+.refs li:target{background:var(--code)}
+.back::before{content:"\21A9\FE0E"}
 </style>
 </head>
 <body>
+<header class="site-header">
+  <a class="site-name" href="../index.html">Rahul Kumar Ghosh</a>
+  <nav aria-label="Site">
+    <a href="../index.html">Home</a>
+    <a href="index.html">Blog</a>
+    <a href="../certificates.html">Certificates</a>
+    <a href="../CV/cv.pdf">CV</a>
+  </nav>
+</header>
+
 <main>
 <header>
   <h1>Fine-Tuning an LLM with LoRA</h1>
@@ -49,18 +104,21 @@ th{font-style:italic;color:var(--soft)}
   <p class="date">December 16, 2026</p>
 </header>
 
-<p>A large language model holds millions or billions of weights. Full fine-tuning updates all of them, which needs a lot of GPU memory for gradients and optimizer states, and produces a full-size copy of the model for every task.</p>
-<p><strong>LoRA</strong> (Low-Rank Adaptation), introduced by Hu et al. in 2021, takes another route. It freezes the original weights and learns only a small correction.</p>
+<p class="abstract"><strong>Abstract.</strong> LoRA adapts a large language model by freezing its weights and training two thin matrices, <em>A</em> and <em>B</em>, for each chosen weight matrix. This post explains the update rule, shows the multiplication in an interactive figure, counts the parameters it saves, and gives a complete training script built on Hugging Face PEFT.</p>
+
+<h2>Introduction</h2>
+<p>A large language model holds millions or billions of weights. Full fine-tuning updates all of them, which needs a lot of GPU memory for gradients and optimizer states <a class="cite" href="#ref-zero">[1]</a>, and produces a full-size copy of the model for every task <a class="cite" href="#ref-hu" data-at="Sec.&nbsp;1">[2, Sec.&nbsp;1]</a>.</p>
+<p><strong>LoRA</strong> (Low-Rank Adaptation), introduced by Hu et al. in 2021 <a class="cite" href="#ref-hu">[2]</a>, takes another route. It freezes the original weights and learns only a small correction.</p>
 
 <h2>The core idea</h2>
-<p>Take one weight matrix <em>W</em> of size <em>d × k</em>. Instead of changing it, LoRA adds the product of two thin matrices:</p>
-<div class="eq">W′ = W + (α / r) · B A</div>
+<p>Take one weight matrix <em>W</em> of size <em>d × k</em>. Instead of changing it, LoRA adds the product of two thin matrices <a class="cite" href="#ref-hu" data-at="Sec.&nbsp;4.1">[2, Sec.&nbsp;4.1]</a>:</p>
+<div class="eq" id="eq-update"><span>W′ = W + (α / r) · B A</span></div>
 <p><em>B</em> has size <em>d × r</em>, <em>A</em> has size <em>r × k</em>, and the rank <em>r</em> is much smaller than <em>d</em> or <em>k</em>. The scaling factor <em>α / r</em> controls how strongly the update affects the model.</p>
-<p>At the start, <em>A</em> gets small random values and <em>B</em> is all zeros. So <em>BA</em> = 0, and training begins exactly from the pretrained model.</p>
+<p>At the start, <em>A</em> gets small random values and <em>B</em> is all zeros. So <em>BA</em> = 0, and training begins exactly from the pretrained model <a class="cite" href="#ref-hu" data-at="Sec.&nbsp;4.1">[2, Sec.&nbsp;4.1]</a>.</p>
 
 <h2>See the multiplication</h2>
-<p>Here <em>d = k = 8</em>. Select any cell of the result to see which row of <em>B</em> and which column of <em>A</em> create it.</p>
-<div class="viz">
+<p>Here <em>d = k = 8</em>. Select any cell of the result in <a class="see" href="#fig-product">Figure 1</a> to see which row of <em>B</em> and which column of <em>A</em> create it.</p>
+<div class="viz" id="fig-product" role="group" aria-labelledby="product-caption">
   <div class="controls">
     <label>Rank r = <output id="rv">2</output> <input type="range" id="r" min="1" max="4" value="2"></label>
     <label>α = <output id="av">2</output> <input type="range" id="al" min="1" max="8" value="2"></label>
@@ -74,25 +132,27 @@ th{font-style:italic;color:var(--soft)}
     <figure><div class="grid" id="gW"></div><figcaption>ΔW = (α/r) BA, 8 × 8</figcaption></figure>
   </div>
   <p id="calc" aria-live="polite"></p>
+  <p class="cap" id="product-caption">The update Δ<em>W</em> = (<em>α</em>/<em>r</em>)<em>BA</em> for an 8 × 8 weight matrix. The values are made up for illustration.</p>
 </div>
 
 <h2>How many parameters you save</h2>
-<p>A full update trains <em>d × k</em> values. LoRA trains only <em>r × (d + k)</em>. Try your own sizes:</p>
+<p>A full update trains <em>d × k</em> values. LoRA trains only <em>r × (d + k)</em>. Try your own sizes, and <a class="see" href="#tab-count">Table 1</a> updates:</p>
 <p class="controls num">
   <label>d <input type="number" id="d" value="4096" min="1"></label>
   <label>k <input type="number" id="k" value="4096" min="1"></label>
   <label>r <input type="number" id="rank" value="8" min="1"></label>
 </p>
-<table>
+<table id="tab-count">
+  <caption>Trainable values for one weight matrix of the size chosen above.</caption>
   <tr><th>Method</th><th>Trainable values per matrix</th></tr>
   <tr><td>Full fine-tuning</td><td id="full"></td></tr>
   <tr><td>LoRA</td><td id="lora"></td></tr>
 </table>
 
 <h2>Fine-tuning with Hugging Face PEFT</h2>
-<p>First install the libraries:</p>
+<p>First install the libraries: Transformers <a class="cite" href="#ref-transformers">[3]</a>, PEFT <a class="cite" href="#ref-peft">[4]</a>, Datasets <a class="cite" href="#ref-datasets">[5]</a> and Accelerate <a class="cite" href="#ref-accelerate">[6]</a>.</p>
 <pre><code>pip install transformers peft datasets accelerate</code></pre>
-<p>Then prepare a <code>train.jsonl</code> file with one <code>{"text": "..."}</code> example per line.</p>
+<p>Then prepare a <code>train.jsonl</code> file with one <code>{"text": "..."}</code> example per line. The script adapts Qwen2.5-0.5B, the smallest open-weight model of the Qwen2.5 series <a class="cite" href="#ref-qwen">[7]</a>.</p>
 <pre><code>from datasets import load_dataset
 from peft import LoraConfig, get_peft_model
 from transformers import (AutoModelForCausalLM, AutoTokenizer, Trainer,
@@ -123,22 +183,64 @@ trainer.train()
 model.save_pretrained("my-lora-adapter")  # saves only the adapter</code></pre>
 
 <h2>Using the trained model</h2>
-<p>You can keep the adapter separate and switch it per task, or merge it into the base weights so inference has no extra cost:</p>
+<p>You can keep the adapter separate and switch it per task <a class="cite" href="#ref-hu" data-at="Sec.&nbsp;1">[2, Sec.&nbsp;1]</a>, or merge it into the base weights as in <a class="see" href="#eq-update">Eq. (1)</a>, so inference has no extra cost <a class="cite" href="#ref-hu" data-at="Sec.&nbsp;4.1">[2, Sec.&nbsp;4.1]</a>, <a class="cite" href="#ref-peft-lora">[8]</a>:</p>
 <pre><code>merged = model.merge_and_unload()   # W = W + (α/r) BA
 merged.save_pretrained("merged-model")</code></pre>
 
 <h2>Practical tips</h2>
 <ul>
-  <li>Start with rank 8 or 16. Increase it only if validation results are weak.</li>
+  <li>Start with rank 8 or 16. Increase it only if validation results are weak. Very small ranks worked well in the original experiments <a class="cite" href="#ref-hu" data-at="Sec.&nbsp;7.2">[2, Sec.&nbsp;7.2]</a>, but a later study found that LoRA at common low ranks learns less than full fine-tuning <a class="cite" href="#ref-biderman">[9]</a>.</li>
   <li>Keep a validation set, and compare against the untouched base model.</li>
-  <li>If GPU memory is tight, look at QLoRA, which keeps the frozen base model in 4-bit.</li>
-  <li>Layer names differ between models, so check them before setting <code>target_modules</code>.</li>
+  <li>If GPU memory is tight, look at QLoRA, which keeps the frozen base model in 4-bit <a class="cite" href="#ref-qlora">[10]</a>.</li>
+  <li>Layer names differ between models, so check them before setting <code>target_modules</code> <a class="cite" href="#ref-peft-trouble">[11]</a>.</li>
 </ul>
 
 <h2>Conclusion</h2>
-<p>LoRA works on the assumption that the change a task needs has low rank. When that holds, two small matrices can adapt a large model at a fraction of the training cost.</p>
-<p class="date">Reference: Hu, E. J. et al. “LoRA: Low-Rank Adaptation of Large Language Models.” arXiv:2106.09685, 2021.</p>
+<p>LoRA works on the assumption that the change a task needs has low rank <a class="cite" href="#ref-hu" data-at="Sec.&nbsp;1">[2, Sec.&nbsp;1]</a>, an idea supported by measurements showing that fine-tuning works even in a very small number of dimensions <a class="cite" href="#ref-aghajanyan">[12]</a>. When that holds, two small matrices can adapt a large model at a fraction of the training cost.</p>
+
+<h2 id="references">References</h2>
+<ol class="refs">
+  <li id="ref-zero">S. Rajbhandari, J. Rasley, O. Ruwase, and Y. He, “ZeRO: Memory optimizations toward training trillion parameter models,” in <em>Proc. SC20: Int. Conf. High Performance Computing, Networking, Storage and Analysis</em>, 2020, pp. 1–16. <a href="https://doi.org/10.1109/SC41405.2020.00024">doi:10.1109/SC41405.2020.00024</a></li>
+  <li id="ref-hu">E. J. Hu, Y. Shen, P. Wallis, Z. Allen-Zhu, Y. Li, S. Wang, L. Wang, and W. Chen, “LoRA: Low-rank adaptation of large language models,” 2021. <a href="https://arxiv.org/abs/2106.09685">arXiv:2106.09685</a></li>
+  <li id="ref-transformers">T. Wolf <em>et al.</em>, “Transformers: State-of-the-art natural language processing,” in <em>Proc. Conf. Empirical Methods in Natural Language Processing: System Demonstrations</em>, 2020, pp. 38–45. <a href="https://doi.org/10.18653/v1/2020.emnlp-demos.6">doi:10.18653/v1/2020.emnlp-demos.6</a></li>
+  <li id="ref-peft">S. Mangrulkar <em>et al.</em>, “PEFT: State-of-the-art parameter-efficient fine-tuning methods,” 2022. <a href="https://github.com/huggingface/peft">github.com/huggingface/peft</a></li>
+  <li id="ref-datasets">Q. Lhoest <em>et al.</em>, “Datasets: A community library for natural language processing,” in <em>Proc. Conf. Empirical Methods in Natural Language Processing: System Demonstrations</em>, 2021, pp. 175–184. <a href="https://doi.org/10.18653/v1/2021.emnlp-demo.21">doi:10.18653/v1/2021.emnlp-demo.21</a></li>
+  <li id="ref-accelerate">S. Gugger <em>et al.</em>, “Accelerate: Training and inference at scale made simple, efficient and adaptable,” 2022. <a href="https://github.com/huggingface/accelerate">github.com/huggingface/accelerate</a></li>
+  <li id="ref-qwen">Qwen Team, “Qwen2.5 technical report,” 2024. <a href="https://arxiv.org/abs/2412.15115">arXiv:2412.15115</a></li>
+  <li id="ref-peft-lora">Hugging Face, “LoRA,” <em>PEFT documentation</em>. <a href="https://huggingface.co/docs/peft/package_reference/lora">huggingface.co/docs/peft/package_reference/lora</a></li>
+  <li id="ref-biderman">D. Biderman <em>et al.</em>, “LoRA learns less and forgets less,” <em>Transactions on Machine Learning Research</em>, 2024. <a href="https://arxiv.org/abs/2405.09673">arXiv:2405.09673</a></li>
+  <li id="ref-qlora">T. Dettmers, A. Pagnoni, A. Holtzman, and L. Zettlemoyer, “QLoRA: Efficient finetuning of quantized LLMs,” 2023. <a href="https://arxiv.org/abs/2305.14314">arXiv:2305.14314</a></li>
+  <li id="ref-peft-trouble">Hugging Face, “Troubleshooting,” <em>PEFT documentation</em>. <a href="https://huggingface.co/docs/peft/developer_guides/troubleshooting">huggingface.co/docs/peft/developer_guides/troubleshooting</a></li>
+  <li id="ref-aghajanyan">A. Aghajanyan, S. Gupta, and L. Zettlemoyer, “Intrinsic dimensionality explains the effectiveness of language model fine-tuning,” in <em>Proc. 59th Annual Meeting of the ACL and 11th IJCNLP</em>, vol. 1, 2021, pp. 7319–7328. <a href="https://doi.org/10.18653/v1/2021.acl-long.568">doi:10.18653/v1/2021.acl-long.568</a></li>
+</ol>
+<p class="date">Web pages were last checked on December 30, 2026.</p>
 </main>
+
+<script>
+/* Numbering, as in a research paper: this script is the same in every post.
+   The order on the page decides every number, so nothing is renumbered by hand. A wrong name shows as [?].
+   New reference: add <li id="ref-name">…</li> to the list, then <a class="cite" href="#ref-name"></a> in the text.
+   New figure, table or equation: give it an id that starts with fig-, tab- or eq-, then <a class="see" href="#fig-name"></a> in the text. */
+(() => {
+  const target = a => document.getElementById(a.hash.slice(1));
+  document.querySelectorAll("a.cite").forEach(a => {
+    const ref = target(a);
+    if (!ref) { a.textContent = "[?]"; return; }
+    const n = [...ref.parentElement.children].indexOf(ref) + 1;
+    a.textContent = `[${n}${a.dataset.at ? `, ${a.dataset.at}` : ""}]`;
+    a.title = ref.textContent.trim();
+    if (!ref.querySelector(".back")) {
+      a.id = `cite-${n}`;
+      ref.insertAdjacentHTML("beforeend", ` <a class="back" href="#${a.id}" aria-label="Back to the text"></a>`);
+    }
+  });
+  document.querySelectorAll("a.see").forEach(a => {
+    const kind = a.hash.slice(1).split("-")[0];
+    const n = [...document.querySelectorAll(`[id^="${kind}-"]`)].indexOf(target(a)) + 1 || "?";
+    a.textContent = { fig: `Figure ${n}`, tab: `Table ${n}`, eq: `Eq. (${n})` }[kind] || "[?]";
+  });
+})();
+</script>
 
 <script>
 const $ = id => document.getElementById(id);

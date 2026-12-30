@@ -1,107 +1,244 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Competitive Programming Problem Setting</title>
-    <link rel="stylesheet" href="../../blog.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Competitive Programming Problem Setting | Rahul Kumar Ghosh</title>
+<meta name="description" content="How to create a competitive programming problem with Codeforces Polygon, step by step, with screenshots.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+<style>
+/* ===== Shared style: keep this block the same in every page that has it ===== */
+:root {
+  --ink: #1f1f1f;
+  --muted: #5f5f5f;
+  --accent: #0f6a97;
+  --link: #0b57a0;
+  --rule: #d5dadf;
+  --wash: #f5f7f9;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+}
+*, ::before, ::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 1.125rem/1.6 "Gentium Book Plus", Georgia, "Times New Roman", serif;
+  overflow-wrap: break-word;
+}
+.site-header, main, .site-footer { width: min(100% - 2.25rem, 42rem); margin-inline: auto; }
+main { padding: 2.25rem 0 3rem; }
+
+.site-header {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem;
+  padding: 0.9rem 0 0.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+.site-header nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.site-header a { padding: 0.2rem 0; color: var(--link); text-decoration: none; }
+.site-header a:hover { text-decoration: underline; }
+.site-header .site-name { color: var(--accent); }
+.site-header a[aria-current] { color: var(--ink); }
+.site-footer {
+  padding: 1rem 0 2.5rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted); font-size: 1rem; text-align: center;
+}
+
+h1, h2 { color: var(--accent); font-weight: 400; line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(1.9rem, 6.5vw, 2.75rem); margin: 0 0 0.75rem; }
+h2 { font-size: 1.65rem; margin: 1.6em 0 0.4em; }
+h3 { font-size: 1.15rem; line-height: 1.35; margin: 1.6em 0 0.3em; }
+p { margin: 0 0 1em; }
+.subtitle { color: var(--muted); font-size: 1.2rem; font-style: italic; line-height: 1.4; margin: 0 0 0.4rem; }
+.date { color: var(--muted); font-style: italic; margin: 0 0 2rem; }
+
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+a:visited { color: #5a3d8a; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+ul { list-style: square; }
+ul, ol { padding-left: 1.4em; margin: 0 0 1.2em; }
+li { margin: 0.4em 0; }
+
+table { width: 100%; border-collapse: collapse; border-block: 2px solid var(--ink); font-size: 1rem; line-height: 1.45; margin: 1.2em 0 1.6em; }
+th, td { padding: 0.4em 0.9em 0.4em 0; text-align: left; vertical-align: top; }
+thead th { border-bottom: 1px solid var(--ink); }
+tbody tr + tr > * { border-top: 1px solid var(--rule); }
+.scroll { overflow-x: auto; }
+
+code { font-family: var(--mono); font-size: 0.85em; background: var(--wash); padding: 0.1em 0.3em; border-radius: 3px; }
+pre { background: var(--wash); border: 1px solid var(--rule); margin: 0 0 1.4em; padding: 0.9rem 1rem; overflow-x: auto; font-size: 0.95rem; line-height: 1.55; }
+pre code { background: none; padding: 0; font-size: inherit; }
+blockquote { margin: 1.8em 0; padding-left: 1.2rem; border-left: 3px solid var(--accent); font-style: italic; }
+figure { margin: 1.8em 0; }
+figcaption { color: var(--muted); font-size: 1rem; font-style: italic; line-height: 1.45; margin-top: 0.5rem; }
+img { max-width: 100%; height: auto; }
+
+button { font: inherit; color: var(--link); background: #fff; border: 1px solid var(--rule); border-radius: 3px; padding: 0.2rem 0.8rem; cursor: pointer; }
+button:hover { border-color: var(--link); }
+
+/* Phones: tables marked "stack" show each row as a block, so nothing scrolls sideways. */
+@media (max-width: 40rem) {
+  .stack, .stack tbody, .stack tr, .stack td, .stack caption { display: block; }
+  .stack thead { position: absolute; clip-path: inset(50%); }
+  .stack tr { padding: 0.55rem 0; }
+  .stack tr + tr { border-top: 1px solid var(--rule); }
+  .stack tbody td { padding: 0; border: 0; }
+  .stack td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); }
+}
+@media print { .site-header, .site-footer { display: none; } }
+
+/* ===== This page only ===== */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1.2rem; margin: 1.2rem 0 1.8rem; }
+.gallery figure { margin: 0; }
+.gallery img { display: block; width: 100%; border: 1px solid var(--rule); }
+.gallery figcaption { margin-top: 0.3rem; }
+.gallery figcaption::before { white-space: pre; }
+
+/* ===== Paper layout: keep this block the same in every post that has it ===== */
+.abstract { margin: 0 clamp(0rem, 4vw, 2rem) 2rem; font-size: 1rem; }
+main { counter-reset: sec fig tab eq; }
+h2:not(#references) { counter-increment: sec; }
+h2:not(#references)::before { content: counter(sec) "\2003"; }
+[id^="fig-"] { counter-increment: fig; }
+[id^="tab-"] { counter-increment: tab; }
+[id^="fig-"] figcaption::before { content: "Figure " counter(fig) ". "; }
+[id^="tab-"] caption::before { content: "Table " counter(tab) ". "; }
+.eq { counter-increment: eq; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin: 1.4em 0; font-size: 1.2rem; font-style: italic; overflow-x: auto; }
+.eq::before { content: ""; }
+.eq::after { content: "(" counter(eq) ")"; justify-self: end; font-size: 1.125rem; font-style: normal; }
+caption { color: var(--muted); font-size: 1rem; font-style: italic; line-height: 1.45; text-align: left; padding-bottom: 0.4rem; }
+.cite, .see { text-decoration: none; }
+.cite:hover, .see:hover { text-decoration: underline; }
+a.cite:visited, a.see:visited { color: var(--link); }
+.refs { list-style: none; padding: 0; counter-reset: ref; font-size: 1rem; line-height: 1.5; }
+.refs li { counter-increment: ref; position: relative; margin: 0.5em 0; padding-left: 2.6em; overflow-wrap: anywhere; }
+.refs li::before { content: "[" counter(ref) "]"; position: absolute; left: 0; }
+.refs li:target { background: var(--wash); }
+.back { text-decoration: none; }
+.back::before { content: "\21A9\FE0E"; }
+.checked { color: var(--muted); font-size: 1rem; font-style: italic; }
+</style>
 </head>
-
 <body>
-    <h1>Competitive Programming Problem Setting</h1>
-    <div class="blog-content">
-        <p>
-            My team and I created the IUPC 2025 contest for Northern University of Business and Technology Khulna
-            (NUBTK). The contest is now live on Codeforces Gym.
-        </p>
-        <p>
-            The development and problem-setting process were managed through the following repositories:
-        </p>
-        <ul>
-            <li><a href="https://github.com/QKnot/IUPC2025-NUBTK" target="_blank">IUPC 2025 NUBTK Repository</a></li>
-            <li><a href="https://github.com/QKnot/IUPC2025SFURON22-NUBTK" target="_blank">IUPC 2025 SFURON22
-                    Repository</a></li>
-        </ul>
-    </div>
-    <h2>How to create a problem in codeforces using codeforces Polygon</h2>
-    <div class="blog-content">
-        <h4>Step 1: Create a Codeforces Polygon Account</h4>
-        <p>
-            First we need to create a account in <a href="https://polygon.codeforces.com/" target="_blank">codeforces
-                polygon</a>. Then we have to create a polygon account. After registration we need to login in
-            polygon account. After login we will see a <strong>profile page</strong> like this. Now we can create a
-            <strong>New
-                Problem</strong>.
-        </p>
-        <div class="image-gallery">
-            <figure>
-                <img src="polygonImage/home.png" alt="Polygon Homepage">
-                <figcaption>1. Homepage</figcaption>
-            </figure>
-            <figure>
-                <img src="polygonImage/registration.png" alt="Polygon Registration">
-                <figcaption>2. Register</figcaption>
-            </figure>
-            <figure>
-                <img src="polygonImage/login.png" alt="Polygon Login">
-                <figcaption>3. Login</figcaption>
-            </figure>
-            <figure>
-                <img src="polygonImage/viewsProblem.png" alt="Polygon View Problem">
-                <figcaption>4. View Problem</figcaption>
-            </figure>
-        </div>
-        <h4>Step 2: Create a New Problem and set general information</h4>
-        <p>
-            Name the problem using lowercase letters and no spaces. In the general information section, you must specify
-            the <strong>input file</strong>, <strong>output file</strong>, <strong>time limit</strong>, and
-            <strong>memory limit</strong>. If the problem is <strong>interactive</strong>, mark the interactive
-            checkbox, add the problem <strong>tags</strong>, and then <strong>save</strong> the information. You can
-            also add a contest name and a tutorial sketch if needed.
-        </p>
-        <div class="image-gallery">
-            <figure>
-                <img src="polygonImage/newProblem.png" alt="Polygon New Problem">
-                <figcaption>5. New Problem</figcaption>
-            </figure>
-            <figure>
-                <img src="polygonImage/generalInformation.png" alt="Polygon General Information">
-                <figcaption>6. General Information</figcaption>
-            </figure>
-        </div>
-        <h4>Step 3: Set the problem statement</h4>
-        <p>
-            In the <strong>Statement</strong> section, you define the core of your problem using LaTeX. This includes
-            the <strong>Name</strong>, <strong>Legend</strong>, <strong>Input format</strong>, and <strong>Output
-                format</strong>. You can also include a <strong>Tutorial</strong>, and <strong>Notes</strong> if needed.
-        </p>
-        <ul>
-            <li><strong>LaTeX Guide:</strong> Polygon provides a <strong>brief manual</strong>; however, note that
-                standard LaTeX and Codeforces LaTeX have some differences.</li>
-            <li><strong>Images:</strong> To include images in the statement, upload them to the <strong>Statement
-                    Resource Files</strong> section and follow the syntax provided in the manual.</li>
-            <li><strong>Preview & Export:</strong> You can edit and preview your statement in the <strong>Edit and
-                    Preview</strong> section, or view it in the <strong>In HTML</strong> and <strong>In PDF</strong>
-                sections.</li>
-        </ul>
-        <p>
-        </p>
-        <div class="image-gallery">
-            <figure>
-                <img src="polygonImage/s1.png" alt="Polygon Statement">
-                <figcaption>7. Statement</figcaption>
-            </figure>
-            <figure>
-                <img src="polygonImage/s2.png" alt="Polygon Statement">
-                <figcaption>8. Statement</figcaption>
-            </figure>
-            <figure>
-                <img src="polygonImage/editandpreview.png" alt="Polygon Statement">
-                <figcaption>9. Edit and Preview</figcaption>
-            </figure>
-        </div>
-    </div>
-</body>
+<header class="site-header">
+  <a class="site-name" href="../index.html">Rahul Kumar Ghosh</a>
+  <nav aria-label="Site">
+    <a href="../index.html">Home</a>
+    <a href="index.html">Blog</a>
+    <a href="../certificates.html">Certificates</a>
+    <a href="../CV/cv.pdf">CV</a>
+  </nav>
+</header>
 
+<main>
+  <article>
+    <h1>Competitive Programming Problem Setting</h1>
+
+    <p class="abstract"><strong>Abstract.</strong> This post shows how to prepare a contest problem with Codeforces Polygon in three steps: creating an account, setting the general information, and writing the statement in LaTeX. The steps come from preparing the IUPC 2025 contest of Northern University of Business and Technology Khulna.</p>
+
+    <h2>Introduction</h2>
+    <p>
+      My team and I created the IUPC 2025 contest for Northern University of Business and Technology Khulna (NUBTK). The
+      contest is now live on Codeforces Gym.
+    </p>
+    <p>The development and problem-setting process was managed through the following repositories:</p>
+    <ul>
+      <li><a href="https://github.com/QKnot/IUPC2025-NUBTK" target="_blank">IUPC 2025 NUBTK Repository</a> <a class="cite" href="#ref-nubtk">[1]</a></li>
+      <li><a href="https://github.com/QKnot/IUPC2025SFURON22-NUBTK" target="_blank">IUPC 2025 SFURON22 Repository</a> <a class="cite" href="#ref-sfuron">[2]</a></li>
+    </ul>
+
+    <h2>How to Create a Problem Using Codeforces Polygon</h2>
+
+    <h3>Step 1: Create a Codeforces Polygon Account</h3>
+    <p>
+      First, we need to create an account on <a href="https://polygon.codeforces.com/" target="_blank">Codeforces
+      Polygon</a> <a class="cite" href="#ref-polygon">[3]</a> (<a class="see" href="#fig-home">Figure 1</a> and <a class="see" href="#fig-register">Figure 2</a>). After registration, we need to log in to the Polygon account (<a class="see" href="#fig-login">Figure 3</a>). After login, we will see a
+      <strong>profile page</strong> like the one in <a class="see" href="#fig-view">Figure 4</a>. Now we can create a <strong>New Problem</strong>.
+    </p>
+    <div class="gallery">
+      <figure id="fig-home"><a href="../assets/images/polygon/home.png"><img src="../assets/images/polygon/home.png" alt="Polygon homepage" width="1390" height="752" loading="lazy"></a><figcaption>Homepage</figcaption></figure>
+      <figure id="fig-register"><a href="../assets/images/polygon/registration.png"><img src="../assets/images/polygon/registration.png" alt="Polygon registration page" width="1740" height="850" loading="lazy"></a><figcaption>Register</figcaption></figure>
+      <figure id="fig-login"><a href="../assets/images/polygon/login.png"><img src="../assets/images/polygon/login.png" alt="Polygon login page" width="1766" height="683" loading="lazy"></a><figcaption>Login</figcaption></figure>
+      <figure id="fig-view"><a href="../assets/images/polygon/view-problem.png"><img src="../assets/images/polygon/view-problem.png" alt="Polygon problem list" width="1743" height="951" loading="lazy"></a><figcaption>View Problem</figcaption></figure>
+    </div>
+
+    <h3>Step 2: Create a New Problem and Set General Information</h3>
+    <p>
+      Name the problem using lowercase letters and no spaces. In the general information section, you must specify the
+      <strong>input file</strong>, <strong>output file</strong>, <strong>time limit</strong>, and
+      <strong>memory limit</strong>. If the problem is <strong>interactive</strong>, mark the interactive checkbox, add
+      the problem <strong>tags</strong>, and then <strong>save</strong> the information. You can also add a contest name
+      and a tutorial sketch if needed. <a class="see" href="#fig-new">Figure 5</a> and <a class="see" href="#fig-general">Figure 6</a> show both pages.
+    </p>
+    <div class="gallery">
+      <figure id="fig-new"><a href="../assets/images/polygon/new-problem.png"><img src="../assets/images/polygon/new-problem.png" alt="Polygon new problem page" width="1751" height="699" loading="lazy"></a><figcaption>New Problem</figcaption></figure>
+      <figure id="fig-general"><a href="../assets/images/polygon/general-information.png"><img src="../assets/images/polygon/general-information.png" alt="Polygon general information page" width="1760" height="953" loading="lazy"></a><figcaption>General Information</figcaption></figure>
+    </div>
+
+    <h3>Step 3: Set the Problem Statement</h3>
+    <p>
+      In the <strong>Statement</strong> section, you define the core of your problem using LaTeX <a class="cite" href="#ref-ibrahim">[4]</a>. This includes the
+      <strong>Name</strong>, <strong>Legend</strong>, <strong>Input format</strong>, and <strong>Output format</strong>.
+      You can also include a <strong>Tutorial</strong> and <strong>Notes</strong> if needed (<a class="see" href="#fig-statement">Figure 7</a> and <a class="see" href="#fig-statement-lower">Figure 8</a>).
+    </p>
+    <ul>
+      <li><strong>LaTeX Guide:</strong> Polygon provides a <strong>brief manual</strong>; however, note that standard LaTeX and Codeforces LaTeX have some differences.</li>
+      <li><strong>Images:</strong> To include images in the statement, upload them to the <strong>Statement Resource Files</strong> section and follow the syntax provided in the manual.</li>
+      <li><strong>Preview &amp; Export:</strong> You can edit and preview your statement in the <strong>Edit and Preview</strong> section, or view it in the <strong>In HTML</strong> and <strong>In PDF</strong> sections <a class="cite" href="#ref-tran">[5]</a>. <a class="see" href="#fig-preview">Figure 9</a> shows the preview.</li>
+    </ul>
+    <div class="gallery">
+      <figure id="fig-statement"><a href="../assets/images/polygon/statement-1.png"><img src="../assets/images/polygon/statement-1.png" alt="Polygon statement page, upper part" width="1536" height="887" loading="lazy"></a><figcaption>Statement, upper part</figcaption></figure>
+      <figure id="fig-statement-lower"><a href="../assets/images/polygon/statement-2.png"><img src="../assets/images/polygon/statement-2.png" alt="Polygon statement page, lower part" width="1252" height="847" loading="lazy"></a><figcaption>Statement, lower part</figcaption></figure>
+      <figure id="fig-preview"><a href="../assets/images/polygon/edit-and-preview.png"><img src="../assets/images/polygon/edit-and-preview.png" alt="Polygon edit and preview page" width="1907" height="948" loading="lazy"></a><figcaption>Edit and Preview</figcaption></figure>
+    </div>
+
+    <h2 id="references">References</h2>
+    <ol class="refs">
+      <li id="ref-nubtk">R. K. Ghosh <em>et al.</em>, “IUPC2025-NUBTK,” GitHub repository. <a href="https://github.com/QKnot/IUPC2025-NUBTK">github.com/QKnot/IUPC2025-NUBTK</a></li>
+      <li id="ref-sfuron">R. K. Ghosh <em>et al.</em>, “IUPC2025SFURON22-NUBTK,” GitHub repository. <a href="https://github.com/QKnot/IUPC2025SFURON22-NUBTK">github.com/QKnot/IUPC2025SFURON22-NUBTK</a></li>
+      <li id="ref-polygon">Codeforces, <em>Polygon: Professional Way to Prepare Programming Contest Problems</em>. <a href="https://polygon.codeforces.com/">polygon.codeforces.com</a></li>
+      <li id="ref-ibrahim">A. Ibrahim, “Codeforces Polygon tutorial: Creating programming contest problems,” Sept. 27, 2020. <a href="https://ali-ibrahim137.github.io/polygon-codeforces-tutorial.html">ali-ibrahim137.github.io/polygon-codeforces-tutorial.html</a></li>
+      <li id="ref-tran">“Polygon.Codeforces tutorial: A guide to problem preparation, part 1,” <em>Darkkcyan Blog</em>, Mar. 8, 2022. <a href="https://quangloc99.github.io/posts/polygon-codeforces-tutorial/">quangloc99.github.io/posts/polygon-codeforces-tutorial</a></li>
+    </ol>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <a href="index.html">All posts</a><br>
+  Rahul Kumar Ghosh<br>
+  Department of Computer Science &amp; Engineering, KUET
+</footer>
+
+<script>
+/* Numbering, as in a research paper: this script is the same in every post.
+   The order on the page decides every number, so nothing is renumbered by hand. A wrong name shows as [?].
+   New reference: add <li id="ref-name">…</li> to the list, then <a class="cite" href="#ref-name"></a> in the text.
+   New figure, table or equation: give it an id that starts with fig-, tab- or eq-, then <a class="see" href="#fig-name"></a> in the text. */
+(() => {
+  const target = a => document.getElementById(a.hash.slice(1));
+  document.querySelectorAll("a.cite").forEach(a => {
+    const ref = target(a);
+    if (!ref) { a.textContent = "[?]"; return; }
+    const n = [...ref.parentElement.children].indexOf(ref) + 1;
+    a.textContent = `[${n}${a.dataset.at ? `, ${a.dataset.at}` : ""}]`;
+    a.title = ref.textContent.trim();
+    if (!ref.querySelector(".back")) {
+      a.id = `cite-${n}`;
+      ref.insertAdjacentHTML("beforeend", ` <a class="back" href="#${a.id}" aria-label="Back to the text"></a>`);
+    }
+  });
+  document.querySelectorAll("a.see").forEach(a => {
+    const kind = a.hash.slice(1).split("-")[0];
+    const n = [...document.querySelectorAll(`[id^="${kind}-"]`)].indexOf(target(a)) + 1 || "?";
+    a.textContent = { fig: `Figure ${n}`, tab: `Table ${n}`, eq: `Eq. (${n})` }[kind] || "[?]";
+  });
+})();
+</script>
+</body>
 </html>

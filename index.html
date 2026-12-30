@@ -1,326 +1,368 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="Rahul Ghosh — Computer Science student at NUBTK, interested in AI, Quantum Computing, and Competitive Programming.">
-    <title>Rahul Ghosh</title>
-    <link rel="stylesheet" href="main.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rahul Kumar Ghosh</title>
+<meta name="description" content="Rahul Kumar Ghosh, M.Sc. Engg. student in Computer Science and Engineering at Khulna University of Engineering &amp; Technology (KUET). Education, projects, competitive programming, certificates and blog.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+<style>
+/* ===== Shared style: keep this block the same in every page that has it ===== */
+:root {
+  --ink: #1f1f1f;
+  --muted: #5f5f5f;
+  --accent: #0f6a97;
+  --link: #0b57a0;
+  --rule: #d5dadf;
+  --wash: #f5f7f9;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+}
+*, ::before, ::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 1.125rem/1.6 "Gentium Book Plus", Georgia, "Times New Roman", serif;
+  overflow-wrap: break-word;
+}
+.site-header, main, .site-footer { width: min(100% - 2.25rem, 42rem); margin-inline: auto; }
+main { padding: 2.25rem 0 3rem; }
+
+.site-header {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem;
+  padding: 0.9rem 0 0.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+.site-header nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.site-header a { padding: 0.2rem 0; color: var(--link); text-decoration: none; }
+.site-header a:hover { text-decoration: underline; }
+.site-header .site-name { color: var(--accent); }
+.site-header a[aria-current] { color: var(--ink); }
+.site-footer {
+  padding: 1rem 0 2.5rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted); font-size: 1rem; text-align: center;
+}
+
+h1, h2 { color: var(--accent); font-weight: 400; line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(1.9rem, 6.5vw, 2.75rem); margin: 0 0 0.75rem; }
+h2 { font-size: 1.65rem; margin: 1.6em 0 0.4em; }
+h3 { font-size: 1.15rem; line-height: 1.35; margin: 1.6em 0 0.3em; }
+p { margin: 0 0 1em; }
+.subtitle { color: var(--muted); font-size: 1.2rem; font-style: italic; line-height: 1.4; margin: 0 0 0.4rem; }
+.date { color: var(--muted); font-style: italic; margin: 0 0 2rem; }
+
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+a:visited { color: #5a3d8a; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+ul { list-style: square; }
+ul, ol { padding-left: 1.4em; margin: 0 0 1.2em; }
+li { margin: 0.4em 0; }
+
+table { width: 100%; border-collapse: collapse; border-block: 2px solid var(--ink); font-size: 1rem; line-height: 1.45; margin: 1.2em 0 1.6em; }
+th, td { padding: 0.4em 0.9em 0.4em 0; text-align: left; vertical-align: top; }
+thead th { border-bottom: 1px solid var(--ink); }
+tbody tr + tr > * { border-top: 1px solid var(--rule); }
+.scroll { overflow-x: auto; }
+
+code { font-family: var(--mono); font-size: 0.85em; background: var(--wash); padding: 0.1em 0.3em; border-radius: 3px; }
+pre { background: var(--wash); border: 1px solid var(--rule); margin: 0 0 1.4em; padding: 0.9rem 1rem; overflow-x: auto; font-size: 0.95rem; line-height: 1.55; }
+pre code { background: none; padding: 0; font-size: inherit; }
+blockquote { margin: 1.8em 0; padding-left: 1.2rem; border-left: 3px solid var(--accent); font-style: italic; }
+figure { margin: 1.8em 0; }
+figcaption { color: var(--muted); font-size: 1rem; font-style: italic; line-height: 1.45; margin-top: 0.5rem; }
+img { max-width: 100%; height: auto; }
+
+button { font: inherit; color: var(--link); background: #fff; border: 1px solid var(--rule); border-radius: 3px; padding: 0.2rem 0.8rem; cursor: pointer; }
+button:hover { border-color: var(--link); }
+
+/* Phones: tables marked "stack" show each row as a block, so nothing scrolls sideways. */
+@media (max-width: 40rem) {
+  .stack, .stack tbody, .stack tr, .stack td, .stack caption { display: block; }
+  .stack thead { position: absolute; clip-path: inset(50%); }
+  .stack tr { padding: 0.55rem 0; }
+  .stack tr + tr { border-top: 1px solid var(--rule); }
+  .stack tbody td { padding: 0; border: 0; }
+  .stack td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); }
+}
+@media print { .site-header, .site-footer { display: none; } }
+
+/* ===== This page only ===== */
+.intro { text-align: center; }
+.intro h1 { font-size: clamp(2.2rem, 10vw, 4.25rem); line-height: 1.1; margin: 0; }
+.intro h1 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; }
+.email { margin: 0.3rem 0 1rem; }
+.email a { color: var(--ink); text-decoration: none; }
+.email a:hover { text-decoration: underline; }
+.email b { color: var(--accent); }
+.position { margin: 0 0 0.6rem; line-height: 1.5; }
+.links { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; margin: 0; padding: 0; }
+.links li { margin: 0; }
+.links li:not(:last-child)::after { content: "·"; margin: 0 0.5em; color: var(--muted); }
+.links a { display: inline-block; padding: 0.15rem 0; color: var(--link); text-decoration: none; }
+.links a:hover { text-decoration: underline; }
+
+.about { display: grid; grid-template-columns: 13rem 1fr; gap: 1.75rem; margin: 2.25rem 0 0; }
+.about p:last-child { font-size: 1rem; margin: 0; }
+.photo { align-self: start; padding: 0; border: 0; line-height: 0; border-radius: 0; }
+
+.pairs { display: grid; grid-template-columns: 13rem 1fr; gap: 0.6rem 1.75rem; margin: 0; }
+.pairs dt { text-align: right; }
+.pairs dd { margin: 0; }
+.nowrap { white-space: nowrap; }
+.pairs dt a, .contests a { text-decoration: none; }
+.pairs dt a:hover, .contests a:hover { text-decoration: underline; }
+
+#portrait { border: 0; padding: 0.75rem; max-width: min(92vw, 34rem); }
+#portrait::backdrop { background: rgb(0 0 0 / 0.6); }
+#portrait img { display: block; }
+#portrait form { display: flex; justify-content: space-between; align-items: center; margin-top: 0.75rem; }
+
+@media (max-width: 40rem) {
+  main { padding-top: 1.75rem; }
+  .about { grid-template-columns: 1fr; gap: 1.25rem; margin-top: 1.5rem; }
+  .photo { width: 11rem; margin: 0 auto; }
+  .pairs { display: block; }
+  .links { gap: 0 1.1rem; }
+  .links li:not(:last-child)::after { content: none; }
+  .pairs dt { text-align: left; font-weight: 700; }
+  .pairs dd { margin: 0 0 0.9rem; }
+
+  /* Contest table: the contest on one line, its details on the next. */
+  .contests td:not(:first-child) { display: inline; }
+  .contests td:nth-child(3)::before { content: " · Rank "; }
+  .contests td:nth-child(4)::before { content: " · "; }
+}
+</style>
 </head>
-
 <body>
+<main>
+  <header class="intro">
+    <h1><button type="button" class="open-portrait" title="View photo">Rahul Kumar Ghosh</button></h1>
+    <p class="email"><a href="mailto:r.k.ghosh.cse@gmail.com">r.k.ghosh.cse<b>@</b>gmail.com</a></p>
+    <p class="position">
+      <em>M.Sc. Engg. Student, Department of Computer Science &amp; Engineering</em><br>
+      Khulna University of Engineering &amp; Technology (KUET)
+    </p>
+    <ul class="links">
+      <li><a href="CV/cv.pdf">Curriculum Vitae</a></li>
+      <li><a href="certificates.html">Certificates</a></li>
+      <li><a href="blog/index.html">Blog</a></li>
+      <li><a href="#academic">Academic</a></li>
+      <li><a href="#problem-setting">Problem Setting</a></li>
+    </ul>
+    <ul class="links">
+      <li><a href="https://github.com/QKnot" target="_blank">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/qknot" target="_blank">LinkedIn</a></li>
+      <li><a href="https://codeforces.com/profile/qknot" target="_blank">Codeforces</a></li>
+      <li><a href="https://leetcode.com/QKnot" target="_blank">LeetCode</a></li>
+      <li><a href="https://x.com/QKnot0_5" target="_blank">X</a></li>
+      <li><a href="https://qknot.github.io/play-list/" target="_blank">Music</a></li>
+    </ul>
+  </header>
 
-    <!-- ══════════ HEADER ══════════ -->
-    <div class="header-block">
-        <h1 class="name" id="name-heading" onclick="document.getElementById('photo-modal').style.display='flex'"
-            style="cursor:pointer;">Rahul Ghosh</h1>
-
-        <p class="affiliation">
-            <a href="mailto:r.k.ghosh.cse@gmail.com">r.k.ghosh.cse@gmail.com</a><br>
-            <a href="https://github.com/QKnot" target="_blank">github.com/QKnot</a>
-        </p>
-
-        <div class="titles">
-            <p><em>M.Sc. Engg. Student, Department of Computer Science &amp; Engineering</em></p>
-            <p>Khulna University of Engineering &amp; Technology (KUET)</p>
-            <!-- <p><strong>CGPA: 3.884</strong> / 4.00</p> -->
-        </div>
-
-        <div class="header-links">
-            <a href="https://github.com/QKnot" target="_blank">GitHub</a>
-            <span class="sep">·</span>
-            <a href="https://www.linkedin.com/in/qknot" target="_blank">LinkedIn</a>
-            <span class="sep">·</span>
-            <a href="https://leetcode.com/QKnot" target="_blank">LeetCode</a>
-            <span class="sep">·</span>
-            <a href="https://codeforces.com/profile/qknot" target="_blank">Codeforces</a>
-            <span class="sep">·</span>
-            <a href="https://x.com/QKnot0_5" target="_blank">X</a>
-            <span class="sep">·</span>
-            <a href="./Blog/blog.html">Blog</a>
-            <span class="sep">·</span>
-            <a href="./Certificate/certificate.html" target="_blank">Certificates</a>
-            <span class="sep">·</span>
-            <a href="#academic">Academic</a>
-            <span class="sep">·</span>
-            <a href="./CV/cv.pdf" target="_blank">CV</a>
-            <span class="sep">·</span>
-            <a href="#problem-setting">Problem Setting</a>
-            <span class="sep">·</span>
-            <a href="https://qknot.github.io/play-list/" target="_blank">Music</a>
-        </div>
+  <div class="about">
+    <button type="button" class="photo open-portrait" aria-label="View photo"><img src="assets/images/rahul-kumar-ghosh.jpg" alt="Rahul Kumar Ghosh" width="1280" height="1280"></button>
+    <div>
+      <p>
+        I graduated in Computer Science and Engineering from Northern University of Business and Technology Khulna,
+        and I have started my M.Sc. Engg. in Computer Science and Engineering at Khulna University of Engineering &amp;
+        Technology (KUET). I am interested in Artificial Intelligence, Quantum Computing, Classical Computing,
+        Competitive Programming, and Algorithms (<a href="#interest">see all</a>).
+      </p>
+      <p>
+        (Find me on
+        <a href="https://discord.com/users/qknot" target="_blank">Discord</a>,
+        <a href="https://www.reddit.com/user/QKnot0_5" target="_blank">Reddit</a>,
+        <a href="https://www.instagram.com/qknot1729" target="_blank">Instagram</a>,
+        <a href="https://www.facebook.com/qknot1729" target="_blank">Facebook</a>,
+        <a href="https://open.spotify.com/user/31x7rqynabsrnkimcz67anxnhpti?si=mhGn-n-RQOCN8wfdiJ39Yg" target="_blank">Spotify</a>,
+        <a href="https://www.pinterest.com/qknot03/_profile/" target="_blank">Pinterest</a>.)
+      </p>
     </div>
+  </div>
 
-    <!-- ══════════ PHOTO MODAL ══════════ -->
-    <div id="photo-modal" onclick="this.style.display='none'">
-        <div class="modal-content" onclick="event.stopPropagation()">
-            <button class="close-btn" onclick="document.getElementById('photo-modal').style.display='none'">✕</button>
-            <img src="./Image/rahul2.png" alt="Rahul Ghosh" class="photo-frame">
-            <span class="modal-name">Rahul Ghosh</span>
-        </div>
-    </div>
+  <section id="academic">
+    <h2>Academic</h2>
+    <dl class="pairs">
+      <dt>M.Sc. Engg. in CSE</dt>
+      <dd>Khulna University of Engineering &amp; Technology (KUET)<br>36-credit program, ongoing</dd>
 
-    <!-- ══════════ BIO ROW ══════════ -->
-    <div class="bio-row">
-        <div class="bio-photo">
-            <img src="./Image/rahul2.png" alt="Rahul Ghosh">
-        </div>
-        <div class="bio-text">
-            <p>
-                I graduated in Computer Science and Engineering from Northern University of Business and Technology Khulna,
-                and I have started my M.Sc. Engg. in Computer Science and Engineering at Khulna University of Engineering &amp; Technology (KUET).
-                I am interested in Artificial Intelligence, Quantum Computing, Classical Computing, Competitive
-                Programming, and Algorithms
-                <a href="#interest">see all</a>.
-            </p>
-            <p class="find-me">
-                (Find me on
-                <a href="https://discord.com/users/qknot" target="_blank">Discord</a>,
-                <a href="https://www.reddit.com/user/QKnot0_5" target="_blank">Reddit</a>,
-                <a href="https://www.instagram.com/qknot1729" target="_blank">Instagram</a>,
-                <a href="https://www.facebook.com/qknot1729" target="_blank">Facebook</a>,
-                <a href="https://open.spotify.com/user/31x7rqynabsrnkimcz67anxnhpti?si=mhGn-n-RQOCN8wfdiJ39Yg"
-                    target="_blank">Spotify</a>,
-                <a href="https://www.pinterest.com/qknot03/_profile/" target="_blank">Pinterest</a>.)
-            </p>
-        </div>
-    </div>
+      <dt>B.Sc. in CSE</dt>
+      <dd>
+        Northern University of Business and Technology Khulna (NUBTK), 2022–2025<br>
+        CGPA 3.884 / 4.00, 152 credit hours <span class="nowrap">[ <a href="bsc-result.html">full result</a> ]</span><br>
+        Thesis: <em>RadScribe: Explainable Dual-View Vision-Language Modeling for Parameter-Efficient Chest X-Ray Report Generation via LoRA</em>
+      </dd>
+    </dl>
+  </section>
 
-    <!-- ══════════ ACADEMIC ══════════ -->
-    <div class="section" id="academic">
-        <h2>Academic</h2>
-        <table>
-            <thead>
-                <tr>
-                    <th>Degree</th>
-                    <th>Institution</th>
-                    <th>CGPA</th>
-                    <th>Credit Hours</th>
-                    <th>Transcript</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>M.Sc. Engg. in CSE</td>
-                    <td>Khulna University of Engineering &amp; Technology (KUET)</td>
-                    <td><em>Ongoing</em></td>
-                    <td>&mdash;</td>
-                    <td>&mdash;</td>
-                </tr>
-                <tr>
-                    <td>B.Sc. in CSE</td>
-                    <td>Northern University of Business and Technology Khulna</td>
-                    <td><strong>3.884</strong> / 4.00</td>
-                    <td>152</td>
-                    <td><a href="./Result/bsc-result.html">View Full Result</a></td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-        <!-- ══════════ PROJECTS ══════════ -->
-    <div class="section" id="projects">
-        <h2>Some projects I'm associated with&hellip;</h2>
-        <div class="project-grid">
-            <div class="proj-name"><a href="https://qknot.github.io/University-Formal-Application-Generator/"
-                    target="_blank">Application Generator</a></div>
-            <div class="proj-desc">a formal university application generator</div>
+  <section id="projects">
+    <h2>Projects</h2>
+    <dl class="pairs">
+      <dt><a href="https://qknot.github.io/University-Formal-Application-Generator/" target="_blank">Application Generator</a></dt>
+      <dd>a formal university application generator</dd>
 
-            <div class="proj-name"><a href="https://qknot.github.io/NUBTK-Cover-Page-Generator/" target="_blank">Cover
-                    Page Generator</a></div>
-            <div class="proj-desc">a NUBTK assignment cover page generator</div>
+      <dt><a href="https://qknot.github.io/NUBTK-Cover-Page-Generator/" target="_blank">Cover Page Generator</a></dt>
+      <dd>a NUBTK assignment cover page generator</dd>
 
-            <div class="proj-name"><a href="https://qknot.github.io/play-list/" target="_blank">Playlist</a></div>
-            <div class="proj-desc">a personal music playlist collection</div>
+      <dt><a href="https://github.com/QKnot/10000-hour.git" target="_blank">10000 Hour</a></dt>
+      <dd>a tracker for mastering any skill through deliberate practice</dd>
 
-            <div class="proj-name"><a href="https://qknot.github.io/word-chain/" target="_blank">Word Chain</a></div>
-            <div class="proj-desc">a word chain game</div>
+      <dt><a href="https://qknot.github.io/word-chain/" target="_blank">Word Chain</a></dt>
+      <dd>a word chain game</dd>
 
-            <div class="proj-name"><a href="https://qknot.github.io/Saraswati-Puja-2026/" target="_blank">Saraswati Puja
-                    2026</a></div>
-            <div class="proj-desc">a Saraswati Puja 2026 project</div>
+      <dt><a href="https://qknot.github.io/play-list/" target="_blank">Playlist</a></dt>
+      <dd>a personal music playlist collection</dd>
 
-            <div class="proj-name"><a href="https://github.com/QKnot/10000-hour.git" target="_blank">10000 Hour</a>
-            </div>
-            <div class="proj-desc">Master Any Skill Through Deliberate Practice</div>
-        </div>
-    </div>
-    <!-- ══════════ COMPETITIVE PROGRAMMING ══════════ -->
-    <div class="section" id="cp">
-        <h2>Competitive Programming</h2>
-        <table>
-            <thead>
-                <tr>
-                    <th>Contest</th>
-                    <th>Username</th>
-                    <th>Rank</th>
-                    <th>Type</th>
-                    <th>Scope</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><a href="https://toph.co/c/inter-university-buet-cse-fest-2026/standings" target="_blank">BUET
-                            Inter University Programming Contest</a></td>
-                    <td><a href="https://codeforces.com/team/207798" target="_blank"><code>NUBTK $(^w^)$</code></a></td>
-                    <td>88</td>
-                    <td>Team</td>
-                    <td>National</td>
-                </tr>
-                <tr>
-                    <td><a href="https://bapsoj.org/contests/icpc-dhaka-onsite-2025/standings" target="_blank">ICPC
-                            Dhaka Regional 2025</a></td>
-                    <td><a href="https://codeforces.com/team/207798" target="_blank"><code>NUBTK $(^w^)$</code></a></td>
-                    <td>83</td>
-                    <td>Team</td>
-                    <td>National</td>
-                </tr>
-                <tr>
-                    <td><a href="https://bapsoj.org/contests/icpc-dhaka-2025-online-preliminary/standings"
-                            target="_blank">ICPC Dhaka Regional 2025 Preliminary</a></td>
-                    <td><a href="https://codeforces.com/team/207798" target="_blank"><code>NUBTK $(^w^)$</code></a></td>
-                    <td>45</td>
-                    <td>Team</td>
-                    <td>National</td>
-                </tr>
-                <tr>
-                    <td><a href="https://coderoj.com/c/nwu-cse-fest-2025/standings" target="_blank">NWU IUPC 2025</a>
-                    </td>
-                    <td><a href="https://codeforces.com/team/207798" target="_blank"><code>NUBTK $(^w^)$</code></a></td>
-                    <td>23</td>
-                    <td>Team</td>
-                    <td>National</td>
-                </tr>
-                <tr>
-                    <td><a href="https://toph.co/c/uttara-university-inter-university-2025/standings" target="_blank">UU
-                            IUPC 2025</a></td>
-                    <td><a href="https://codeforces.com/team/181376" target="_blank"><code>trio_QUbit</code></a></td>
-                    <td>101</td>
-                    <td>Team</td>
-                    <td>National</td>
-                </tr>
-                <tr>
-                    <td><a href="https://toph.co/c/duet-inter-university-iupc-2025/standings" target="_blank">DUET IUPC
-                            2025</a></td>
-                    <td><a href="https://codeforces.com/team/181376" target="_blank"><code>trio_QUbit</code></td>
-                    <td>82</td>
-                    <td>Team</td>
-                    <td>National</td>
-                </tr>
-                <tr>
-                    <td><a href="https://bapsoj.org/contests/miaki-presents-kuet-iupc-onsite-2025/standings"
-                            target="_blank">KUET IUPC 2025</a></td>
-                    <td><a href="https://codeforces.com/team/181376" target="_blank"><code>trio_QUbit</code></td>
-                    <td>140</td>
-                    <td>Team</td>
-                    <td>National</td>
-                </tr>
-                <tr>
-                    <td><a href="https://bapsoj.org/contests/icpc-preliminary-dhaka-site-2024/standings"
-                            target="_blank">ICPC Dhaka Regional 2024 Preliminary</a></td>
-                    <td><a href="https://codeforces.com/team/181376" target="_blank"><code>trio_QUbit</code></td>
-                    <td>391</td>
-                    <td>Team</td>
-                    <td>National</td>
-                </tr>
-                <tr>
-                    <td><a href="https://toph.co/c/khulna-regional-inter-university-kriupc/standings" target="_blank">KU
-                            KRIUPC 2024</a></td>
-                    <td><a href="https://codeforces.com/team/181376" target="_blank"><code>trio_QUbit</code></a></td>
-                    <td>37</td>
-                    <td>Team</td>
-                    <td>Divisional</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
+      <dt><a href="https://qknot.github.io/Saraswati-Puja-2026/" target="_blank">Saraswati Puja 2026</a></dt>
+      <dd>an interactive page for Saraswati Puja 2026</dd>
+    </dl>
+  </section>
 
-    <!-- ══════════ PROBLEM SETTING ══════════ -->
-    <div class="section" id="problem-setting">
-        <h2>Competitive Programming Problem Setting</h2>
-        <div class="project-grid">
-            <div class="proj-name"><a href="https://github.com/QKnot/IUPC2025SFURON22-NUBTK.git" target="_blank">NUBTK
-                    CSE Fest SFuron 22 IUPC 2025</a></div>
-            <div class="proj-desc">Intra-University Programming Contest 2025 - CSE FEST Sfuron 22</div>
+  <section id="cp">
+    <h2>Competitive Programming</h2>
+    <p>Team results. IUPC stands for Inter-University Programming Contest. See also the <a href="certificates.html">certificates</a>.</p>
+    <table class="stack contests">
+      <thead>
+        <tr><th>Contest</th><th>Team</th><th>Rank</th><th>Scope</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="https://toph.co/c/inter-university-buet-cse-fest-2026/standings" target="_blank">BUET Inter University Programming Contest 2026</a></td>
+          <td><a href="https://codeforces.com/team/207798" target="_blank">NUBTK&nbsp;$(^w^)$</a></td>
+          <td>88</td>
+          <td>National</td>
+        </tr>
+        <tr>
+          <td><a href="https://bapsoj.org/contests/icpc-dhaka-onsite-2025/standings" target="_blank">ICPC Dhaka Regional 2025</a></td>
+          <td><a href="https://codeforces.com/team/207798" target="_blank">NUBTK&nbsp;$(^w^)$</a></td>
+          <td>83</td>
+          <td>National</td>
+        </tr>
+        <tr>
+          <td><a href="https://bapsoj.org/contests/icpc-dhaka-2025-online-preliminary/standings" target="_blank">ICPC Dhaka Regional 2025 Preliminary</a></td>
+          <td><a href="https://codeforces.com/team/207798" target="_blank">NUBTK&nbsp;$(^w^)$</a></td>
+          <td>45</td>
+          <td>National</td>
+        </tr>
+        <tr>
+          <td><a href="https://coderoj.com/c/nwu-cse-fest-2025/standings" target="_blank">NWU IUPC 2025</a></td>
+          <td><a href="https://codeforces.com/team/207798" target="_blank">NUBTK&nbsp;$(^w^)$</a></td>
+          <td>23</td>
+          <td>National</td>
+        </tr>
+        <tr>
+          <td><a href="https://toph.co/c/uttara-university-inter-university-2025/standings" target="_blank">UU IUPC 2025</a></td>
+          <td><a href="https://codeforces.com/team/181376" target="_blank">trio_QUbit</a></td>
+          <td>101</td>
+          <td>National</td>
+        </tr>
+        <tr>
+          <td><a href="https://toph.co/c/duet-inter-university-iupc-2025/standings" target="_blank">DUET IUPC 2025</a></td>
+          <td><a href="https://codeforces.com/team/181376" target="_blank">trio_QUbit</a></td>
+          <td>82</td>
+          <td>National</td>
+        </tr>
+        <tr>
+          <td><a href="https://bapsoj.org/contests/miaki-presents-kuet-iupc-onsite-2025/standings" target="_blank">KUET IUPC 2025</a></td>
+          <td><a href="https://codeforces.com/team/181376" target="_blank">trio_QUbit</a></td>
+          <td>140</td>
+          <td>National</td>
+        </tr>
+        <tr>
+          <td><a href="https://bapsoj.org/contests/icpc-preliminary-dhaka-site-2024/standings" target="_blank">ICPC Dhaka Regional 2024 Preliminary</a></td>
+          <td><a href="https://codeforces.com/team/181376" target="_blank">trio_QUbit</a></td>
+          <td>391</td>
+          <td>National</td>
+        </tr>
+        <tr>
+          <td><a href="https://toph.co/c/khulna-regional-inter-university-kriupc/standings" target="_blank">KU KRIUPC 2024</a></td>
+          <td><a href="https://codeforces.com/team/181376" target="_blank">trio_QUbit</a></td>
+          <td>37</td>
+          <td>Divisional</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
 
-            <div class="proj-name"><a href="https://github.com/QKnot/IUPC2025-NUBTK.git" target="_blank">NUBTK IUPC
-                    2025</a></div>
-            <div class="proj-desc">Intra-University Programming Contest 2025</div>
+  <section id="problem-setting">
+    <h2>Problem Setting</h2>
+    <ul>
+      <li><a href="https://github.com/QKnot/IUPC2025SFURON22-NUBTK.git" target="_blank">NUBTK CSE Fest Sfuron’22 IUPC 2025</a>: Intra-University Programming Contest, December 2025</li>
+      <li><a href="https://github.com/QKnot/IUPC2025-NUBTK.git" target="_blank">NUBTK IUPC 2025</a>: Intra-University Programming Contest, August 2025</li>
+      <li><a href="assets/contests/speedforce-marathon-2025.pdf" target="_blank">SpeedForce Marathon Contest 2025</a>: Intra-University Online Marathon Contest, July 2025</li>
+      <li><a href="https://www.hackerrank.com/iccp-divoneplustwo-001" target="_blank">Inter University Online Contest 2024 (Div 1+2)</a>: HackerRank, March 2024</li>
+      <li><a href="https://www.hackerrank.com/iccp-div2-001" target="_blank">Inter University Online Contest 2024 (Div 2)</a>: HackerRank, March 2024</li>
+    </ul>
+  </section>
 
-            <div class="proj-name"><a href="./competitive-programming/SpeedforceMarathon0001.pdf"
-                    target="_blank">SpeedForce Marathon Contest 2025</a></div>
-            <div class="proj-desc">Intra-University Online Marathon Contest 2025</div>
+  <section id="interest">
+    <h2>Interests</h2>
+    <ul>
+      <li>
+        <strong>Research.</strong> Large language models, low-rank adaptation (LoRA), medical image processing,
+        explainable AI, natural language processing, human-computer interaction, quantum error correction, and the
+        bridge between classical and quantum computing.
+      </li>
+      <li><strong>Mathematics.</strong> Number Theory, Linear Algebra, Calculus.</li>
+      <li><strong>Physics.</strong> Quantum Mechanics, Electromagnetism.</li>
+      <li>
+        <strong>Human behavior.</strong> I want to understand human behavior from the perspective of evolutionary
+        biology: why people’s behavior changes the way it does. Why do people love, cheat, betray, or sacrifice
+        integrity, purity, and honesty, among other things? I want to understand both the good and bad sides of human
+        nature.
+      </li>
+      <li><strong>Linux.</strong> My favorite Linux distros are Linux Mint and Arch Linux.</li>
+      <li>
+        <strong>Music.</strong> My favorite music genre is Heavy Metal. My all-time favorite band is
+        <a href="https://www.avengedsevenfold.com/" target="_blank">Avenged Sevenfold</a>
+        (<a href="https://www.youtube.com/watch?v=KVjBCT2Lc94" target="_blank">A Little Piece of Heaven</a>,
+        <a href="https://youtu.be/A7ry4cx6HfY?si=OTmHB7QMPc1tnp6g" target="_blank">So Far Away</a>, Nightmare, Dear God).
+        I used to listen to Queen, Pink Floyd, Led Zeppelin, Metallica, Bullet for My Valentine, My Chemical Romance,
+        Eagles, Five Finger Death Punch, John Denver, Dream Theater, Green Day, etc.
+      </li>
+      <li>
+        <strong>Combat sports.</strong> I am a big fan of MMA (Mixed Martial Arts) and Brazilian Jiu-Jitsu (BJJ). I am a
+        huge fan of <a href="https://en.wikipedia.org/wiki/Khabib_Nurmagomedov" target="_blank">Khabib Nurmagomedov</a>,
+        <a href="https://en.wikipedia.org/wiki/Islam_Makhachev" target="_blank">Islam Makhachev</a> and
+        <a href="https://en.wikipedia.org/wiki/Buvaisar_Saitiev" target="_blank">Buvaisar Saitiev</a> for their fighting
+        skills and ideology.
+      </li>
+      <li>
+        <strong>Podcasts.</strong> My favorite podcasts are the
+        <a href="https://www.youtube.com/@lexfridman" target="_blank">Lex Fridman Podcast</a> and
+        <a href="https://www.youtube.com/@joerogan" target="_blank">The Joe Rogan Experience</a>.
+      </li>
+    </ul>
+  </section>
+</main>
 
-            <div class="proj-name"><a href="https://www.hackerrank.com/iccp-div2-001" target="_blank">Inter University
-                    Online Contest 2024 (Div 2)</a></div>
-            <div class="proj-desc">Intra-University Online Contest 2024</div>
+<footer class="site-footer">
+  Rahul Kumar Ghosh<br>
+  Department of Computer Science &amp; Engineering, KUET
+</footer>
 
-            <div class="proj-name"><a href="https://www.hackerrank.com/iccp-divoneplustwo-001" target="_blank">Inter
-                    University Online Contest 2024 (Div 1+2)</a></div>
-            <div class="proj-desc">Intra-University Online Contest 2024</div>
+<dialog id="portrait" aria-label="Photo of Rahul Kumar Ghosh">
+  <img src="assets/images/rahul-kumar-ghosh.jpg" alt="Rahul Kumar Ghosh" width="1280" height="1280">
+  <form method="dialog"><span>Rahul Kumar Ghosh</span><button>Close</button></form>
+</dialog>
 
-        </div>
-    </div>
-
-    <!-- ══════════ INTERESTS ══════════ -->
-    <div class="section" id="interest">
-        <h2>Interests</h2>
-        <ul>
-            <li>Mathematics (Number Theory, Linear Algebra, Calculus)</li>
-            <li>Physics (Quantum Mechanics, Electromagnetism)</li>
-            <li>Human behavior
-                <ul>
-                    <p>I want to understand human behavior from the perspective of evolutionary biology why people's
-                        behavior changes the way it does. Why do people love, cheat, betray, or sacrifice integrity,
-                        purity, and honesty, among other things? I want to understand both the good and bad sides of
-                        human nature.</p>
-                </ul>
-            </li>
-            <li>Linux
-                <ul>
-                    <p>My favorite Linux distros are Linux Mint and Arch Linux.</p>
-                </ul>
-            </li>
-            <li>Music
-                <ul>
-                    <p>My favorite music genre is Heavy Metal. My all time favorite band is <a
-                            href="https://www.avengedsevenfold.com/" target="_blank">Avenged Sevenfold</a> (<a
-                            href="https://www.youtube.com/watch?v=KVjBCT2Lc94" target="_blank">A Little Piece of
-                            Heaven</a>, <a href="https://youtu.be/A7ry4cx6HfY?si=OTmHB7QMPc1tnp6g" target="_blank">So
-                            Far Away</a>, Nightmare, Dear God). I used to listen to Queen, Pink Floyd, Led Zeppelin,
-                        Metallica, Bullet for My Valentine, My Chemical Romance, Eagles, Five Finger Death Punch, John
-                        Denver, Dream Theater, Green Day etc.</p>
-                </ul>
-            </li>
-            <li>Combat Sports
-                <ul>
-                    <p>I am a big fan of MMA (Mixed Martial Arts) and Brazilian Jiu-Jitsu (BJJ). I am a huge fan of <a
-                            href="https://en.wikipedia.org/wiki/Khabib_Nurmagomedov" target="_blank">Khabib
-                            Nurmagomedov</a>, <a href="https://en.wikipedia.org/wiki/Islam_Makhachev"
-                            target="_blank">Islam Makhachev</a> and <a
-                            href="https://en.wikipedia.org/wiki/Buvaisar_Saitiev" target="_blank">Buvaisar Saitiev</a>
-                        for their fighting skills and ideology.</p>
-                </ul>
-            </li>
-            <li>Favorite podcasts
-                <ul>
-                    <p>My favorite podcasts are <a href="https://www.youtube.com/@lexfridman" target="_blank">Lex
-                            Fridman
-                            Podcast</a>, <a href="https://www.youtube.com/@joerogan" target="_blank">The Joe Rogan
-                            Experience</a>.</p>
-                </ul>
-            </li>
-        </ul>
-    </div>
-
-    <!-- ══════════ FOOTER ══════════ -->
-    <div class="footer">
-        Rahul Ghosh <br>
-        Department of Computer Science &amp; Engineering <br>
-        Northern University of Business and Technology Khulna <br>
-    </div>
-
+<script>
+// Selecting the name or the photo opens a larger photo. Esc, Close or a click outside closes it.
+const portrait = document.getElementById("portrait");
+document.querySelectorAll(".open-portrait").forEach(button => {
+  button.addEventListener("click", () => portrait.showModal());
+});
+portrait.addEventListener("click", event => {
+  if (event.target === portrait) portrait.close();
+});
+</script>
 </body>
-
 </html>

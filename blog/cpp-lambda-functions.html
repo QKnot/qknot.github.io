@@ -5,8 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>C++ Lambda Functions</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400;1,700&display=swap">
 <style>
+/* ===== Site header: the same in every post. Only this first line differs, so the header is as wide as the text. ===== */
+.site-header { width: min(100% - 3rem, 44.5rem); }
+.site-header {
+  box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem;
+  margin: 0 auto; padding: 0.9rem 0 0.5rem; border-bottom: 1px solid #d5dadf;
+}
+.site-header nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.site-header a { padding: 0.2rem 0; color: #0b57a0; font-weight: 400; text-decoration: none; }
+.site-header a:visited { color: #5a3d8a; }
+.site-header a.site-name { color: #0f6a97; }
+.site-header a:hover { text-decoration: underline; }
+@media (prefers-color-scheme: dark) {
+  .site-header { border-color: #3a3d41; }
+  .site-header a { color: #8db8e6; }
+  .site-header a:visited { color: #bda9ea; }
+  .site-header a.site-name { color: #6db6dc; }
+}
+@media print { .site-header { display: none; } }
+
+/* ===== This post ===== */
   :root {
     --bg: #ffffff;
     --ink: #333333;
@@ -35,11 +56,9 @@
     margin: 0;
     background: var(--bg);
     color: var(--ink);
-    font-family: "Noto Serif", Georgia, "Times New Roman", serif;
-    font-size: 1.1rem;
-    line-height: 1.8;
+    font: 1.125rem/1.6 "Gentium Book Plus", Georgia, "Times New Roman", serif;
   }
-  main { max-width: 760px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  main { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.5rem 6rem; }
   h1 {
     font-weight: 400;
     font-size: clamp(2.4rem, 7vw, 4.2rem);
@@ -58,7 +77,7 @@
   p { margin: 0 0 1.3rem; }
   code {
     font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-    font-size: 0.88em;
+    font-size: 0.85em;
     background: var(--code-bg);
     padding: 0.1em 0.35em;
     border-radius: 3px;
@@ -80,7 +99,7 @@
     top: 0.5rem;
     right: 0.5rem;
     font: inherit;
-    font-size: 0.8rem;
+    font-size: 0.95rem;
     color: var(--sub);
     background: var(--bg);
     border: 1px solid var(--rule);
@@ -104,33 +123,60 @@
     color: var(--sub);
     font-style: italic;
   }
+  a { color: var(--accent); }
+  /* Paper layout: abstract, numbered sections and references */
+  main { counter-reset: sec fig tab; }
+  .abstract { margin: 0 clamp(0rem, 4vw, 2.2rem) 2.4rem; color: var(--sub); font-size: 1rem; }
+  h2:not(#references) { counter-increment: sec; }
+  h2:not(#references)::before { content: counter(sec) "\2003"; }
+  .cite, .see, .back { text-decoration: none; }
+  .cite:hover, .see:hover { text-decoration: underline; }
+  .refs { list-style: none; margin: 0 0 1.3rem; padding: 0; counter-reset: ref; font-size: 1rem; line-height: 1.65; }
+  .refs li { counter-increment: ref; position: relative; margin: 0.6em 0; padding-left: 3em; overflow-wrap: anywhere; }
+  .refs li::before { content: "[" counter(ref) "]"; position: absolute; left: 0; }
+  .refs li:target { background: var(--code-bg); }
+  .back::before { content: "\21A9\FE0E"; }
+  .checked { color: var(--sub); font-size: 1rem; font-style: italic; }
 </style>
 </head>
 <body>
+<header class="site-header">
+  <a class="site-name" href="../index.html">Rahul Kumar Ghosh</a>
+  <nav aria-label="Site">
+    <a href="../index.html">Home</a>
+    <a href="index.html">Blog</a>
+    <a href="../certificates.html">Certificates</a>
+    <a href="../CV/cv.pdf">CV</a>
+  </nav>
+</header>
+
 <main>
   <article>
     <h1>C++ Lambda Functions</h1>
     <p class="subtitle">Small Anonymous Functions, Captures, and When They Are the Right Tool</p>
     <p class="date"><time datetime="2026-12-12">December 12, 2026</time></p>
 
-    <p>Before C++11, passing a bit of custom logic to an algorithm meant writing a separate function or a functor class, often far from the place where it was used. A lambda expression removes that distance: it defines an unnamed function object right at the point of use.</p>
+    <p class="abstract"><strong>Abstract.</strong> A C++ lambda expression defines a small unnamed function object at the place where it is used. This post covers the syntax, the use of lambdas with the standard algorithms, the ways they capture outside variables, generic lambdas, and the main trap: references that outlive the variables they point to.</p>
+
+    <h2>Introduction</h2>
+    <p>Before C++11, passing a bit of custom logic to an algorithm meant writing a separate function or a functor class, often far from the place where it was used <a class="cite" href="#ref-n1968" data-at="Sec.&nbsp;1">[1, Sec.&nbsp;1]</a>. A lambda expression removes that distance: it defines an unnamed function object right at the point of use <a class="cite" href="#ref-cppref-lambda">[2]</a>.</p>
 
     <h2>The syntax</h2>
-    <p>A lambda has up to four parts. The capture list in square brackets says which outside variables the lambda can use, the parameter list works like any function, the optional return type follows an arrow, and the body is a normal block of code.</p>
+    <p>A lambda has four main parts <a class="cite" href="#ref-cppref-lambda">[2]</a>. The capture list in square brackets says which outside variables the lambda can use, the parameter list works like any function, the optional return type follows an arrow, and the body is a normal block of code.</p>
     <div class="codewrap"><pre><code>[capture](parameters) -&gt; return_type {
     body
 }</code></pre></div>
-    <p>The return type is usually deduced, so most lambdas leave it out.</p>
+    <p>The return type is usually deduced, so most lambdas leave it out <a class="cite" href="#ref-cppref-lambda">[2]</a>.</p>
     <div class="codewrap"><pre><code>#include &lt;bits/stdc++.h&gt;
 <span class="k">using namespace</span> std;
 <span class="k">int</span> main() {
     <span class="k">auto</span> add = [](<span class="k">int</span> a, <span class="k">int</span> b) { <span class="k">return</span> a + b; };
     cout &lt;&lt; add(2, 3) &lt;&lt; "\n";
 }</code></pre></div>
-    <p>This prints <code>5</code>. The lambda is stored in a variable declared with <code>auto</code>, because every lambda has its own unique type that you cannot write by hand. The examples use <code>using namespace std;</code>, so names like <code>cout</code> and <code>sort</code> appear without the <code>std::</code> prefix.</p>
+    <p>This prints <code>5</code>. The lambda is stored in a variable declared with <code>auto</code>, because every lambda has its own unique type that you cannot write by hand <a class="cite" href="#ref-n2550">[3]</a>. The examples use <code>using namespace std;</code>, so names like <code>cout</code> and <code>sort</code> appear without the <code>std::</code> prefix.</p>
 
     <h2>Where lambdas shine</h2>
-    <p>The standard algorithms are the natural home for lambdas. The comparison, the predicate or the action sits right inside the call, so the reader sees everything in one place.</p>
+    <p>The standard algorithms <a class="cite" href="#ref-cppref-algorithm">[4]</a> are the natural home for lambdas. The comparison, the predicate or the action sits right inside the call, so the reader sees everything in one place <a class="cite" href="#ref-guidelines" data-at="F.11">[5, F.11]</a>.</p>
     <div class="codewrap"><pre><code>#include &lt;bits/stdc++.h&gt;
 <span class="k">using namespace</span> std;
 <span class="k">int</span> main() {
@@ -163,8 +209,8 @@
 <span class="k">auto</span> mixed = [factor, &amp;offset](<span class="k">int</span> x) { <span class="k">return</span> x * factor + offset; };
 <span class="k">auto</span> everything = [=](<span class="k">int</span> x) { <span class="k">return</span> x * factor + offset; };
 <span class="k">auto</span> everythingByRef = [&amp;](<span class="k">int</span> x) { offset += x; };</code></pre></div>
-    <p><code>[=]</code> captures everything it uses by value and <code>[&amp;]</code> captures everything it uses by reference. Naming the variables you need, as in <code>[factor, &amp;offset]</code>, is clearer and lets the reader see exactly what the lambda depends on.</p>
-    <p>A value captured by copy is read-only inside the lambda. Add <code>mutable</code> to modify the lambda's own copy.</p>
+    <p><code>[=]</code> captures everything it uses by value and <code>[&amp;]</code> captures everything it uses by reference <a class="cite" href="#ref-cppref-lambda">[2]</a>. Naming the variables you need, as in <code>[factor, &amp;offset]</code>, is clearer and lets the reader see exactly what the lambda depends on. Google’s style guide also prefers named captures when a lambda leaves the scope where it was written <a class="cite" href="#ref-google">[6]</a>.</p>
+    <p>A value captured by copy is read-only inside the lambda. Add <code>mutable</code> to modify the lambda's own copy <a class="cite" href="#ref-cppref-lambda">[2]</a>.</p>
     <div class="codewrap"><pre><code><span class="k">int</span> count = 0;
 <span class="k">auto</span> counter = [count]() <span class="k">mutable</span> { <span class="k">return</span> ++count; };
 counter();
@@ -172,7 +218,7 @@ counter();</code></pre></div>
     <p>The two calls return <code>1</code> and then <code>2</code>, while the original <code>count</code> outside the lambda stays <code>0</code>.</p>
 
     <h2>Generic lambdas</h2>
-    <p>Since C++14, a parameter can be declared with <code>auto</code>, which makes the lambda work with any type that supports the operations in its body.</p>
+    <p>Since C++14, a parameter can be declared with <code>auto</code>, which makes the lambda work with any type that supports the operations in its body <a class="cite" href="#ref-n3649">[7]</a>.</p>
     <div class="codewrap"><pre><code><span class="k">auto</span> add = [](<span class="k">auto</span> a, <span class="k">auto</span> b) { <span class="k">return</span> a + b; };
 add(1, 2);
 add(1.5, 2.5);
@@ -180,7 +226,7 @@ add(string("ab"), string("cd"));</code></pre></div>
     <p>The three calls return <code>3</code>, <code>4.0</code> and <code>"abcd"</code>, all from one lambda.</p>
 
     <h2>One trap: dangling references</h2>
-    <p>A lambda that captures by reference does not keep the variable alive. If the lambda outlives the variable, calling it is undefined behavior.</p>
+    <p>A lambda that captures by reference does not keep the variable alive. If the lambda outlives the variable, calling it is undefined behavior <a class="cite" href="#ref-cppref-lambda">[2]</a>.</p>
     <div class="codewrap"><pre><code><span class="k">auto</span> makeCounter() {
     <span class="k">int</span> count = 0;
     <span class="k">return</span> [&amp;count]() { <span class="k">return</span> ++count; };
@@ -190,13 +236,52 @@ add(string("ab"), string("cd"));</code></pre></div>
     <span class="k">int</span> count = 0;
     <span class="k">return</span> [count]() <span class="k">mutable</span> { <span class="k">return</span> ++count; };
 }</code></pre></div>
-    <p>As a rule, capture by reference only when the lambda is used and finished before the captured variables go out of scope, as with the algorithm calls above.</p>
+    <p>As a rule, capture by reference only when the lambda is used and finished before the captured variables go out of scope, as with the algorithm calls above <a class="cite" href="#ref-guidelines" data-at="F.52, F.53">[5, F.52, F.53]</a>.</p>
 
+    <h2>Conclusion</h2>
     <blockquote>If a lambda needs a name, or more than a few lines, make it a function.</blockquote>
 
     <p class="recap">In short: use a lambda for small, local logic passed to something else, capture only what you need, and be careful with references that outlive their owners.</p>
+
+    <h2 id="references">References</h2>
+    <ol class="refs">
+      <li id="ref-n1968">J. Willcock, J. Järvi, D. Gregor, B. Stroustrup, and A. Lumsdaine, “Lambda expressions and closures for C++,” ISO/IEC JTC1/SC22/WG21, paper N1968, Feb. 2006. <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2006/n1968.pdf">open-std.org/jtc1/sc22/wg21/docs/papers/2006/n1968.pdf</a></li>
+      <li id="ref-cppref-lambda">cppreference.com, “Lambda expressions (since C++11).” <a href="https://en.cppreference.com/cpp/language/lambda">en.cppreference.com/cpp/language/lambda</a></li>
+      <li id="ref-n2550">J. Järvi, J. Freeman, and L. Crowl, “Lambda expressions and closures: Wording for monomorphic lambdas (revision 4),” ISO/IEC JTC1/SC22/WG21, paper N2550, Feb. 2008. <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2550.pdf">open-std.org/jtc1/sc22/wg21/docs/papers/2008/n2550.pdf</a></li>
+      <li id="ref-cppref-algorithm">cppreference.com, “Algorithms library.” <a href="https://en.cppreference.com/cpp/algorithm">en.cppreference.com/cpp/algorithm</a></li>
+      <li id="ref-guidelines">B. Stroustrup and H. Sutter, Eds., <em>C++ Core Guidelines</em>. <a href="https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines">isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines</a></li>
+      <li id="ref-google">Google, “Lambda expressions,” <em>Google C++ Style Guide</em>. <a href="https://google.github.io/styleguide/cppguide.html#Lambda_expressions">google.github.io/styleguide/cppguide.html#Lambda_expressions</a></li>
+      <li id="ref-n3649">F. Vali, H. Sutter, and D. Abrahams, “Generic (polymorphic) lambda expressions (revision 3),” ISO/IEC JTC1/SC22/WG21, paper N3649, Apr. 2013. <a href="https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2013/n3649.html">open-std.org/jtc1/sc22/wg21/docs/papers/2013/n3649.html</a></li>
+    </ol>
+    <p class="checked">Web pages were last checked on December 30, 2026.</p>
   </article>
 </main>
+
+<script>
+/* Numbering, as in a research paper: this script is the same in every post.
+   The order on the page decides every number, so nothing is renumbered by hand. A wrong name shows as [?].
+   New reference: add <li id="ref-name">…</li> to the list, then <a class="cite" href="#ref-name"></a> in the text.
+   New figure, table or equation: give it an id that starts with fig-, tab- or eq-, then <a class="see" href="#fig-name"></a> in the text. */
+(() => {
+  const target = a => document.getElementById(a.hash.slice(1));
+  document.querySelectorAll("a.cite").forEach(a => {
+    const ref = target(a);
+    if (!ref) { a.textContent = "[?]"; return; }
+    const n = [...ref.parentElement.children].indexOf(ref) + 1;
+    a.textContent = `[${n}${a.dataset.at ? `, ${a.dataset.at}` : ""}]`;
+    a.title = ref.textContent.trim();
+    if (!ref.querySelector(".back")) {
+      a.id = `cite-${n}`;
+      ref.insertAdjacentHTML("beforeend", ` <a class="back" href="#${a.id}" aria-label="Back to the text"></a>`);
+    }
+  });
+  document.querySelectorAll("a.see").forEach(a => {
+    const kind = a.hash.slice(1).split("-")[0];
+    const n = [...document.querySelectorAll(`[id^="${kind}-"]`)].indexOf(target(a)) + 1 || "?";
+    a.textContent = { fig: `Figure ${n}`, tab: `Table ${n}`, eq: `Eq. (${n})` }[kind] || "[?]";
+  });
+})();
+</script>
 
 <script>
   document.querySelectorAll(".codewrap").forEach(function (wrap) {

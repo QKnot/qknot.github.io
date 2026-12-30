@@ -1,174 +1,208 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rahul Ghosh's Blog</title>
-    <style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog | Rahul Kumar Ghosh</title>
+<meta name="description" content="Blog of Rahul Kumar Ghosh: programming, language models, Linux, electronics, number theory, history and music.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+<style>
+/* ===== Shared style: keep this block the same in every page that has it ===== */
+:root {
+  --ink: #1f1f1f;
+  --muted: #5f5f5f;
+  --accent: #0f6a97;
+  --link: #0b57a0;
+  --rule: #d5dadf;
+  --wash: #f5f7f9;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+}
+*, ::before, ::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
-    font-family: Charter, 'Bitstream Charter', 'Sitka Text', Cambria, Georgia, serif;
-    font-size: 20px;
-    margin: 0 auto;
-    padding: 30px 20px;
-    max-width: 800px;
-    line-height: 1.7;
-    color: #333;
-    background-color: #ffffff;
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 1.125rem/1.6 "Gentium Book Plus", Georgia, "Times New Roman", serif;
+  overflow-wrap: break-word;
+}
+.site-header, main, .site-footer { width: min(100% - 2.25rem, 42rem); margin-inline: auto; }
+main { padding: 2.25rem 0 3rem; }
+
+.site-header {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem;
+  padding: 0.9rem 0 0.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+.site-header nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.site-header a { padding: 0.2rem 0; color: var(--link); text-decoration: none; }
+.site-header a:hover { text-decoration: underline; }
+.site-header .site-name { color: var(--accent); }
+.site-header a[aria-current] { color: var(--ink); }
+.site-footer {
+  padding: 1rem 0 2.5rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted); font-size: 1rem; text-align: center;
 }
 
-.navigation {
-    text-align: center;
-    margin-bottom: 30px;
-    border-bottom: 2px solid #ddd;
-    padding-bottom: 15px;
-}
+h1, h2 { color: var(--accent); font-weight: 400; line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(1.9rem, 6.5vw, 2.75rem); margin: 0 0 0.75rem; }
+h2 { font-size: 1.65rem; margin: 1.6em 0 0.4em; }
+h3 { font-size: 1.15rem; line-height: 1.35; margin: 1.6em 0 0.3em; }
+p { margin: 0 0 1em; }
+.subtitle { color: var(--muted); font-size: 1.2rem; font-style: italic; line-height: 1.4; margin: 0 0 0.4rem; }
+.date { color: var(--muted); font-style: italic; margin: 0 0 2rem; }
 
-.navigation a {
-    color: #0066cc;
-    text-decoration: none;
-    font-weight: bold;
-    margin: 0 10px;
-    font-size: 1.1rem;
-    transition: color 0.3s ease;
-}
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+a:visited { color: #5a3d8a; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-.navigation a:hover {
-    color: #004499;
-}
+ul { list-style: square; }
+ul, ol { padding-left: 1.4em; margin: 0 0 1.2em; }
+li { margin: 0.4em 0; }
 
-h1 {
-    color: #333;
-    font-size: 2.8rem;
-    margin-bottom: 5px;
-    margin-top: 50px;
-    text-align: left;
-    font-weight: normal;
-}
+table { width: 100%; border-collapse: collapse; border-block: 2px solid var(--ink); font-size: 1rem; line-height: 1.45; margin: 1.2em 0 1.6em; }
+th, td { padding: 0.4em 0.9em 0.4em 0; text-align: left; vertical-align: top; }
+thead th { border-bottom: 1px solid var(--ink); }
+tbody tr + tr > * { border-top: 1px solid var(--rule); }
+.scroll { overflow-x: auto; }
 
-.date {
-    color: #999;
-    font-size: 1rem;
-    margin-top: 0;
-    margin-bottom: 30px;
-    font-style: italic;
-}
+code { font-family: var(--mono); font-size: 0.85em; background: var(--wash); padding: 0.1em 0.3em; border-radius: 3px; }
+pre { background: var(--wash); border: 1px solid var(--rule); margin: 0 0 1.4em; padding: 0.9rem 1rem; overflow-x: auto; font-size: 0.95rem; line-height: 1.55; }
+pre code { background: none; padding: 0; font-size: inherit; }
+blockquote { margin: 1.8em 0; padding-left: 1.2rem; border-left: 3px solid var(--accent); font-style: italic; }
+figure { margin: 1.8em 0; }
+figcaption { color: var(--muted); font-size: 1rem; font-style: italic; line-height: 1.45; margin-top: 0.5rem; }
+img { max-width: 100%; height: auto; }
 
-.position {
-    margin-bottom: 30px;
-    text-align: left;
-}
+button { font: inherit; color: var(--link); background: #fff; border: 1px solid var(--rule); border-radius: 3px; padding: 0.2rem 0.8rem; cursor: pointer; }
+button:hover { border-color: var(--link); }
 
-.info-section {
-    margin-top: 40px;
+/* Phones: tables marked "stack" show each row as a block, so nothing scrolls sideways. */
+@media (max-width: 40rem) {
+  .stack, .stack tbody, .stack tr, .stack td, .stack caption { display: block; }
+  .stack thead { position: absolute; clip-path: inset(50%); }
+  .stack tr { padding: 0.55rem 0; }
+  .stack tr + tr { border-top: 1px solid var(--rule); }
+  .stack tbody td { padding: 0; border: 0; }
+  .stack td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); }
 }
+@media print { .site-header, .site-footer { display: none; } }
 
-h2 {
-    color: #2c3e50;
-    font-size: 1.6rem;
-    margin-bottom: 20px;
-    margin-top: 30px;
-    text-align: left;
-    border-left: 4px solid #3498db;
-    padding-left: 15px;
-}
-
-.blog-content {
-    background-color: #ffffff;
-    padding: 0;
-    border-radius: 0;
-    box-shadow: none;
-    margin-bottom: 20px;
-}
-
-ul {
-    list-style-type: disc;
-    padding-left: 25px;
-}
-
-li {
-    margin-bottom: 12px;
-}
-
-a {
-    color: #0099cc;
-    text-decoration: none;
-    transition: color 0.2s ease;
-}
-
-a:hover {
-    color: #0077a3;
-    text-decoration: underline;
-}
-
-p {
-    text-align: justify;
-    margin-bottom: 15px;
-    clear: both;
-}
-
-figure {
-    display: inline-block;
-    vertical-align: top;
-    margin: 10px;
-    max-width: 200px;
-    background-color: #fff;
-    padding: 10px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-}
-
-figure img {
-    max-width: 100%;
-    border-radius: 4px;
-    display: block;
-}
-
-figcaption {
-    text-align: center;
-    font-style: italic;
-    font-size: 0.85rem;
-    color: #666;
-    margin-top: 8px;
-    padding-top: 8px;
-    border-top: 1px solid #eee;
-}
-
-.image-gallery {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 15px;
-    margin: 20px 0;
-    padding: 15px;
-    background-color: #f5f5f5;
-    border-radius: 8px;
-}
-.navigation a[aria-current="page"] { color: #333; text-decoration: underline; }
-    </style>
+/* ===== This page only ===== */
+.filter { display: flex; flex-wrap: wrap; gap: 0.1rem 1.1rem; margin: 0 0 1rem; }
+.filter button { border: 0; border-radius: 0; padding: 0.2rem 0; background: none; }
+.filter button:hover { text-decoration: underline; }
+.filter button[aria-pressed="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 0.25em; }
+.posts { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--rule); }
+.posts li { margin: 0; padding: 0.75rem 0; border-top: 1px solid var(--rule); }
+.posts a { display: block; font-size: 1.2rem; line-height: 1.35; text-decoration: none; }
+.posts a:hover { text-decoration: underline; }
+.posts p { margin: 0.1rem 0 0; color: var(--muted); font-size: 1rem; }
+</style>
 </head>
-
 <body>
-    <nav class="navigation">
-        <a href="blog.html" aria-current="page">All posts</a>
-        <a href="categories.html">By category</a>
-    </nav>
-    <h1>Blog</h1>
-    <div class="blog-content">
-        <ol>
-            <li><a href="content/Number-theory/FavouriteNumber.html">Favorite Number</a></li>
-            <li><a href="content/competitiveProgramming/cp.html">Competitive Programming Resources</a></li>
-            <!-- <li><a href="content/competitiveProgramming/cpProblemSetting.html">Competitive Programming Problem Setting</a></li> -->
-            <li><a href="content/Heavy-metal/Heavy-metal.html">How Heavy Metal Was Born?</a></li>
-            <li><a href="content/History/A-study-of-kayastha/A-study-of-Kayastha.html">A study of Kayastha</a></li>
-            <li><a href="content/cpp/cpp-lambda-functions-blog.html">C++ Lambda Functions</a></li>
-            <li><a href="content/LLM/LoRA/lora-fine-tuning-blog.html">Fine-Tuning an LLM with LoRA</a></li>
-            <li><a href="content/linux/linux-commands-blog.html">Linux Commands in the Terminal</a></li>
-            <li><a href="content/electronics/mosfet.html">The MOSFET: How It Works and How Logic Gates Are Built</a></li>
-            <li><a href="content/Masters/masters-blog.html">Undergrad Topics You Should Know for a Master’s Entrance Examination</a></li>
-        </ol>
-    </div>
-</body>
+<header class="site-header">
+  <a class="site-name" href="../index.html">Rahul Kumar Ghosh</a>
+  <nav aria-label="Site">
+    <a href="../index.html">Home</a>
+    <a href="index.html" aria-current="page">Blog</a>
+    <a href="../certificates.html">Certificates</a>
+    <a href="../CV/cv.pdf">CV</a>
+  </nav>
+</header>
 
+<main>
+  <h1>Blog</h1>
+  <div class="filter" id="filter" role="group" aria-label="Filter posts by category"></div>
+
+  <!-- To add a post: copy template.html, write the post in the copy, then copy one <li> here. Newest first.
+       The category buttons and their counts are built from the "category" text in each entry. -->
+  <ul class="posts" id="posts">
+    <li>
+      <a href="masters-entrance-topics.html">Undergrad Topics You Should Know for a Master’s Entrance Examination</a>
+      <p>December 22, 2026 · <span class="category">Masters</span></p>
+    </li>
+    <li>
+      <a href="mosfet.html">The MOSFET: How It Works and How Logic Gates Are Built</a>
+      <p>December 18, 2026 · <span class="category">Electronics</span></p>
+    </li>
+    <li>
+      <a href="linux-commands.html">Linux Commands in the Terminal</a>
+      <p>December 17, 2026 · <span class="category">Linux</span></p>
+    </li>
+    <li>
+      <a href="lora-fine-tuning.html">Fine-Tuning an LLM with LoRA</a>
+      <p>December 16, 2026 · <span class="category">LLM</span></p>
+    </li>
+    <li>
+      <a href="cpp-lambda-functions.html">C++ Lambda Functions</a>
+      <p>December 12, 2026 · <span class="category">Programming</span></p>
+    </li>
+    <li>
+      <a href="kayastha-community.html">A Study of the Kayastha Community</a>
+      <p>December 11, 2026 · <span class="category">History</span></p>
+    </li>
+    <li>
+      <a href="heavy-metal.html">How Heavy Metal Was Born</a>
+      <p>August 23, 2026 · <span class="category">Music</span></p>
+    </li>
+    <li>
+      <a href="competitive-programming-resources.html">Competitive Programming Resources</a>
+      <p>July 8, 2025 · <span class="category">Programming</span></p>
+    </li>
+    <li>
+      <a href="favorite-number.html">Favorite Number</a>
+      <p>January 20, 2025 · <span class="category">Number theory</span></p>
+    </li>
+    <!-- Not published yet: polygon-problem-setting.html, music-recommendation.html -->
+  </ul>
+</main>
+
+<footer class="site-footer">
+  Rahul Kumar Ghosh<br>
+  Department of Computer Science &amp; Engineering, KUET
+</footer>
+
+<script>
+// Builds the category buttons from the list. A category can be linked to directly, e.g. index.html#programming
+const posts = [...document.querySelectorAll("#posts li")];
+const filter = document.getElementById("filter");
+const categoryOf = post => post.querySelector(".category").textContent;
+const slug = name => name.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+const counts = new Map();
+posts.forEach(post => counts.set(categoryOf(post), (counts.get(categoryOf(post)) || 0) + 1));
+
+function addButton(name, count, hash) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.dataset.hash = hash;
+  button.textContent = `${name} (${count})`;
+  button.addEventListener("click", () => {
+    history.replaceState(null, "", hash ? `#${hash}` : location.pathname);
+    apply();
+  });
+  filter.append(button);
+}
+
+function apply() {
+  const chosen = location.hash.slice(1);
+  const known = [...counts.keys()].some(name => slug(name) === chosen);
+  posts.forEach(post => { post.hidden = known && slug(categoryOf(post)) !== chosen; });
+  filter.querySelectorAll("button").forEach(button => {
+    button.setAttribute("aria-pressed", String(button.dataset.hash === (known ? chosen : "")));
+  });
+}
+
+addButton("All", posts.length, "");
+[...counts].sort(([a], [b]) => a.localeCompare(b)).forEach(([name, count]) => addButton(name, count, slug(name)));
+addEventListener("hashchange", apply);
+apply();
+</script>
+</body>
 </html>

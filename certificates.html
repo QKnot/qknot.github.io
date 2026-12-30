@@ -1,316 +1,376 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Certificates - Rahul Ghosh</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="certificate.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificates | Rahul Kumar Ghosh</title>
+<meta name="description" content="Certificates of Rahul Kumar Ghosh: ICPC Asia Dhaka Regional 2025, programming contest awards, problem setting and participation, 2023 to 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+<style>
+/* ===== Shared style: keep this block the same in every page that has it ===== */
+:root {
+  --ink: #1f1f1f;
+  --muted: #5f5f5f;
+  --accent: #0f6a97;
+  --link: #0b57a0;
+  --rule: #d5dadf;
+  --wash: #f5f7f9;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+}
+*, ::before, ::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 1.125rem/1.6 "Gentium Book Plus", Georgia, "Times New Roman", serif;
+  overflow-wrap: break-word;
+}
+.site-header, main, .site-footer { width: min(100% - 2.25rem, 42rem); margin-inline: auto; }
+main { padding: 2.25rem 0 3rem; }
+
+.site-header {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem;
+  padding: 0.9rem 0 0.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+.site-header nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.site-header a { padding: 0.2rem 0; color: var(--link); text-decoration: none; }
+.site-header a:hover { text-decoration: underline; }
+.site-header .site-name { color: var(--accent); }
+.site-header a[aria-current] { color: var(--ink); }
+.site-footer {
+  padding: 1rem 0 2.5rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted); font-size: 1rem; text-align: center;
+}
+
+h1, h2 { color: var(--accent); font-weight: 400; line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(1.9rem, 6.5vw, 2.75rem); margin: 0 0 0.75rem; }
+h2 { font-size: 1.65rem; margin: 1.6em 0 0.4em; }
+h3 { font-size: 1.15rem; line-height: 1.35; margin: 1.6em 0 0.3em; }
+p { margin: 0 0 1em; }
+.subtitle { color: var(--muted); font-size: 1.2rem; font-style: italic; line-height: 1.4; margin: 0 0 0.4rem; }
+.date { color: var(--muted); font-style: italic; margin: 0 0 2rem; }
+
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+a:visited { color: #5a3d8a; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+ul { list-style: square; }
+ul, ol { padding-left: 1.4em; margin: 0 0 1.2em; }
+li { margin: 0.4em 0; }
+
+table { width: 100%; border-collapse: collapse; border-block: 2px solid var(--ink); font-size: 1rem; line-height: 1.45; margin: 1.2em 0 1.6em; }
+th, td { padding: 0.4em 0.9em 0.4em 0; text-align: left; vertical-align: top; }
+thead th { border-bottom: 1px solid var(--ink); }
+tbody tr + tr > * { border-top: 1px solid var(--rule); }
+.scroll { overflow-x: auto; }
+
+code { font-family: var(--mono); font-size: 0.85em; background: var(--wash); padding: 0.1em 0.3em; border-radius: 3px; }
+pre { background: var(--wash); border: 1px solid var(--rule); margin: 0 0 1.4em; padding: 0.9rem 1rem; overflow-x: auto; font-size: 0.95rem; line-height: 1.55; }
+pre code { background: none; padding: 0; font-size: inherit; }
+blockquote { margin: 1.8em 0; padding-left: 1.2rem; border-left: 3px solid var(--accent); font-style: italic; }
+figure { margin: 1.8em 0; }
+figcaption { color: var(--muted); font-size: 1rem; font-style: italic; line-height: 1.45; margin-top: 0.5rem; }
+img { max-width: 100%; height: auto; }
+
+button { font: inherit; color: var(--link); background: #fff; border: 1px solid var(--rule); border-radius: 3px; padding: 0.2rem 0.8rem; cursor: pointer; }
+button:hover { border-color: var(--link); }
+
+/* Phones: tables marked "stack" show each row as a block, so nothing scrolls sideways. */
+@media (max-width: 40rem) {
+  .stack, .stack tbody, .stack tr, .stack td, .stack caption { display: block; }
+  .stack thead { position: absolute; clip-path: inset(50%); }
+  .stack tr { padding: 0.55rem 0; }
+  .stack tr + tr { border-top: 1px solid var(--rule); }
+  .stack tbody td { padding: 0; border: 0; }
+  .stack td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); }
+}
+@media print { .site-header, .site-footer { display: none; } }
+
+/* ===== This page only ===== */
+.cert { padding: 1.1rem 0; border-top: 1px solid var(--rule); }
+.cert h3 { margin: 0 0 0.2rem; }
+.cert p { margin: 0; line-height: 1.5; }
+.scans { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.25rem, 1fr)); gap: 1rem; margin: 0.9rem 0 0; padding: 0; }
+.scans li { margin: 0; }
+.scans a { display: block; color: var(--link); font-size: 1rem; line-height: 1.35; text-decoration: none; }
+.scans a:hover { text-decoration: underline; }
+.scans img { display: block; width: 100%; border: 1px solid var(--rule); }
+.scans a:hover img { border-color: var(--link); }
+.scans span { display: block; margin-top: 0.35rem; }
+
+/* An entry with a single scan sits beside its text. */
+.cert:has(li:only-child) { display: grid; grid-template-columns: 1fr 11rem; gap: 1.25rem; }
+.cert:has(li:only-child) .scans { display: block; margin: 0.25rem 0 0; }
+
+#viewer { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--wash); }
+#viewer[open] { display: grid; grid-template-rows: auto 1fr auto; }
+#viewer .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.6rem 1rem; background: #fff; }
+#viewer .bar:first-child { border-bottom: 1px solid var(--rule); }
+#viewer .bar:last-child { border-top: 1px solid var(--rule); justify-content: center; }
+#viewer .bar p { margin: 0; line-height: 1.35; }
+#viewer .stage { min-height: 0; padding: 1rem; display: grid; place-items: center; }
+#viewer img { max-height: 100%; min-height: 0; width: 100%; height: 100%; object-fit: contain; }
+#viewer button { min-width: 5.5rem; padding: 0.4rem 0.9rem; }
+body:has(#viewer[open]) { overflow: hidden; }
+
+@media (max-width: 40rem) {
+  .cert:has(li:only-child) { grid-template-columns: 1fr 7.5rem; gap: 1rem; }
+  #viewer .stage { padding: 0.5rem; }
+}
+</style>
 </head>
-
 <body>
-    <div class="certificates-container">
-        <!-- Back Link -->
-        <a href="../index.html" class="back-link">
-            ← Back to Portfolio
-        </a>
+<header class="site-header">
+  <a class="site-name" href="index.html">Rahul Kumar Ghosh</a>
+  <nav aria-label="Site">
+    <a href="index.html">Home</a>
+    <a href="blog/index.html">Blog</a>
+    <a href="certificates.html" aria-current="page">Certificates</a>
+    <a href="CV/cv.pdf">CV</a>
+  </nav>
+</header>
 
-        <!-- Header -->
-        <h2>My Certificates</h2>
-        <p class="subtitle">A showcase of achievements and recognitions</p>
+<main>
+  <h1>Certificates</h1>
+  <p>Programming contests, problem setting and organizing, 2023–2026. Select a certificate to view it in full.</p>
 
-        <!-- Certificate Grid -->
-        <div class="certificates-grid">
-            <div class="certificate-card" onclick="openLightbox(0)">
-                <div class="certificate-image">
-                    <img src="image/icpc2025p1.png" alt="ICPC Dhaka Regional 2025 Certificate" loading="lazy">
-                    <div class="certificate-overlay">
-                        <span class="view-text">View Certificate</span>
-                    </div>
-                </div>
-                <div class="certificate-info">
-                    <h3>ICPC Dhaka Regional 2025</h3>
-                    <span class="certificate-badge">Participation</span>
-                </div>
-            </div>
+  <!--
+    To add a certificate:
+      1. Save the scan in assets/certificates/, and a small copy (about 560 pixels wide) in assets/certificates/thumbs/.
+      2. Copy one <article class="cert"> block below, then change the text and the two file names.
+    The viewer picks it up by itself. An entry can list one scan or several.
+  -->
 
-            <div class="certificate-card" onclick="openLightbox(1)">
-                <div class="certificate-image">
-                    <img src="image/icpc2025p2.png" alt="ICPC Dhaka Regional 2025 Certificate 2" loading="lazy">
-                    <div class="certificate-overlay">
-                        <span class="view-text">View Certificate</span>
-                    </div>
-                </div>
-                <div class="certificate-info">
-                    <h3>ICPC Dhaka Regional 2025</h3>
-                    <span class="certificate-badge">Achievement</span>
-                </div>
-            </div>
+  <h2>Awards</h2>
 
-            <div class="certificate-card" onclick="openLightbox(2)">
-                <div class="certificate-image">
-                    <img src="image/icpc2025p3.png" alt="ICPC Dhaka Regional 2025 Certificate 3" loading="lazy">
-                    <div class="certificate-overlay">
-                        <span class="view-text">View Certificate</span>
-                    </div>
-                </div>
-                <div class="certificate-info">
-                    <h3>ICPC Dhaka Regional 2025</h3>
-                    <span class="certificate-badge">Team Excellence</span>
-                </div>
-            </div>
-
-            <div class="certificate-card" onclick="openLightbox(3)">
-                <div class="certificate-image">
-                    <img src="image/icpc2025p4.png" alt="ICPC Dhaka Regional 2025 Certificate 4" loading="lazy">
-                    <div class="certificate-overlay">
-                        <span class="view-text">View Certificate</span>
-                    </div>
-                </div>
-                <div class="certificate-info">
-                    <h3>ICPC Dhaka Regional 2025</h3>
-                    <span class="certificate-badge">Programming</span>
-                </div>
-            </div>
-
-            <div class="certificate-card" onclick="openLightbox(4)">
-                <div class="certificate-image">
-                    <img src="image/icpc2025p5.png" alt="ICPC Dhaka Regional 2025 Certificate 5" loading="lazy">
-                    <div class="certificate-overlay">
-                        <span class="view-text">View Certificate</span>
-                    </div>
-                </div>
-                <div class="certificate-info">
-                    <h3>ICPC Dhaka Regional 2025</h3>
-                    <span class="certificate-badge">Competitive</span>
-                </div>
-            </div>
-
-            <div class="certificate-card" onclick="openLightbox(5)">
-                <div class="certificate-image">
-                    <img src="image/icpc2025p6.png" alt="ICPC Dhaka Regional 2025 Certificate 6" loading="lazy">
-                    <div class="certificate-overlay">
-                        <span class="view-text">View Certificate</span>
-                    </div>
-                </div>
-                <div class="certificate-info">
-                    <h3>ICPC Dhaka Regional 2025</h3>
-                    <span class="certificate-badge">ICPC 2025</span>
-                </div>
-            </div>
-
-            <div class="certificate-card" onclick="openLightbox(6)">
-                <div class="certificate-image">
-                    <img src="image/658387344_122130152169023585_1459835600841281494_n.jpg" alt="Certificate 7" loading="lazy">
-                    <div class="certificate-overlay">
-                        <span class="view-text">View Certificate</span>
-                    </div>
-                </div>
-                <div class="certificate-info">
-                    <h3>Certificate</h3>
-                    <span class="certificate-badge">Achievement</span>
-                </div>
-            </div>
-
-            <div class="certificate-card" onclick="openLightbox(7)">
-                <div class="certificate-image">
-                    <img src="image/656942176_122130152223023585_7328227418115973037_n.jpg" alt="Certificate 8" loading="lazy">
-                    <div class="certificate-overlay">
-                        <span class="view-text">View Certificate</span>
-                    </div>
-                </div>
-                <div class="certificate-info">
-                    <h3>Certificate</h3>
-                    <span class="certificate-badge">Achievement</span>
-                </div>
-            </div>
-
-            <div class="certificate-card" onclick="openLightbox(8)">
-                <div class="certificate-image">
-                    <img src="image/658933468_122130152289023585_5888706071906847638_n.jpg" alt="Certificate 9" loading="lazy">
-                    <div class="certificate-overlay">
-                        <span class="view-text">View Certificate</span>
-                    </div>
-                </div>
-                <div class="certificate-info">
-                    <h3>Certificate</h3>
-                    <span class="certificate-badge">Achievement</span>
-                </div>
-            </div>
-
-            <div class="certificate-card" onclick="openLightbox(9)">
-                <div class="certificate-image">
-                    <img src="image/658937840_122130152343023585_8193064021269962259_n.jpg" alt="Certificate 10" loading="lazy">
-                    <div class="certificate-overlay">
-                        <span class="view-text">View Certificate</span>
-                    </div>
-                </div>
-                <div class="certificate-info">
-                    <h3>Certificate</h3>
-                    <span class="certificate-badge">Achievement</span>
-                </div>
-            </div>
-
-            <div class="certificate-card" onclick="openLightbox(10)">
-                <div class="certificate-image">
-                    <img src="image/656594291_122130152397023585_1299070417593216126_n.jpg" alt="Certificate 11" loading="lazy">
-                    <div class="certificate-overlay">
-                        <span class="view-text">View Certificate</span>
-                    </div>
-                </div>
-                <div class="certificate-info">
-                    <h3>Certificate</h3>
-                    <span class="certificate-badge">Achievement</span>
-                </div>
-            </div>
-
-            <div class="certificate-card" onclick="openLightbox(11)">
-                <div class="certificate-image">
-                    <img src="image/656621583_122130152463023585_3435159524454495649_n.jpg" alt="Certificate 12" loading="lazy">
-                    <div class="certificate-overlay">
-                        <span class="view-text">View Certificate</span>
-                    </div>
-                </div>
-                <div class="certificate-info">
-                    <h3>Certificate</h3>
-                    <span class="certificate-badge">Achievement</span>
-                </div>
-            </div>
-
-            <div class="certificate-card" onclick="openLightbox(12)">
-                <div class="certificate-image">
-                    <img src="image/658417343_122130152577023585_6949603499875702645_n.jpg" alt="Certificate 13" loading="lazy">
-                    <div class="certificate-overlay">
-                        <span class="view-text">View Certificate</span>
-                    </div>
-                </div>
-                <div class="certificate-info">
-                    <h3>Certificate</h3>
-                    <span class="certificate-badge">Achievement</span>
-                </div>
-            </div>
-
-            <div class="certificate-card" onclick="openLightbox(13)">
-                <div class="certificate-image">
-                    <img src="image/656356612_122130152679023585_8965976401452477941_n.jpg" alt="Certificate 14" loading="lazy">
-                    <div class="certificate-overlay">
-                        <span class="view-text">View Certificate</span>
-                    </div>
-                </div>
-                <div class="certificate-info">
-                    <h3>Certificate</h3>
-                    <span class="certificate-badge">Achievement</span>
-                </div>
-            </div>
-
-            <div class="certificate-card" onclick="openLightbox(14)">
-                <div class="certificate-image">
-                    <img src="image/657834315_122130152793023585_4558296274824592324_n.jpg" alt="Certificate 15" loading="lazy">
-                    <div class="certificate-overlay">
-                        <span class="view-text">View Certificate</span>
-                    </div>
-                </div>
-                <div class="certificate-info">
-                    <h3>Certificate</h3>
-                    <span class="certificate-badge">Achievement</span>
-                </div>
-            </div>
-
-            <div class="certificate-card" onclick="openLightbox(15)">
-                <div class="certificate-image">
-                    <img src="image/657340044_122130152949023585_7177952720334494801_n.jpg" alt="Certificate 16" loading="lazy">
-                    <div class="certificate-overlay">
-                        <span class="view-text">View Certificate</span>
-                    </div>
-                </div>
-                <div class="certificate-info">
-                    <h3>Certificate</h3>
-                    <span class="certificate-badge">Achievement</span>
-                </div>
-            </div>
-
-            <div class="certificate-card" onclick="openLightbox(16)">
-                <div class="certificate-image">
-                    <img src="image/658367301_122130153069023585_1639568802400619339_n.jpg" alt="Certificate 17" loading="lazy">
-                    <div class="certificate-overlay">
-                        <span class="view-text">View Certificate</span>
-                    </div>
-                </div>
-                <div class="certificate-info">
-                    <h3>Certificate</h3>
-                    <span class="certificate-badge">Achievement</span>
-                </div>
-            </div>
-
-            <div class="certificate-card" onclick="openLightbox(17)">
-                <div class="certificate-image">
-                    <img src="image/657482585_122130153159023585_5902939903108132533_n.jpg" alt="Certificate 18" loading="lazy">
-                    <div class="certificate-overlay">
-                        <span class="view-text">View Certificate</span>
-                    </div>
-                </div>
-                <div class="certificate-info">
-                    <h3>Certificate</h3>
-                    <span class="certificate-badge">Achievement</span>
-                </div>
-            </div>
-
-            <div class="certificate-card" onclick="openLightbox(18)">
-                <div class="certificate-image">
-                    <img src="image/659027746_122130153243023585_3587508740642468982_n.jpg" alt="Certificate 19" loading="lazy">
-                    <div class="certificate-overlay">
-                        <span class="view-text">View Certificate</span>
-                    </div>
-                </div>
-                <div class="certificate-info">
-                    <h3>Certificate</h3>
-                    <span class="certificate-badge">Achievement</span>
-                </div>
-            </div>
-
-            <div class="certificate-card" onclick="openLightbox(19)">
-                <div class="certificate-image">
-                    <img src="image/657512510_122130153315023585_8816724405948663326_n.jpg" alt="Certificate 20" loading="lazy">
-                    <div class="certificate-overlay">
-                        <span class="view-text">View Certificate</span>
-                    </div>
-                </div>
-                <div class="certificate-info">
-                    <h3>Certificate</h3>
-                    <span class="certificate-badge">Achievement</span>
-                </div>
-            </div>
-
-            <div class="certificate-card" onclick="openLightbox(20)">
-                <div class="certificate-image">
-                    <img src="image/658771591_122130153399023585_526260520636660552_n.jpg" alt="Certificate 21" loading="lazy">
-                    <div class="certificate-overlay">
-                        <span class="view-text">View Certificate</span>
-                    </div>
-                </div>
-                <div class="certificate-info">
-                    <h3>Certificate</h3>
-                    <span class="certificate-badge">Achievement</span>
-                </div>
-            </div>
-        </div>
+  <article class="cert">
+    <div>
+      <h3>ICPC Asia Dhaka Regional Contest 2025</h3>
+      <p>Honorable Mention, rank 83, team NUBTK $(^w^)$<br>
+        International Collegiate Programming Contest<br>
+        December 20, 2025</p>
     </div>
+    <ul class="scans">
+      <li><a href="assets/certificates/2025-12-20-icpc-dhaka-rank-83-individual.jpg"><img src="assets/certificates/thumbs/2025-12-20-icpc-dhaka-rank-83-individual.jpg" width="560" height="382" loading="lazy" alt="ICPC Asia Dhaka Regional Contest 2025: Rank 83, individual"><span>Rank 83, individual</span></a></li>
+      <li><a href="assets/certificates/2025-12-20-icpc-dhaka-honorable-mention-individual.jpg"><img src="assets/certificates/thumbs/2025-12-20-icpc-dhaka-honorable-mention-individual.jpg" width="560" height="387" loading="lazy" alt="ICPC Asia Dhaka Regional Contest 2025: Honorable Mention, individual"><span>Honorable Mention, individual</span></a></li>
+      <li><a href="assets/certificates/2025-12-20-icpc-dhaka-onsite-individual.jpg"><img src="assets/certificates/thumbs/2025-12-20-icpc-dhaka-onsite-individual.jpg" width="560" height="383" loading="lazy" alt="ICPC Asia Dhaka Regional Contest 2025: Regional onsite, individual"><span>Regional onsite, individual</span></a></li>
+      <li><a href="assets/certificates/2025-12-20-icpc-dhaka-rank-83-team.jpg"><img src="assets/certificates/thumbs/2025-12-20-icpc-dhaka-rank-83-team.jpg" width="560" height="385" loading="lazy" alt="ICPC Asia Dhaka Regional Contest 2025: Rank 83, team"><span>Rank 83, team</span></a></li>
+      <li><a href="assets/certificates/2025-12-20-icpc-dhaka-honorable-mention-team.jpg"><img src="assets/certificates/thumbs/2025-12-20-icpc-dhaka-honorable-mention-team.jpg" width="560" height="383" loading="lazy" alt="ICPC Asia Dhaka Regional Contest 2025: Honorable Mention, team"><span>Honorable Mention, team</span></a></li>
+      <li><a href="assets/certificates/2025-12-20-icpc-dhaka-onsite-team.jpg"><img src="assets/certificates/thumbs/2025-12-20-icpc-dhaka-onsite-team.jpg" width="560" height="387" loading="lazy" alt="ICPC Asia Dhaka Regional Contest 2025: Regional onsite, team"><span>Regional onsite, team</span></a></li>
+      <li><a href="assets/certificates/2025-12-20-icpc-dhaka-participation-bubt.jpg"><img src="assets/certificates/thumbs/2025-12-20-icpc-dhaka-participation-bubt.jpg" width="560" height="396" loading="lazy" alt="ICPC Asia Dhaka Regional Contest 2025: Participation, issued by BUBT"><span>Participation, issued by BUBT</span></a></li>
+    </ul>
+  </article>
 
-    <!-- Lightbox Modal -->
-    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
-        <span class="lightbox-nav lightbox-prev" onclick="event.stopPropagation(); navigateLightbox(-1)">❮</span>
-        <div class="lightbox-content" onclick="event.stopPropagation()">
-            <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
-            <img id="lightbox-img" src="" alt="Certificate">
-            <p id="lightbox-caption"></p>
-        </div>
-        <span class="lightbox-nav lightbox-next" onclick="event.stopPropagation(); navigateLightbox(1)">❯</span>
+  <article class="cert">
+    <div>
+      <h3>Intra-CSE Department Programming Contest 2023</h3>
+      <p>2nd position, team Innovators<br>
+        Northern University of Business and Technology Khulna (NUBTK)<br>
+        December 6–7, 2023</p>
     </div>
+    <ul class="scans">
+      <li><a href="assets/certificates/2023-12-06-nubtk-intra-cse-contest-2nd-position.jpg"><img src="assets/certificates/thumbs/2023-12-06-nubtk-intra-cse-contest-2nd-position.jpg" width="560" height="396" loading="lazy" alt="Intra-CSE Department Programming Contest 2023: 2nd position, December 6"><span>2nd position, December 6</span></a></li>
+      <li><a href="assets/certificates/2023-12-07-nubtk-intra-cse-contest-participation.jpg"><img src="assets/certificates/thumbs/2023-12-07-nubtk-intra-cse-contest-participation.jpg" width="560" height="396" loading="lazy" alt="Intra-CSE Department Programming Contest 2023: Participation, December 7"><span>Participation, December 7</span></a></li>
+    </ul>
+  </article>
 
-    <script src="certificate.js"></script>
+  <article class="cert">
+    <div>
+      <h3>ICCP-PCN Individual Contest 03</h3>
+      <p>1st position<br>
+        Programming Club of NUBTK<br>
+        May 12, 2023</p>
+    </div>
+    <ul class="scans">
+      <li><a href="assets/certificates/2023-05-12-iccp-pcn-individual-contest-03.jpg"><img src="assets/certificates/thumbs/2023-05-12-iccp-pcn-individual-contest-03.jpg" width="560" height="396" loading="lazy" alt="ICCP-PCN Individual Contest 03"></a></li>
+    </ul>
+  </article>
+
+  <h2>Problem Setting and Organizing</h2>
+
+  <article class="cert">
+    <div>
+      <h3>CSE Fest 2025, Sfuron’22: Intra-University Programming Contest</h3>
+      <p>Certificate of Contribution, problem setter<br>
+        Department of CSE, NUBTK<br>
+        December 10, 2025</p>
+    </div>
+    <ul class="scans">
+      <li><a href="assets/certificates/2025-12-10-nubtk-cse-fest-problem-setter.jpg"><img src="assets/certificates/thumbs/2025-12-10-nubtk-cse-fest-problem-setter.jpg" width="560" height="396" loading="lazy" alt="CSE Fest 2025, Sfuron’22: Intra-University Programming Contest"></a></li>
+    </ul>
+  </article>
+
+  <article class="cert">
+    <div>
+      <h3>Intra-University Programming Contest (IUPC) 2025</h3>
+      <p>Problem setter and organizer<br>
+        Department of CSE, NUBTK<br>
+        August 10, 2025</p>
+    </div>
+    <ul class="scans">
+      <li><a href="assets/certificates/2025-08-10-nubtk-iupc-problem-setter.jpg"><img src="assets/certificates/thumbs/2025-08-10-nubtk-iupc-problem-setter.jpg" width="560" height="396" loading="lazy" alt="Intra-University Programming Contest (IUPC) 2025: Contribution, problem setter"><span>Contribution, problem setter</span></a></li>
+      <li><a href="assets/certificates/2025-08-10-nubtk-iupc-organizer.jpg"><img src="assets/certificates/thumbs/2025-08-10-nubtk-iupc-organizer.jpg" width="560" height="396" loading="lazy" alt="Intra-University Programming Contest (IUPC) 2025: Appreciation, organizer"><span>Appreciation, organizer</span></a></li>
+    </ul>
+  </article>
+
+  <h2>Participation</h2>
+
+  <article class="cert">
+    <div>
+      <h3>BUET CSE Fest 2026: Inter-University Programming Contest</h3>
+      <p>Certificate of Participation<br>
+        Bangladesh University of Engineering and Technology (BUET)<br>
+        2026</p>
+    </div>
+    <ul class="scans">
+      <li><a href="assets/certificates/2026-buet-cse-fest-iupc.jpg"><img src="assets/certificates/thumbs/2026-buet-cse-fest-iupc.jpg" width="560" height="396" loading="lazy" alt="BUET CSE Fest 2026: Inter-University Programming Contest"></a></li>
+    </ul>
+  </article>
+
+  <article class="cert">
+    <div>
+      <h3>NWU CSE Fest 2025</h3>
+      <p>Certificate of Participation<br>
+        North Western University, Khulna<br>
+        2025</p>
+    </div>
+    <ul class="scans">
+      <li><a href="assets/certificates/2025-nwu-cse-fest.jpg"><img src="assets/certificates/thumbs/2025-nwu-cse-fest.jpg" width="560" height="396" loading="lazy" alt="NWU CSE Fest 2025"></a></li>
+    </ul>
+  </article>
+
+  <article class="cert">
+    <div>
+      <h3>5th International Robo Tech Olympiad 2025: Inter University Programming Contest</h3>
+      <p>Certificate of Appreciation<br>
+        Robo Tech Valley and Uttara University<br>
+        2025</p>
+    </div>
+    <ul class="scans">
+      <li><a href="assets/certificates/2025-robo-tech-olympiad-iupc.jpg"><img src="assets/certificates/thumbs/2025-robo-tech-olympiad-iupc.jpg" width="560" height="396" loading="lazy" alt="5th International Robo Tech Olympiad 2025: Inter University Programming Contest"></a></li>
+    </ul>
+  </article>
+
+  <article class="cert">
+    <div>
+      <h3>DUET Inter University Programming Contest (IUPC) 2025</h3>
+      <p>Certificate of Participation, team trio_QUbit<br>
+        DUET, Gazipur<br>
+        May 9–10, 2025</p>
+    </div>
+    <ul class="scans">
+      <li><a href="assets/certificates/2025-05-09-duet-iupc.jpg"><img src="assets/certificates/thumbs/2025-05-09-duet-iupc.jpg" width="560" height="396" loading="lazy" alt="DUET Inter University Programming Contest (IUPC) 2025"></a></li>
+    </ul>
+  </article>
+
+  <article class="cert">
+    <div>
+      <h3>BITFEST 2025</h3>
+      <p>Certificate of Participation<br>
+        Department of CSE, KUET<br>
+        January 3–4, 2025</p>
+    </div>
+    <ul class="scans">
+      <li><a href="assets/certificates/2025-01-03-kuet-bitfest.jpg"><img src="assets/certificates/thumbs/2025-01-03-kuet-bitfest.jpg" width="560" height="396" loading="lazy" alt="BITFEST 2025"></a></li>
+    </ul>
+  </article>
+
+  <article class="cert">
+    <div>
+      <h3>Meta Hacker Cup 2023, Practice Round</h3>
+      <p>Placed 2,305th<br>
+        Meta<br>
+        2023</p>
+    </div>
+    <ul class="scans">
+      <li><a href="assets/certificates/2023-meta-hacker-cup-practice-round.jpg"><img src="assets/certificates/thumbs/2023-meta-hacker-cup-practice-round.jpg" width="560" height="393" loading="lazy" alt="Meta Hacker Cup 2023, Practice Round"></a></li>
+    </ul>
+  </article>
+
+  <article class="cert">
+    <div>
+      <h3>2nd UGV South Zone Programming Contest 2023</h3>
+      <p>Certificate of Participation<br>
+        University of Global Village, Barishal<br>
+        2023</p>
+    </div>
+    <ul class="scans">
+      <li><a href="assets/certificates/2023-ugv-south-zone-programming-contest.jpg"><img src="assets/certificates/thumbs/2023-ugv-south-zone-programming-contest.jpg" width="560" height="396" loading="lazy" alt="2nd UGV South Zone Programming Contest 2023"></a></li>
+    </ul>
+  </article>
+
+  <article class="cert">
+    <div>
+      <h3>NWU CSE Fest 2023</h3>
+      <p>Certificate of Participation<br>
+        North Western University, Khulna<br>
+        2023</p>
+    </div>
+    <ul class="scans">
+      <li><a href="assets/certificates/2023-nwu-cse-fest.jpg"><img src="assets/certificates/thumbs/2023-nwu-cse-fest.jpg" width="560" height="445" loading="lazy" alt="NWU CSE Fest 2023"></a></li>
+    </ul>
+  </article>
+</main>
+
+<footer class="site-footer">
+  Rahul Kumar Ghosh<br>
+  Department of Computer Science &amp; Engineering, KUET
+</footer>
+
+<dialog id="viewer" aria-label="Certificate viewer">
+  <div class="bar">
+    <p id="caption"></p>
+    <button type="button" id="close">Close</button>
+  </div>
+  <div class="stage"><img id="picture" alt=""></div>
+  <div class="bar">
+    <button type="button" id="previous">Previous</button>
+    <a id="full" target="_blank">Full size</a>
+    <button type="button" id="next">Next</button>
+  </div>
+</dialog>
+
+<script>
+const scans = [...document.querySelectorAll(".scans a")];
+const viewer = document.getElementById("viewer");
+const picture = document.getElementById("picture");
+let current = 0;
+
+function show(index) {
+  current = (index + scans.length) % scans.length;
+  const link = scans[current];
+  const preview = link.querySelector("img");
+  document.getElementById("caption").textContent = `${preview.alt} (${current + 1} of ${scans.length})`;
+  document.getElementById("full").href = link.href;
+
+  // Show the small preview at once, then swap in the full scan when it has loaded.
+  picture.alt = preview.alt;
+  picture.src = preview.src;
+  const large = new Image();
+  large.onload = () => { if (scans[current] === link) picture.src = large.src; };
+  large.src = link.href;
+}
+
+scans.forEach((link, index) => link.addEventListener("click", event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey) return; // still allow opening in a new tab
+  event.preventDefault();
+  show(index);
+  viewer.showModal();
+}));
+document.getElementById("previous").addEventListener("click", () => show(current - 1));
+document.getElementById("next").addEventListener("click", () => show(current + 1));
+document.getElementById("close").addEventListener("click", () => viewer.close());
+viewer.addEventListener("keydown", event => {
+  if (event.key === "ArrowLeft") show(current - 1);
+  if (event.key === "ArrowRight") show(current + 1);
+});
+</script>
 </body>
-
 </html>

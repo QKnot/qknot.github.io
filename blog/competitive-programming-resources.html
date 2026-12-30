@@ -1,56 +1,238 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Competitive Programming Resources</title>
-    <link rel="stylesheet" href="cp.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Competitive Programming Resources | Rahul Kumar Ghosh</title>
+<meta name="description" content="Online judges, beginner websites, blogs and books for competitive programming.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+<style>
+/* ===== Shared style: keep this block the same in every page that has it ===== */
+:root {
+  --ink: #1f1f1f;
+  --muted: #5f5f5f;
+  --accent: #0f6a97;
+  --link: #0b57a0;
+  --rule: #d5dadf;
+  --wash: #f5f7f9;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+}
+*, ::before, ::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 1.125rem/1.6 "Gentium Book Plus", Georgia, "Times New Roman", serif;
+  overflow-wrap: break-word;
+}
+.site-header, main, .site-footer { width: min(100% - 2.25rem, 42rem); margin-inline: auto; }
+main { padding: 2.25rem 0 3rem; }
+
+.site-header {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem;
+  padding: 0.9rem 0 0.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+.site-header nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.site-header a { padding: 0.2rem 0; color: var(--link); text-decoration: none; }
+.site-header a:hover { text-decoration: underline; }
+.site-header .site-name { color: var(--accent); }
+.site-header a[aria-current] { color: var(--ink); }
+.site-footer {
+  padding: 1rem 0 2.5rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted); font-size: 1rem; text-align: center;
+}
+
+h1, h2 { color: var(--accent); font-weight: 400; line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(1.9rem, 6.5vw, 2.75rem); margin: 0 0 0.75rem; }
+h2 { font-size: 1.65rem; margin: 1.6em 0 0.4em; }
+h3 { font-size: 1.15rem; line-height: 1.35; margin: 1.6em 0 0.3em; }
+p { margin: 0 0 1em; }
+.subtitle { color: var(--muted); font-size: 1.2rem; font-style: italic; line-height: 1.4; margin: 0 0 0.4rem; }
+.date { color: var(--muted); font-style: italic; margin: 0 0 2rem; }
+
+a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+a:visited { color: #5a3d8a; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+ul { list-style: square; }
+ul, ol { padding-left: 1.4em; margin: 0 0 1.2em; }
+li { margin: 0.4em 0; }
+
+table { width: 100%; border-collapse: collapse; border-block: 2px solid var(--ink); font-size: 1rem; line-height: 1.45; margin: 1.2em 0 1.6em; }
+th, td { padding: 0.4em 0.9em 0.4em 0; text-align: left; vertical-align: top; }
+thead th { border-bottom: 1px solid var(--ink); }
+tbody tr + tr > * { border-top: 1px solid var(--rule); }
+.scroll { overflow-x: auto; }
+
+code { font-family: var(--mono); font-size: 0.85em; background: var(--wash); padding: 0.1em 0.3em; border-radius: 3px; }
+pre { background: var(--wash); border: 1px solid var(--rule); margin: 0 0 1.4em; padding: 0.9rem 1rem; overflow-x: auto; font-size: 0.95rem; line-height: 1.55; }
+pre code { background: none; padding: 0; font-size: inherit; }
+blockquote { margin: 1.8em 0; padding-left: 1.2rem; border-left: 3px solid var(--accent); font-style: italic; }
+figure { margin: 1.8em 0; }
+figcaption { color: var(--muted); font-size: 1rem; font-style: italic; line-height: 1.45; margin-top: 0.5rem; }
+img { max-width: 100%; height: auto; }
+
+button { font: inherit; color: var(--link); background: #fff; border: 1px solid var(--rule); border-radius: 3px; padding: 0.2rem 0.8rem; cursor: pointer; }
+button:hover { border-color: var(--link); }
+
+/* Phones: tables marked "stack" show each row as a block, so nothing scrolls sideways. */
+@media (max-width: 40rem) {
+  .stack, .stack tbody, .stack tr, .stack td, .stack caption { display: block; }
+  .stack thead { position: absolute; clip-path: inset(50%); }
+  .stack tr { padding: 0.55rem 0; }
+  .stack tr + tr { border-top: 1px solid var(--rule); }
+  .stack tbody td { padding: 0; border: 0; }
+  .stack td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); }
+}
+@media print { .site-header, .site-footer { display: none; } }
+/* ===== Paper layout: keep this block the same in every post that has it ===== */
+.abstract { margin: 0 clamp(0rem, 4vw, 2rem) 2rem; font-size: 1rem; }
+main { counter-reset: sec fig tab eq; }
+h2:not(#references) { counter-increment: sec; }
+h2:not(#references)::before { content: counter(sec) "\2003"; }
+[id^="fig-"] { counter-increment: fig; }
+[id^="tab-"] { counter-increment: tab; }
+[id^="fig-"] figcaption::before { content: "Figure " counter(fig) ". "; }
+[id^="tab-"] caption::before { content: "Table " counter(tab) ". "; }
+.eq { counter-increment: eq; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin: 1.4em 0; font-size: 1.2rem; font-style: italic; overflow-x: auto; }
+.eq::before { content: ""; }
+.eq::after { content: "(" counter(eq) ")"; justify-self: end; font-size: 1.125rem; font-style: normal; }
+caption { color: var(--muted); font-size: 1rem; font-style: italic; line-height: 1.45; text-align: left; padding-bottom: 0.4rem; }
+.cite, .see { text-decoration: none; }
+.cite:hover, .see:hover { text-decoration: underline; }
+a.cite:visited, a.see:visited { color: var(--link); }
+.refs { list-style: none; padding: 0; counter-reset: ref; font-size: 1rem; line-height: 1.5; }
+.refs li { counter-increment: ref; position: relative; margin: 0.5em 0; padding-left: 2.6em; overflow-wrap: anywhere; }
+.refs li::before { content: "[" counter(ref) "]"; position: absolute; left: 0; }
+.refs li:target { background: var(--wash); }
+.back { text-decoration: none; }
+.back::before { content: "\21A9\FE0E"; }
+.checked { color: var(--muted); font-size: 1rem; font-style: italic; }
+</style>
 </head>
-    <body>
-        <div class="blog-content">
-            <h1 class="title">Competitive Programming Resources</h1>
-            <p>Here you will find resources for competitive programming.</p>
-            <h2>Most Popular Competitive Programming Online Judges</h2>
-            <ol>
-                <li><a href="https://codeforces.com/" target="_blank">Codeforces</a></li>
-                <li><a href="https://cses.fi/" target="_blank">CSES</a></li>
-                <li><a href="https://www.codechef.com/" target="_blank">CodeChef</a></li>
-                <li><a href="https://atcoder.jp/" target="_blank">AtCoder</a></li>
-                <li><a href="https://www.topcoder.com/" target="_blank">TopCoder</a></li>
-                <li><a href="https://www.hackerrank.com/" target="_blank">HackerRank</a></li>
-                <li><a href="https://www.hackerearth.com/" target="_blank">HackerEarth</a></li>
-                <li><a href="https://www.spoj.com/" target="_blank">SPOJ</a></li>
-            </ol>
-            <h2>The website for beginners in competitive programming</h2>
-            <ol>
-                <li><a href="https://youkn0wwho.academy/topic-list" target="_blank">The Ultimate Topic List by yoknowwho (Shajalal Shohag)</a></li>
-                <li><a href="https://usaco.guide/" target="_blank">USACO Guide</a></li>
-                <li><a href="https://cses.fi/problemset/" target="_blank">CSES Problem Set</a></li>
-                <li><a href="https://codeforces.com/group/MWSDmqGsZm/contests" target="_blank">Codeforces Group: ICPC Assiut University Community</a></li>
-            </ol>
-            <h2>Best Blog for competive Pogramming</h2>
-            <ol>
-            <li><a href="https://cp-algorithms.com/" target="_blank">CP Algorithms</a></li>
-            <li><a href="https://www.shafaetsplanet.com/" target="_blank">Shafaet's Planet (Bangla)</a></li>
-            <li><a href="https://github.com/n3o-d4rk3r/Competitive-Programming-Reference-Bangla?tab=readme-ov-file" target="_blank">Competitive Programming Reference (Bangla)</a></li>
-            </ol>
-            <h2>Books for Competitve Programming</h2>
-            <ol>
-                <li>For beginners, this Bangla book by Tamim Shahriar Subeen is very helpful: <a href="cpBooks/CP_ComputerProgrammingTamimShariarSubeen.pdf" target="_blank">Computer Programming 1 (Bangla)</a></li>
-                <li><a href="cpBooks/CompetitiveProgrammersHandbook.pdf" target="_blank">Competitive Programmer’s Handbook by Antti Laaksonen</a></li>
-                <li><a href="cpBooks/CompetitiveProgramming4Book1.pdf" target="_blank">Competitive Programming by Steven Halim, Felix Halim part 1</a></li>
-                <li><a href="cpBooks/CompetitiveProgramming4Book2.pdf" target="_blank">Competitive Programming by Steven Halim, Felix Halim part 2</a></li>
-                <li><a href="cpBooks/IntroductiontoAlgorithms4th.pdf" target="_blank">Introduction to Algorithms (4th Edition) by Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein</a></li>
-            </ol>
-            <div class="text-content">
-                <p>The best language for competitive programming is C++. A great resource for C++ is <a href="https://en.cppreference.com/" target="_blank">cppreference.</a>The best website for learning data structures and algorithms visually is<a href="https://visualgo.net/en" target="_blank">visualgo.net.</a></p>
-            </div>
-        </div>
-    </body>
-    <hr>
-    <footer class="foot">
-        <h3><a href="https://qknot.github.io/Portfolio/">Rahul Ghosh</a></h3>
-        <h4>Department of computer Science and Engineering</h2>
-        <h5>Northern University of Business and Technology Khulna</h5>
-    </footer>
+<body>
+<header class="site-header">
+  <a class="site-name" href="../index.html">Rahul Kumar Ghosh</a>
+  <nav aria-label="Site">
+    <a href="../index.html">Home</a>
+    <a href="index.html">Blog</a>
+    <a href="../certificates.html">Certificates</a>
+    <a href="../CV/cv.pdf">CV</a>
+  </nav>
+</header>
+
+<main>
+  <article>
+    <h1>Competitive Programming Resources</h1>
+    <p class="abstract"><strong>Abstract.</strong> This page collects resources for competitive programming: eight online judges, four websites for beginners, three blogs and five books. It ends with the best language to learn, a C++ reference and a tool that shows algorithms visually.</p>
+
+    <h2>Introduction</h2>
+    <p>Here you will find resources for competitive programming. Each name links to the resource itself, and the number beside it points to the full entry in the reference list.</p>
+
+    <h2>Most Popular Competitive Programming Online Judges</h2>
+    <ol>
+      <li><a href="https://codeforces.com/" target="_blank">Codeforces</a> <a class="cite" href="#ref-codeforces">[1]</a></li>
+      <li><a href="https://cses.fi/" target="_blank">CSES</a> <a class="cite" href="#ref-cses">[2]</a></li>
+      <li><a href="https://www.codechef.com/" target="_blank">CodeChef</a> <a class="cite" href="#ref-codechef">[3]</a></li>
+      <li><a href="https://atcoder.jp/" target="_blank">AtCoder</a> <a class="cite" href="#ref-atcoder">[4]</a></li>
+      <li><a href="https://www.topcoder.com/" target="_blank">TopCoder</a> <a class="cite" href="#ref-topcoder">[5]</a></li>
+      <li><a href="https://www.hackerrank.com/" target="_blank">HackerRank</a> <a class="cite" href="#ref-hackerrank">[6]</a></li>
+      <li><a href="https://www.hackerearth.com/" target="_blank">HackerEarth</a> <a class="cite" href="#ref-hackerearth">[7]</a></li>
+      <li><a href="https://www.spoj.com/" target="_blank">SPOJ</a> <a class="cite" href="#ref-spoj">[8]</a></li>
+    </ol>
+
+    <h2>Websites for Beginners in Competitive Programming</h2>
+    <ol>
+      <li><a href="https://youkn0wwho.academy/topic-list" target="_blank">The Ultimate Topic List by YouKn0wWho (Shahjalal Shohag)</a> <a class="cite" href="#ref-youknowwho">[9]</a></li>
+      <li><a href="https://usaco.guide/" target="_blank">USACO Guide</a> <a class="cite" href="#ref-usaco">[10]</a></li>
+      <li><a href="https://cses.fi/problemset/" target="_blank">CSES Problem Set</a> <a class="cite" href="#ref-cses-set">[11]</a></li>
+      <li><a href="https://codeforces.com/group/MWSDmqGsZm/contests" target="_blank">Codeforces Group: ICPC Assiut University Community</a> <a class="cite" href="#ref-assiut">[12]</a></li>
+    </ol>
+
+    <h2>Best Blogs for Competitive Programming</h2>
+    <ol>
+      <li><a href="https://cp-algorithms.com/" target="_blank">CP Algorithms</a> <a class="cite" href="#ref-cp-algorithms">[13]</a></li>
+      <li><a href="https://www.shafaetsplanet.com/" target="_blank">Shafaet’s Planet (Bangla)</a> <a class="cite" href="#ref-shafaet">[14]</a></li>
+      <li><a href="https://github.com/kabirpofficial/Competitive-Programming-Reference-Bangla" target="_blank">Competitive Programming Reference (Bangla)</a> <a class="cite" href="#ref-reference-bangla">[15]</a></li>
+    </ol>
+
+    <h2>Books for Competitive Programming</h2>
+    <ol>
+      <li>For beginners, this Bangla book by Tamim Shahriar Subeen is very helpful: <a href="../assets/books/computer-programming-1-subeen.pdf" target="_blank">Computer Programming 1 (Bangla)</a> <a class="cite" href="#ref-subeen">[16]</a></li>
+      <li><a href="../assets/books/competitive-programmers-handbook.pdf" target="_blank">Competitive Programmer’s Handbook</a> by Antti Laaksonen <a class="cite" href="#ref-laaksonen">[17]</a></li>
+      <li><a href="../assets/books/competitive-programming-4-book-1.pdf" target="_blank">Competitive Programming, part 1</a> by Steven Halim, Felix Halim, and Suhendry Effendy <a class="cite" href="#ref-halim-one">[18]</a></li>
+      <li><a href="../assets/books/competitive-programming-4-book-2.pdf" target="_blank">Competitive Programming, part 2</a> by Steven Halim, Felix Halim, and Suhendry Effendy <a class="cite" href="#ref-halim-two">[19]</a></li>
+      <li><a href="../assets/books/introduction-to-algorithms-4th.pdf" target="_blank">Introduction to Algorithms (4th Edition)</a> by Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein <a class="cite" href="#ref-clrs">[20]</a></li>
+    </ol>
+
+    <h2>Language and Tools</h2>
+    <p>The best language for competitive programming is C++. In Google Code Jam 2017, 79% of the best 3,000 participants used it <a class="cite" href="#ref-laaksonen" data-at="Ch.&nbsp;1">[17, Ch.&nbsp;1]</a>. A great resource for C++ is <a href="https://en.cppreference.com/" target="_blank">cppreference</a> <a class="cite" href="#ref-cppreference">[21]</a>. The best website for learning data structures and algorithms visually is <a href="https://visualgo.net/en" target="_blank">visualgo.net</a> <a class="cite" href="#ref-visualgo">[22]</a>.</p>
+
+    <h2 id="references">References</h2>
+    <ol class="refs">
+      <li id="ref-codeforces"><em>Codeforces</em>. <a href="https://codeforces.com/">codeforces.com</a></li>
+      <li id="ref-cses">A. Laaksonen, <em>CSES: Code Submission Evaluation System</em>. <a href="https://cses.fi/">cses.fi</a></li>
+      <li id="ref-codechef"><em>CodeChef</em>. <a href="https://www.codechef.com/">codechef.com</a></li>
+      <li id="ref-atcoder"><em>AtCoder</em>. <a href="https://atcoder.jp/">atcoder.jp</a></li>
+      <li id="ref-topcoder"><em>Topcoder</em>. <a href="https://www.topcoder.com/">topcoder.com</a></li>
+      <li id="ref-hackerrank"><em>HackerRank</em>. <a href="https://www.hackerrank.com/">hackerrank.com</a></li>
+      <li id="ref-hackerearth"><em>HackerEarth</em>. <a href="https://www.hackerearth.com/">hackerearth.com</a></li>
+      <li id="ref-spoj"><em>SPOJ: Sphere Online Judge</em>. <a href="https://www.spoj.com/">spoj.com</a></li>
+      <li id="ref-youknowwho">S. Shohag, “The ultimate topic list,” <em>YouKn0wWho Academy</em>. <a href="https://youkn0wwho.academy/topic-list">youkn0wwho.academy/topic-list</a></li>
+      <li id="ref-usaco"><em>USACO Guide</em>. <a href="https://usaco.guide/">usaco.guide</a></li>
+      <li id="ref-cses-set">“CSES problem set,” <em>CSES</em>. <a href="https://cses.fi/problemset/">cses.fi/problemset</a></li>
+      <li id="ref-assiut">ICPC Assiut University Community, group on <em>Codeforces</em>. <a href="https://codeforces.com/group/MWSDmqGsZm/contests">codeforces.com/group/MWSDmqGsZm/contests</a></li>
+      <li id="ref-cp-algorithms"><em>Algorithms for Competitive Programming</em>. <a href="https://cp-algorithms.com/">cp-algorithms.com</a></li>
+      <li id="ref-shafaet">S. Ashraf, <em>Shafaet’s Planet</em> (in Bangla). <a href="https://www.shafaetsplanet.com/">shafaetsplanet.com</a></li>
+      <li id="ref-reference-bangla"><em>Competitive Programming Reference Bangla</em>, GitHub repository (in Bangla). <a href="https://github.com/kabirpofficial/Competitive-Programming-Reference-Bangla">github.com/kabirpofficial/Competitive-Programming-Reference-Bangla</a></li>
+      <li id="ref-subeen">T. S. Subeen, <em>Computer Programming</em>, vol. 1 (in Bangla), 2011. <a href="../assets/books/computer-programming-1-subeen.pdf">PDF</a></li>
+      <li id="ref-laaksonen">A. Laaksonen, <em>Competitive Programmer’s Handbook</em>, draft, July 3, 2018. <a href="../assets/books/competitive-programmers-handbook.pdf">PDF</a></li>
+      <li id="ref-halim-one">S. Halim, F. Halim, and S. Effendy, <em>Competitive Programming 4: The Lower Bound of Programming Contests in the 2020s</em>, Book 1, 2020. <a href="../assets/books/competitive-programming-4-book-1.pdf">PDF</a></li>
+      <li id="ref-halim-two">S. Halim, F. Halim, and S. Effendy, <em>Competitive Programming 4: The Lower Bound of Programming Contests in the 2020s</em>, Book 2, 2020. <a href="../assets/books/competitive-programming-4-book-2.pdf">PDF</a></li>
+      <li id="ref-clrs">T. H. Cormen, C. E. Leiserson, R. L. Rivest, and C. Stein, <em>Introduction to Algorithms</em>, 4th ed. Cambridge, MA: MIT Press, 2022. <a href="../assets/books/introduction-to-algorithms-4th.pdf">PDF</a></li>
+      <li id="ref-cppreference"><em>cppreference.com: C++ Reference</em>. <a href="https://en.cppreference.com/">en.cppreference.com</a></li>
+      <li id="ref-visualgo">S. Halim, <em>VisuAlgo: Visualising Data Structures and Algorithms through Animation</em>, 2011. <a href="https://visualgo.net/en">visualgo.net/en</a></li>
+    </ol>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <a href="index.html">All posts</a><br>
+  Rahul Kumar Ghosh<br>
+  Department of Computer Science &amp; Engineering, KUET
+</footer>
+
+<script>
+/* Numbering, as in a research paper: this script is the same in every post.
+   The order on the page decides every number, so nothing is renumbered by hand. A wrong name shows as [?].
+   New reference: add <li id="ref-name">…</li> to the list, then <a class="cite" href="#ref-name"></a> in the text.
+   New figure, table or equation: give it an id that starts with fig-, tab- or eq-, then <a class="see" href="#fig-name"></a> in the text. */
+(() => {
+  const target = a => document.getElementById(a.hash.slice(1));
+  document.querySelectorAll("a.cite").forEach(a => {
+    const ref = target(a);
+    if (!ref) { a.textContent = "[?]"; return; }
+    const n = [...ref.parentElement.children].indexOf(ref) + 1;
+    a.textContent = `[${n}${a.dataset.at ? `, ${a.dataset.at}` : ""}]`;
+    a.title = ref.textContent.trim();
+    if (!ref.querySelector(".back")) {
+      a.id = `cite-${n}`;
+      ref.insertAdjacentHTML("beforeend", ` <a class="back" href="#${a.id}" aria-label="Back to the text"></a>`);
+    }
+  });
+  document.querySelectorAll("a.see").forEach(a => {
+    const kind = a.hash.slice(1).split("-")[0];
+    const n = [...document.querySelectorAll(`[id^="${kind}-"]`)].indexOf(target(a)) + 1 || "?";
+    a.textContent = { fig: `Figure ${n}`, tab: `Table ${n}`, eq: `Eq. (${n})` }[kind] || "[?]";
+  });
+})();
+</script>
+</body>
 </html>
