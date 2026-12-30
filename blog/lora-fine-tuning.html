@@ -4,6 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fine-Tuning an LLM with LoRA</title>
+<script>
+/* White or dark page: this script is the same in every page.
+   A page follows the reader's phone or computer until the round button at the top is pressed. That choice is then remembered. */
+(() => {
+  const root = document.documentElement, device = matchMedia("(prefers-color-scheme: dark)");
+  const choice = () => { try { return localStorage.getItem("page-colour"); } catch { return null; } };
+  const show = () => { root.dataset.theme = choice() || (device.matches ? "dark" : "light"); };
+  show();
+  device.addEventListener("change", show);
+  ["pageshow", "storage"].forEach(name => addEventListener(name, show));
+  addEventListener("click", event => {
+    if (!event.target.closest(".theme")) return;
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("page-colour", next); } catch { /* storage is blocked: the choice lasts for this page only */ }
+    root.dataset.theme = next;
+  });
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400;1,700&display=swap">
@@ -14,22 +32,28 @@
   box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem;
   margin: 0 auto; padding: 0.9rem 0 0.5rem; border-bottom: 1px solid #d5dadf;
 }
-.site-header nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-left: auto; }
 .site-header a { padding: 0.2rem 0; color: #0b57a0; font-weight: 400; text-decoration: none; }
 .site-header a:visited { color: #5a3d8a; }
 .site-header a.site-name { color: #0f6a97; }
 .site-header a:hover { text-decoration: underline; }
-@media (prefers-color-scheme: dark) {
-  .site-header { border-color: #3a3d41; }
-  .site-header a { color: #8db8e6; }
-  .site-header a:visited { color: #bda9ea; }
-  .site-header a.site-name { color: #6db6dc; }
+/* The round button that switches between white and dark. */
+.site-header .theme { box-sizing: border-box; align-self: center; width: 2.2rem; height: 2.1rem; margin: 0 -0.55rem 0 -0.8rem; padding: 0 0.55rem; border: 0; background: none; color: #0b57a0; cursor: pointer; }
+.theme::before { content: ""; display: block; box-sizing: border-box; width: 1.1rem; height: 1.1rem; border: 1.5px solid; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+html:not([data-theme]) .theme { display: none; }
+@media (max-width: 34rem) { .site-header nav { order: 1; width: 100%; } }
+@media screen {
+  [data-theme="dark"] { color-scheme: dark; }
+  [data-theme="dark"] .site-header { border-color: #3a3d41; }
+  [data-theme="dark"] .site-header a, [data-theme="dark"] .theme { color: #8db8e6; }
+  [data-theme="dark"] .site-header a:visited { color: #bda9ea; }
+  [data-theme="dark"] .site-header a.site-name { color: #6db6dc; }
 }
 @media print { .site-header { display: none; } }
 
 /* ===== This post ===== */
 :root{color-scheme:light;--bg:#fff;--ink:#333;--soft:#555;--mute:#888;--line:#e4e4e4;--code:#f6f6f6;--b:36,113,163;--a:196,110,30;--w:46,125,80}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#181818;--ink:#e6e6e6;--soft:#c4c4c4;--mute:#999;--line:#383838;--code:#222;--b:80,160,215;--a:225,145,65;--w:80,175,120}}
+@media screen{:root[data-theme="dark"]{color-scheme:dark;--bg:#181818;--ink:#e6e6e6;--soft:#c4c4c4;--mute:#999;--line:#383838;--code:#222;--b:80,160,215;--a:225,145,65;--w:80,175,120}}
 body{margin:0;background:var(--bg);color:var(--ink);font:1.125rem/1.6 "Gentium Book Plus", Georgia, "Times New Roman", serif}
 main{max-width:760px;margin:0 auto;padding:0 24px 80px}
 main header{padding:40px 0}
@@ -61,7 +85,7 @@ th{font-style:italic;color:var(--soft)}
 .codebox pre{margin:0;padding-top:48px}
 .copy{position:absolute;top:8px;right:8px;font-size:.95rem;line-height:1.5;background:var(--bg)}
 .tc{color:#6a737d;font-style:italic}.ts{color:#22763d}.tk{color:#a626a4}.tn{color:#a85400}.tf{color:#1f5fbf}
-@media(prefers-color-scheme:dark){.tc{color:#8b949e}.ts{color:#98c379}.tk{color:#c678dd}.tn{color:#d19a66}.tf{color:#61afef}}
+@media screen{[data-theme="dark"] .tc{color:#8b949e}[data-theme="dark"] .ts{color:#98c379}[data-theme="dark"] .tk{color:#c678dd}[data-theme="dark"] .tn{color:#d19a66}[data-theme="dark"] .tf{color:#61afef}}
 /* Paper layout: abstract, numbered sections, equation, figure, table and references */
 main{counter-reset:sec fig tab eq}
 .abstract{font-size:1rem;color:var(--soft);margin:0 clamp(0px,4vw,36px) 32px}
@@ -95,6 +119,7 @@ a{color:rgb(var(--b))}
     <a href="../certificates.html">Certificates</a>
     <a href="../CV/cv.pdf">CV</a>
   </nav>
+  <button class="theme" type="button" aria-label="Switch between white and dark" title="Switch between white and dark"></button>
 </header>
 
 <main>

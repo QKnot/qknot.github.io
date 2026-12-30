@@ -5,6 +5,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>How Heavy Metal Was Born?</title>
+<script>
+/* White or dark page: this script is the same in every page.
+   A page follows the reader's phone or computer until the round button at the top is pressed. That choice is then remembered. */
+(() => {
+  const root = document.documentElement, device = matchMedia("(prefers-color-scheme: dark)");
+  const choice = () => { try { return localStorage.getItem("page-colour"); } catch { return null; } };
+  const show = () => { root.dataset.theme = choice() || (device.matches ? "dark" : "light"); };
+  show();
+  device.addEventListener("change", show);
+  ["pageshow", "storage"].forEach(name => addEventListener(name, show));
+  addEventListener("click", event => {
+    if (!event.target.closest(".theme")) return;
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("page-colour", next); } catch { /* storage is blocked: the choice lasts for this page only */ }
+    root.dataset.theme = next;
+  });
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400;1,700&display=swap">
@@ -15,11 +33,23 @@
   box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem;
   margin: 0 auto; padding: 0.9rem 0 0.5rem; border-bottom: 1px solid #d5dadf;
 }
-.site-header nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-left: auto; }
 .site-header a { padding: 0.2rem 0; color: #0b57a0; font-weight: 400; text-decoration: none; }
 .site-header a:visited { color: #5a3d8a; }
 .site-header a.site-name { color: #0f6a97; }
 .site-header a:hover { text-decoration: underline; }
+/* The round button that switches between white and dark. */
+.site-header .theme { box-sizing: border-box; align-self: center; width: 2.2rem; height: 2.1rem; margin: 0 -0.55rem 0 -0.8rem; padding: 0 0.55rem; border: 0; background: none; color: #0b57a0; cursor: pointer; }
+.theme::before { content: ""; display: block; box-sizing: border-box; width: 1.1rem; height: 1.1rem; border: 1.5px solid; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+html:not([data-theme]) .theme { display: none; }
+@media (max-width: 34rem) { .site-header nav { order: 1; width: 100%; } }
+@media screen {
+  [data-theme="dark"] { color-scheme: dark; }
+  [data-theme="dark"] .site-header { border-color: #3a3d41; }
+  [data-theme="dark"] .site-header a, [data-theme="dark"] .theme { color: #8db8e6; }
+  [data-theme="dark"] .site-header a:visited { color: #bda9ea; }
+  [data-theme="dark"] .site-header a.site-name { color: #6db6dc; }
+}
 @media print { .site-header { display: none; } }
 
 /* ===== This post ===== */
@@ -264,6 +294,24 @@ ol.refs li:target {
     font-size: 1rem;
     font-style: italic;
 }
+
+/* Dark page. !important is needed where the colour is written on the element itself. */
+@media screen {
+    [data-theme="dark"] body { background-color: #1b1c1e; color: #dcdcda; }
+    [data-theme="dark"] .blog-content { background-color: transparent; }
+    [data-theme="dark"] h1 { color: #e6e6e4; }
+    [data-theme="dark"] h2 { color: #a9c6e3; }
+    [data-theme="dark"] .date { color: #a0a09c; }
+    [data-theme="dark"] ul, [data-theme="dark"] ol { color: #cfcfcc; }
+    [data-theme="dark"] a { color: #4db8e0; }
+    [data-theme="dark"] a:hover { color: #84cfec; }
+    [data-theme="dark"] .cite, [data-theme="dark"] .see, [data-theme="dark"] .back, [data-theme="dark"] .refs a { color: #7ab5f0; }
+    [data-theme="dark"] ol.refs li:target { background: #25303c; }
+    [data-theme="dark"] .checked { color: #a8a8a4; }
+    [data-theme="dark"] [style*="#555"], [data-theme="dark"] [style*="#666"] { color: #b8b8b4 !important; }
+    [data-theme="dark"] [style*="#0099cc"] { color: #4db8e0 !important; }
+    [data-theme="dark"] button[onclick] { color: inherit; background: #25272a !important; border-color: #55585c !important; }
+}
 </style>
 </head>
 
@@ -276,6 +324,7 @@ ol.refs li:target {
     <a href="../certificates.html">Certificates</a>
     <a href="../CV/cv.pdf">CV</a>
   </nav>
+  <button class="theme" type="button" aria-label="Switch between white and dark" title="Switch between white and dark"></button>
 </header>
 
     <h1>How Heavy Metal Was Born?</h1>
