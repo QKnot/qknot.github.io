@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Makes Avenged Sevenfold(A7X) Unique? | Rahul Kumar Ghosh</title>
+<meta name="description" content="Four reasons why Avenged Sevenfold sounds like no other heavy metal band, with songs to play.">
+<script>
+/* White or dark page: this script is the same in every page.
+   A page follows the reader's phone or computer until the round button at the top is pressed. That choice is then remembered. */
+(() => {
+  const root = document.documentElement, device = matchMedia("(prefers-color-scheme: dark)");
+  const choice = () => { try { return localStorage.getItem("page-colour"); } catch { return null; } };
+  const show = () => { root.dataset.theme = choice() || (device.matches ? "dark" : "light"); };
+  show();
+  device.addEventListener("change", show);
+  ["pageshow", "storage"].forEach(name => addEventListener(name, show));
+  addEventListener("click", event => {
+    if (!event.target.closest(".theme")) return;
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("page-colour", next); } catch { /* storage is blocked: the choice lasts for this page only */ }
+    root.dataset.theme = next;
+  });
+})();
+</script>
+<script>
+/* Short addresses: this script is the same in every page. Links are written without .html, such as blog/mosfet.
+   On the website, an old address that ends in .html drops that ending. On your own computer, the links get .html back,
+   because only the website can open the short form. */
+if (location.hostname.endsWith("github.io")) {
+  const short = location.pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, "");
+  if (short !== location.pathname) history.replaceState(null, "", short + location.search + location.hash);
+} else {
+  addEventListener("DOMContentLoaded", () => document.querySelectorAll("a[href]").forEach(a => {
+    if (a.protocol !== location.protocol || a.host !== location.host || a.pathname === location.pathname) return;
+    if (a.pathname.endsWith("/")) a.pathname += "index.html";
+    else if (!/\.\w+$/.test(a.pathname)) a.pathname += ".html";
+  }));
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400;1,700&display=swap">
+<style>
+/* ===== Site header: the same in every post. Only this first line differs, so the header is as wide as the text. ===== */
+.site-header { width: 100%; }
+.site-header {
+  box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1.5rem;
+  margin: 0 auto; padding: 0.9rem 0 0.5rem; border-bottom: 1px solid #d5dadf;
+}
+.site-header nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-left: auto; }
+.site-header a { padding: 0.2rem 0; color: #0b57a0; font-weight: 400; text-decoration: none; }
+.site-header a:visited { color: #5a3d8a; }
+.site-header a.site-name { color: #0f6a97; }
+.site-header a:hover { text-decoration: underline; }
+/* The round button that switches between white and dark. */
+.site-header .theme { box-sizing: border-box; align-self: center; width: 2.2rem; height: 2.1rem; margin: 0 -0.55rem 0 -0.8rem; padding: 0 0.55rem; border: 0; background: none; color: #0b57a0; cursor: pointer; }
+.theme::before { content: ""; display: block; box-sizing: border-box; width: 1.1rem; height: 1.1rem; border: 1.5px solid; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+html:not([data-theme]) .theme { display: none; }
+@media (max-width: 34rem) { .site-header nav { order: 1; width: 100%; } }
+@media screen {
+  [data-theme="dark"] { color-scheme: dark; }
+  [data-theme="dark"] .site-header { border-color: #3a3d41; }
+  [data-theme="dark"] .site-header a, [data-theme="dark"] .theme { color: #8db8e6; }
+  [data-theme="dark"] .site-header a:visited { color: #bda9ea; }
+  [data-theme="dark"] .site-header a.site-name { color: #6db6dc; }
+}
+@media print { .site-header { display: none; } }
+
+/* ===== This post: the look of the heavy metal post ===== */
+body { font: 1.125rem/1.6 "Gentium Book Plus", Georgia, "Times New Roman", serif; max-width: 800px; margin: 0 auto; padding: 0 20px 30px; color: #333; background: #fff; }
+main { counter-reset: sec fig; }
+h1, h2 { line-height: 1.25; }
+h1 { margin: 40px 0 5px; font-size: clamp(2.1rem, 8vw, 2.8rem); font-weight: normal; }
+h2 { margin: 30px 0 20px; padding-left: 15px; border-left: 4px solid #3498db; color: #2c3e50; font-size: 1.6rem; }
+h2:not(#references) { counter-increment: sec; }
+h2:not(#references)::before { content: counter(sec) "\2003"; }
+p { margin-bottom: 15px; text-align: justify; }
+.date { margin: 0 0 30px; color: #767676; font-size: 1rem; font-style: italic; }
+a { color: #007aa8; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Pictures. The logo is black, so it turns light on the dark page. */
+figure { counter-increment: fig; margin: 30px 0; text-align: center; }
+figure img { max-width: 100%; height: auto; border-radius: 8px; }
+figcaption { margin-top: 10px; color: #666; font-size: 1rem; font-style: italic; }
+figcaption::before { content: "Figure " counter(fig) ". "; }
+figcaption small { display: block; font-size: 0.9rem; font-style: normal; }
+
+/* Songs: a play button, the name, and the video that opens under them. */
+.song { margin: 0 0 20px; }
+.song button { margin-right: 6px; padding: 5px 15px; border: 1px solid #ccc; border-radius: 20px; background: #fff; color: inherit; font: inherit; font-size: 1rem; cursor: pointer; }
+.song button:hover { border-color: #3498db; }
+.song a { font-style: italic; text-decoration: underline; }
+.video { position: relative; max-width: 560px; aspect-ratio: 16 / 9; margin-top: 10px; scroll-margin: 10px; border-radius: 8px; overflow: hidden; background: #111; }
+.video::before { content: "Loading the video…"; position: absolute; inset: 0; display: grid; place-items: center; color: #ccc; font-size: 1rem; }
+.video iframe { position: absolute; width: 100%; height: 100%; border: 0; }
+.no-video { margin-top: 5px; font-size: 1rem; }
+
+/* Albums: the number of each card is the number of the album. */
+.albums { margin: 20px 0; padding-left: 40px; list-style: decimal-leading-zero; }
+.albums li { margin-bottom: 12px; padding: 10px 15px; border: 1px solid #eaeaea; border-radius: 8px; background: #fafafa; }
+.albums li:hover { border-color: #cce0ff; background: #f0f7ff; }
+.albums .song { margin: 8px 0 0; }
+.albums .song button { padding: 2px 10px; }
+
+/* References */
+.cite, .see, .back, .refs a { color: #0066cc; }
+.refs { list-style: none; margin: 0 0 20px; padding: 0; counter-reset: ref; font-size: 0.9em; }
+.refs li { counter-increment: ref; position: relative; margin: 0 0 0.6em; padding-left: 2.7em; overflow-wrap: anywhere; }
+.refs li::before { content: "[" counter(ref) "]"; position: absolute; left: 0; }
+.refs li:target { background: #f0f7ff; }
+.back::before { content: "\21A9\FE0E"; }
+.checked { color: #666; font-size: 1rem; font-style: italic; }
+
+/* Phones: smaller left margin, so the album cards stay wide. */
+@media (max-width: 34rem) { .albums { padding-left: 1.7rem; } }
+
+/* Dark page */
+@media screen {
+  [data-theme="dark"] body { background: #1b1c1e; color: #dcdcda; }
+  [data-theme="dark"] h1 { color: #e6e6e4; }
+  [data-theme="dark"] h2 { color: #a9c6e3; }
+  [data-theme="dark"] :is(.date, .checked) { color: #a8a8a4; }
+  [data-theme="dark"] figcaption { color: #b8b8b4; }
+  [data-theme="dark"] .logo { filter: invert(0.9); }
+  [data-theme="dark"] main a { color: #4db8e0; }
+  [data-theme="dark"] main :is(.cite, .see, .back, .refs a) { color: #7ab5f0; }
+  [data-theme="dark"] .song button { background: #25272a; border-color: #55585c; }
+  [data-theme="dark"] .albums li { background: #222427; border-color: #383b3f; }
+  [data-theme="dark"] .albums li:hover { background: #25303c; border-color: #3f566d; }
+  [data-theme="dark"] .refs li:target { background: #25303c; }
+}
+@media print { .song button, .video { display: none; } }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="site-name" href="../">Rahul Kumar Ghosh</a>
+  <nav aria-label="Site">
+    <a href="../">Home</a>
+    <a href="./">Blog</a>
+    <a href="../certificates">Certificates</a>
+    <a href="../CV/cv.pdf">CV</a>
+  </nav>
+  <button class="theme" type="button" aria-label="Switch between white and dark" title="Switch between white and dark"></button>
+</header>
+
+<main>
+  <h1>What Makes Avenged Sevenfold(A7X) Unique?</h1>
+  <div class="song"><button type="button">▶ Play</button> <a href="https://youtu.be/IHS3qJdxefY" target="_blank">Bat Country</a></div>
+  <p class="date">December 31, 2026</p>
+
+  <h2>Introduction</h2>
+  <p>Avenged Sevenfold, or A7X for short, is a heavy metal band that started in Huntington Beach, California, in 1999. Its members today are M. Shadows (vocals), Synyster Gates and Zacky Vengeance (guitars), Johnny Christ (bass), and Brooks Wackerman (drums) <a class="cite" href="#ref-kurtzner"></a>. It is my favorite band of all time, and one of the bands I listed in <a href="heavy-metal">How Heavy Metal Was Born</a>. My favorite songs are “A Little Piece of Heaven,” “So Far Away,” “Nightmare,” and “Dear God,” and all four can be played below.</p>
+  <p>Vengeance once said that “people either love us or hate us, but nobody sounds like us” <a class="cite" href="#ref-bienstock"></a>. There are four main reasons for that. The band changes its sound on almost every album. Its two guitarists play in harmony in an unusual way. Its first drummer was also one of its songwriters. And when he died, the band did not break up but made its most emotional album.</p>
+
+  <h2>The Name and the Logo</h2>
+  <p>The name comes from the story of Cain and Abel in the Bible <a class="cite" href="#ref-mills"></a>. The exact words are in Genesis 4:24: “If Cain shall be avenged sevenfold, truly Lamech seventy and sevenfold” <a class="cite" href="#ref-genesis"></a>. <a class="see" href="#fig-name"></a> shows the name in the band’s own lettering.</p>
+  <figure id="fig-name">
+    <img class="logo" src="../assets/images/avenged-sevenfold-logo.svg" alt="Avenged Sevenfold, written in rough capital letters" width="1734" height="230">
+    <figcaption>The name of the band. <small>Text logo in the public domain, from <a href="https://commons.wikimedia.org/wiki/File:Avenged_Sevenfold_-_Logo.svg" target="_blank">Wikimedia Commons</a></small></figcaption>
+  </figure>
+  <p>The logo is the Deathbat, a skull with bat wings (<a class="see" href="#fig-deathbat"></a>). Shadows says a friend drew it for 20 dollars around the time of the first album <a class="cite" href="#ref-epstein"></a>. The friend was Micah Montague, who went to high school with him <a class="cite" href="#ref-brannigan"></a>. Some version of the Deathbat has been on every album since <a class="cite" href="#ref-mills"></a>, <a class="cite" href="#ref-brannigan"></a>.</p>
+  <figure id="fig-deathbat">
+    <img src="../assets/images/avenged-sevenfold-live.jpg" alt="The five members of Avenged Sevenfold on a stage, under a huge skull with bat wings" width="1520" height="622" loading="lazy">
+    <figcaption>The band under the Deathbat at Rock im Park in Nuremberg, Germany, in June 2014. <small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Avenged_Sevenfold-Rock_im_Park_2014_by_2eight_DSC5963.jpg" target="_blank">Stefan Brending</a>, license: <a href="https://creativecommons.org/licenses/by-sa/3.0/de/legalcode" target="_blank">Creative Commons BY-SA 3.0 DE</a>, cropped</small></figcaption>
+  </figure>
+
+  <h2>A New Sound on Every Album</h2>
+  <p>The band began with metalcore, a mix of hardcore punk and heavy metal, and it has kept changing since then. These are its eight studio albums in order, each with one song to play <a class="cite" href="#ref-reesman"></a>.</p>
+  <ol class="albums">
+    <li>
+      <strong>Sounding the Seventh Trumpet</strong> (2001). Metalcore and punk. Shadows and Vengeance began writing it in their high school guitar class <a class="cite" href="#ref-epstein"></a>, and the first drummer, Jimmy “The Rev” Sullivan, recorded every song in one take. Even here there is a piano ballad.
+      <div class="song"><button type="button">▶ Play</button> <a href="https://youtu.be/ICqGpVVfN0Q" target="_blank">Warmness on the Soul</a></div>
+    </li>
+    <li>
+      <strong>Waking the Fallen</strong> (2003). Still metalcore, but with more singing. Gates had joined as a second guitarist, so this is where the big guitar harmonies begin.
+      <div class="song"><button type="button">▶ Play</button> <a href="https://youtu.be/vSaBveD7zvA" target="_blank">Unholy Confessions</a></div>
+    </li>
+    <li>
+      <strong>City of Evil</strong> (2005). The screaming is gone. This is fast, melodic metal inspired by Iron Maiden, Guns N’ Roses, and Metallica. “Bat Country,” the song at the top of this page, was its big hit.
+      <div class="song"><button type="button">▶ Play</button> <a href="https://youtu.be/7bDg7n-chhU" target="_blank">Beast and the Harlot</a></div>
+    </li>
+    <li>
+      <strong>Avenged Sevenfold</strong> (2007). The band produced this one without outside help. It has groove metal, an orchestra, and a slow country ballad.
+      <div class="song"><button type="button">▶ Play</button> <a href="https://youtu.be/mzX0rhF8buo" target="_blank">Dear God</a></div>
+    </li>
+    <li>
+      <strong>Nightmare</strong> (2010). Slower and sadder songs, many of them about the death of The Rev.
+      <div class="song"><button type="button">▶ Play</button> <a href="https://youtu.be/94bGzWyHbu0" target="_blank">Nightmare</a></div>
+    </li>
+    <li>
+      <strong>Hail to the King</strong> (2013). Simple, heavy riffs in the style of 1980s metal.
+      <div class="song"><button type="button">▶ Play</button> <a href="https://youtu.be/DelhLppPSxY" target="_blank">Hail to the King</a></div>
+    </li>
+    <li>
+      <strong>The Stage</strong> (2016). Progressive metal about artificial intelligence, released without warning. The last song is more than 15 minutes long and includes a speech by the astrophysicist Neil deGrasse Tyson <a class="cite" href="#ref-universal"></a>.
+      <div class="song"><button type="button">▶ Play</button> <a href="https://youtu.be/fBYVlFXsEME" target="_blank">The Stage</a></div>
+    </li>
+    <li>
+      <strong>Life Is But a Dream…</strong> (2023). Thrash metal, funk, jazz, and an orchestra on one album, inspired in part by the philosopher Albert Camus.
+      <div class="song"><button type="button">▶ Play</button> <a href="https://youtu.be/UjrRTY2UDjw" target="_blank">Nobody</a></div>
+    </li>
+  </ol>
+  <p>In July 2026 the band did it again. <em>Statica</em>, an EP with four songs, came out without warning and is full of robotic vocals, sci-fi synths, and electronic dance beats <a class="cite" href="#ref-statica"></a>.</p>
+  <div class="song"><button type="button">▶ Play</button> <a href="https://youtu.be/cRgvfvES0ZU" target="_blank">Statica</a></div>
+
+  <h2>Two Guitars in Harmony</h2>
+  <p><em>Guitar World</em> called the dual-guitar harmonies “arguably Avenged Sevenfold’s most recognizable musical calling card” <a class="cite" href="#ref-bienstock"></a>. Harmony means that both guitars play together, but on different notes. Most often, the second guitar plays the same melody two notes higher in the scale, as in many songs by Thin Lizzy and Iron Maiden. Gates and Vengeance also like to swap the high and low parts, and they choose unusual scales and unusual distances between the two notes <a class="cite" href="#ref-total-guitar"></a>. Gates, who studied jazz guitar as a teenager, says the ideas come from “weirder places” than Iron Maiden, such as “Hotel California” by the Eagles <a class="cite" href="#ref-bienstock"></a>.</p>
+  <p>The pair is also easy to recognize on stage. Vengeance is left-handed <a class="cite" href="#ref-weller"></a>, so when the two play side by side, their guitars point in opposite directions, like a mirror image (<a class="see" href="#fig-guitars"></a>).</p>
+  <figure id="fig-guitars">
+    <img src="../assets/images/avenged-sevenfold-guitarists.jpg" alt="Two guitarists side by side, one guitar pointing left and the other pointing right" width="900" height="600" loading="lazy">
+    <figcaption>Zacky Vengeance (left) and Synyster Gates in Bergen, Norway, in June 2011. <small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Avenged-Sevenfold-BergenCalling-2011-Christian_Misje-5503.jpg" target="_blank">Christian Misje</a>, license: <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank">Creative Commons BY-SA 3.0</a></small></figcaption>
+  </figure>
+  <div class="song"><button type="button">▶ Play</button> <a href="https://youtu.be/HIRNdveLnJI" target="_blank">Afterlife</a></div>
+
+  <h2>A Drummer Who Wrote Songs</h2>
+  <p>The Rev (<a class="see" href="#fig-rev"></a>) did much more than play the drums. He sang, and he wrote songs such as “Afterlife” above <a class="cite" href="#ref-parker"></a>. He was also “always playing piano,” Gates says <a class="cite" href="#ref-alderslade"></a>. He reportedly wrote 60 percent of the 2007 album and sang on half of its songs <a class="cite" href="#ref-reesman"></a>.</p>
+  <figure id="fig-rev">
+    <img src="../assets/images/the-rev.jpg" alt="The Rev playing a red drum kit" width="429" height="321" loading="lazy">
+    <figcaption>The Rev in Zurich, Switzerland, in July 2008. <small>Photo: <a href="https://commons.wikimedia.org/wiki/File:Avenged_Sevenfold_(19143653879)_(cropped).jpg" target="_blank">Giada Conti</a>, license: <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank">Creative Commons BY 2.0</a>, cropped</small></figcaption>
+  </figure>
+  <p>One of my favorite songs, “A Little Piece of Heaven,” came mostly from him. It is a horror story about a murder and a revenge from beyond the grave, and it sounds more like a Tim Burton film than a metal song: eight minutes of piano, strings, trombones, clarinets, and a choir <a class="cite" href="#ref-alderslade"></a>. Steve Bartek and Marc Mann arranged the strings. They came from Oingo Boingo, the old band of the film composer Danny Elfman, whom The Rev called “my musical hero” <a class="cite" href="#ref-brannigan"></a>. The song was meant for a Halloween EP until the record label heard it and said, “This has to be on the record.” Gates, who did not write it, compares it with “Bohemian Rhapsody” and “Stairway to Heaven” <a class="cite" href="#ref-alderslade"></a>.</p>
+  <div class="song"><button type="button">▶ Play</button> <a href="https://youtu.be/KVjBCT2Lc94" target="_blank">A Little Piece of Heaven</a> (the video is a violent cartoon)</div>
+
+  <h2>After The Rev</h2>
+  <p>The Rev died on December 28, 2009, at the age of 28 <a class="cite" href="#ref-brannigan"></a>. “For the first two weeks after he passed, we were done as a band,” Gates said, but the fans and The Rev’s family asked them to go on. Mike Portnoy, who was The Rev’s favorite drummer, recorded the drums for the next album, <em>Nightmare</em> <a class="cite" href="#ref-blabbermouth"></a>. One of its songs, “Fiction,” is by The Rev himself, who finished it three days before he died. <em>Grammy.com</em> calls <em>Nightmare</em> “arguably the most emotional album from Avenged Sevenfold” <a class="cite" href="#ref-reesman"></a>. It was also the band’s first number one in the United States <a class="cite" href="#ref-caulfield"></a>.</p>
+  <p>The song that says goodbye is “So Far Away.” Gates began it when his grandfather died, and he finished it for The Rev <a class="cite" href="#ref-binaural"></a>. The band was still playing it on stage in 2026 <a class="cite" href="#ref-adams"></a>.</p>
+  <div class="song"><button type="button">▶ Play</button> <a href="https://youtu.be/A7ry4cx6HfY" target="_blank">So Far Away</a></div>
+
+  <h2 id="references">References</h2>
+  <ol class="refs">
+    <li id="ref-kurtzner">M. Kurtzner, “Concert review: Avenged Sevenfold and Good Charlotte at Xfinity Center in Mansfield, MA,” <em>Rock DNA Magazine</em>, Aug. 14, 2026. <a href="https://www.rockdnamag.com/post/concert-review-avenged-sevenfold-good-charlotte-xfinity-center">rockdnamag.com/post/concert-review-avenged-sevenfold-good-charlotte-xfinity-center</a></li>
+    <li id="ref-bienstock">R. Bienstock, “Avenged Sevenfold guitarists discuss their wicked playing styles,” <em>Guitar World</em>, Nov. 24, 2010. <a href="https://www.guitarworld.com/gw-archive/avenged-sevenfold-guitarists-discuss-their-wicked-playing-styles">guitarworld.com/gw-archive/avenged-sevenfold-guitarists-discuss-their-wicked-playing-styles</a></li>
+    <li id="ref-mills">M. Mills, “The story behind every Avenged Sevenfold album cover art,” <em>Louder</em>, Apr. 18, 2023. <a href="https://www.loudersound.com/features/the-story-behind-every-avenged-sevenfold-album-cover-art">loudersound.com/features/the-story-behind-every-avenged-sevenfold-album-cover-art</a></li>
+    <li id="ref-genesis"><em>The Holy Bible</em>, King James Version, Genesis 4:24. <a href="https://biblehub.com/kjv/genesis/4.htm">biblehub.com/kjv/genesis/4.htm</a></li>
+    <li id="ref-epstein">D. Epstein, “‘Sounding the Seventh Trumpet’: Avenged Sevenfold look back on early days, first album,” <em>Revolver</em>, Jan. 31, 2020 (first published June 2010). <a href="https://revolvermag.com/blogs/magazine/sounding-seventh-trumpet-avenged-sevenfold-look-back-early-days-first-album">revolvermag.com/blogs/magazine/sounding-seventh-trumpet-avenged-sevenfold-look-back-early-days-first-album</a></li>
+    <li id="ref-brannigan">P. Brannigan, “The A–Z of Avenged Sevenfold,” <em>Louder</em>, Sept. 30, 2016. <a href="https://www.loudersound.com/features/the-a-z-of-avenged-sevenfold">loudersound.com/features/the-a-z-of-avenged-sevenfold</a></li>
+    <li id="ref-reesman">B. Reesman, “Songbook: How Avenged Sevenfold’s unpredictable rock path led to ‘Life Is But a Dream,’” <em>Grammy.com</em>, June 8, 2023. <a href="https://www.grammy.com/news/avenged-sevenfold-new-album-life-is-but-a-dream-discography-albums-songbook/">grammy.com/news/avenged-sevenfold-new-album-life-is-but-a-dream-discography-albums-songbook</a></li>
+    <li id="ref-universal">Universal Music Canada, “Avenged Sevenfold surprise fans with the release of new album <em>The Stage</em>,” press release, Oct. 28, 2016. <a href="https://www.universalmusic.ca/2016/10/28/avenged-sevenfold-surprise-fans-release-new-album-stage/">universalmusic.ca/2016/10/28/avenged-sevenfold-surprise-fans-release-new-album-stage</a></li>
+    <li id="ref-statica">P. Brannigan, “Avenged Sevenfold surprise release bold, futuristic new four-track EP <em>Statica</em>,” <em>Louder</em>, July 24, 2026. <a href="https://www.loudersound.com/bands-artists/avenged-sevenfold-surprise-release-bold-futuristic-ep-statica">loudersound.com/bands-artists/avenged-sevenfold-surprise-release-bold-futuristic-ep-statica</a></li>
+    <li id="ref-total-guitar">Total Guitar, “Learn how to play twin guitar,” <em>MusicRadar</em>, May 13, 2014. <a href="https://www.musicradar.com/tuition/guitars/learn-how-to-play-twin-guitar-599970">musicradar.com/tuition/guitars/learn-how-to-play-twin-guitar-599970</a></li>
+    <li id="ref-weller">P. Weller, “‘Steals the spotlight’: Schecter bestows Avenged Sevenfold’s Zacky Vengeance with a new familiarly styled signature guitar,” <em>Guitar World</em>, Mar. 13, 2024. <a href="https://www.guitarworld.com/news/zacky-vengeance-schecter-zv-h6llyw66d">guitarworld.com/news/zacky-vengeance-schecter-zv-h6llyw66d</a></li>
+    <li id="ref-parker">M. Parker, “Avenged Sevenfold talk songwriting and <em>Hail to the King</em>,” <em>MusicRadar</em>, Oct. 17, 2013. <a href="https://www.musicradar.com/news/guitars/avenged-sevenfold-talk-songwriting-and-hail-to-the-king-586384">musicradar.com/news/guitars/avenged-sevenfold-talk-songwriting-and-hail-to-the-king-586384</a></li>
+    <li id="ref-alderslade">M. Alderslade, “Avenged Sevenfold: The story behind A Little Piece of Heaven,” <em>Louder</em>, Nov. 11, 2025 (first published 2020). <a href="https://www.loudersound.com/features/avenged-sevenfold-story-behind-a-little-piece-of-heaven">loudersound.com/features/avenged-sevenfold-story-behind-a-little-piece-of-heaven</a></li>
+    <li id="ref-blabbermouth">“Avenged Sevenfold guitarist says Rev’s family kept band from splitting,” <em>Blabbermouth</em>, May 26, 2011. <a href="https://blabbermouth.net/news/avenged-sevenfold-guitarist-says-rev-s-family-kept-band-from-splitting">blabbermouth.net/news/avenged-sevenfold-guitarist-says-rev-s-family-kept-band-from-splitting</a></li>
+    <li id="ref-caulfield">K. Caulfield, “Avenged Sevenfold gets first No. 1 album,” <em>The Hollywood Reporter</em>, Aug. 4, 2010. <a href="https://www.hollywoodreporter.com/business/business-news/avenged-sevenfold-gets-first-no-26291/">hollywoodreporter.com/business/business-news/avenged-sevenfold-gets-first-no-26291</a></li>
+    <li id="ref-binaural">Avenged Sevenfold, “Synyster Gates talks Pinkly Smooth and more with Binaural,” Dec. 9, 2010. <a href="https://mail.avengedsevenfold.com/news/synyster-gates-talks-pinkly-smooth-and-more-with-binaural/">mail.avengedsevenfold.com/news/synyster-gates-talks-pinkly-smooth-and-more-with-binaural</a></li>
+    <li id="ref-adams">G. Adams, “Avenged Sevenfold’s first show of 2026: See setlist and video,” <em>Revolver</em>, Jan. 15, 2026. <a href="https://revolvermag.com/blogs/magazine/avenged-sevenfolds-first-show-of-2026-see-setlist-and-video">revolvermag.com/blogs/magazine/avenged-sevenfolds-first-show-of-2026-see-setlist-and-video</a></li>
+  </ol>
+  <p class="checked">Web pages were last checked on December 31, 2026.</p>
+</main>
+
+<script>
+/* Play buttons. To add a song, copy one line and change its YouTube link and its name:
+   <div class="song"><button type="button">▶ Play</button> <a href="https://youtu.be/…" target="_blank">Name</a></div>
+   A button opens the video under its line and plays it. Only one song plays at a time. */
+(() => {
+  // Live Server opens the page on 127.0.0.1, where YouTube blocks these songs. On localhost they play.
+  if (location.hostname === "127.0.0.1") location.hostname = "localhost";
+
+  // The name of the song is added to its button for people who use a screen reader.
+  document.querySelectorAll(".song button").forEach(b => b.title = b.nextElementSibling.textContent);
+
+  let button, box, player, api;
+
+  // YouTube's own script. It is loaded when the first song is played, so the page opens fast.
+  const loadYouTube = () => api ??= new Promise((ready, failed) => {
+    window.onYouTubeIframeAPIReady = ready;
+    const script = document.createElement("script");
+    script.src = "https://www.youtube.com/iframe_api";
+    script.onerror = () => { api = null; failed(); };
+    document.head.append(script);
+  });
+
+  function close() {
+    if (!button) return;
+    player?.destroy?.();
+    box.remove();
+    button.textContent = "▶ Play";
+    button = box = player = null;
+  }
+
+  async function open(pressed) {
+    const top = pressed.getBoundingClientRect().top;
+    close();
+    scrollBy(0, pressed.getBoundingClientRect().top - top); // a video above may have closed: keep the button in place
+    button = pressed;
+    const mine = box = document.createElement("div");
+    box.className = "video";
+    box.append(document.createElement("div"));
+    pressed.parentElement.append(box);
+    box.scrollIntoView({ block: "nearest" });
+    const sorry = () => {
+      if (box !== mine) return;
+      close();
+      mine.className = "no-video";
+      mine.textContent = "The video cannot play here. Select the name of the song to open it on YouTube.";
+      pressed.parentElement.append(mine);
+      button = pressed; box = mine;
+    };
+    try { await loadYouTube(); } catch { return sorry(); }
+    if (box !== mine) return;
+    player = new YT.Player(box.firstChild, {
+      host: "https://www.youtube-nocookie.com", // YouTube's privacy mode
+      videoId: pressed.nextElementSibling.pathname.slice(1),
+      playerVars: { autoplay: 1, playsinline: 1, rel: 0 },
+      events: {
+        onError: sorry,
+        onStateChange: ({ data }) => {
+          if (data === YT.PlayerState.ENDED) close();
+          else if (data === YT.PlayerState.PLAYING) button.textContent = "⏸ Pause";
+          else if (data === YT.PlayerState.PAUSED) button.textContent = "▶ Play";
+        }
+      }
+    });
+  }
+
+  addEventListener("click", event => {
+    const pressed = event.target.closest(".song button");
+    if (!pressed) return;
+    if (pressed !== button || box.className === "no-video") open(pressed);
+    else if (player?.getPlayerState) player.getPlayerState() === YT.PlayerState.PLAYING ? player.pauseVideo() : player.playVideo();
+  });
+})();
+</script>
+<script>
+/* Numbering, as in a research paper: this script is the same in every post.
+   The order on the page decides every number, so nothing is renumbered by hand. A wrong name shows as [?].
+   New reference: add <li id="ref-name">…</li> to the list, then <a class="cite" href="#ref-name"></a> in the text.
+   New figure, table or equation: give it an id that starts with fig-, tab- or eq-, then <a class="see" href="#fig-name"></a> in the text. */
+(() => {
+  const target = a => document.getElementById(a.hash.slice(1));
+  document.querySelectorAll("a.cite").forEach(a => {
+    const ref = target(a);
+    if (!ref) { a.textContent = "[?]"; return; }
+    const n = [...ref.parentElement.children].indexOf(ref) + 1;
+    a.textContent = `[${n}${a.dataset.at ? `, ${a.dataset.at}` : ""}]`;
+    a.title = ref.textContent.trim();
+    if (!ref.querySelector(".back")) {
+      a.id = `cite-${n}`;
+      ref.insertAdjacentHTML("beforeend", ` <a class="back" href="#${a.id}" aria-label="Back to the text"></a>`);
+    }
+  });
+  document.querySelectorAll("a.see").forEach(a => {
+    const kind = a.hash.slice(1).split("-")[0];
+    const n = [...document.querySelectorAll(`[id^="${kind}-"]`)].indexOf(target(a)) + 1 || "?";
+    a.textContent = { fig: `Figure ${n}`, tab: `Table ${n}`, eq: `Eq. (${n})` }[kind] || "[?]";
+  });
+})();
+</script>
+</body>
+</html>
